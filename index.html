@@ -6,7 +6,8 @@
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="rihlati-version" content="explore-light-v3-20261228">
+<link rel="manifest" href="manifest.webmanifest?v=explore-light-v3-20261228">
 <link rel="icon" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -365,6 +366,22 @@ nav.tabs button{color:#66738d}
 nav.tabs button.on{color:#d96c1e;background:transparent}
 nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
 @media(max-width:640px){.dest2 .ph{height:150px}.dest2.featured .ph{height:240px}.dest2 .info{padding:13px 15px 16px}.dest2 .btns span{padding:11px 4px;font-size:14.5px}.dest-grid.asia-show{gap:12px}}
+
+/* ===== explore-light-v3-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
+body:has(#page-explore.on){background:#eef1f7!important;color:#10203f!important}
+body:has(#page-explore.on) header{background:#eef1f7!important;color:#0a1f44!important;border-bottom:0!important}
+body:has(#page-explore.on) header select{background:#fff!important;color:#0a1f44!important;border:0!important}
+body:has(#page-explore.on) .logo{color:#0a1f44!important}
+#page-explore{background:#eef1f7!important;color:#10203f!important}
+#page-explore .asia-head h2,#page-explore h2.explore-cities,#page-explore label.f{color:#0a1f44!important}
+#page-explore .asia-sub,#page-explore .sub{color:#5b6b8c!important}
+#page-explore .dest2,#page-explore .dest2 .info{background:#fff!important;color:#10203f!important}
+#page-explore .city-card{background:#fff!important;background-image:none!important;border:1px solid #e2e8f4!important;color:#10203f!important;box-shadow:0 6px 18px rgba(10,31,68,.07)}
+#page-explore .city-card b{color:#0a1f44!important}
+#page-explore .city-card span{color:#7c8aa5!important}
+#page-explore .city-card .code{color:#b8912a!important}
+#page-explore label.f input{background:#fff!important;color:#10203f!important;border-color:#e2e8f4!important;color-scheme:light}
+body:has(#page-explore.on) nav.tabs{background:#fff!important;border-top:1px solid #e2e8f4!important}
 </style>
 </head>
 <body>
@@ -526,7 +543,7 @@ nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page">
+<main id="page-explore" class="tab-page" data-version="explore-light-v3-20261228">
   <div class="wrap page-head">
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge">أسعار تجريبية</span></div>
     <p class="asia-sub">بالي وبوكيت وهانوي وهونغ كونغ وغيرها — وجهات يحبها مسافرون من أوروبا وأمريكا. الأسعار هنا تجريبية، والحجز الحقيقي عند الشريك.</p>
@@ -1162,7 +1179,15 @@ async function promptInstall(){
 $("installBtn").addEventListener("click",promptInstall);
 window.addEventListener("appinstalled",()=>{toast("🎉 تم تثبيت «رحلتي» — أهلًا بك!");refreshInstallUI()});
 if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+  let __swReloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_explore-light-v3-20261228"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_explore-light-v3-20261228","1");location.reload();
+  });
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js?v=explore-light-v3-20261228",{updateViaCache:"none"})
+      .then(r=>r.update()).catch(()=>{});
+  });
 }
 
 /* ================= Init ================= */
