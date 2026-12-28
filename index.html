@@ -319,6 +319,52 @@ label.f input,label.f select{padding:10px;border-radius:11px;font-size:14px}
 table.cmp{font-size:12.5px}table.cmp th,table.cmp td{padding:7px}
 .leg{padding:10px;border-radius:13px}
 @media(max-width:640px){.dest-grid,.cheap-grid,.svc-grid{grid-template-columns:1fr 1fr}.city-grid{grid-template-columns:repeat(3,1fr)}.day .p{font-size:9.5px}.hero-stats span{padding:7px 11px;font-size:12.5px}}
+
+/* ===== Explore display like original screenshot: light, Asia cards ===== */
+body.explore-light{background:#eef1f7;color:var(--ink)}
+body.explore-light header{background:#eef1f7;color:var(--navy);border-bottom:0}
+body.explore-light header select{background:#fff;color:var(--navy);border:0;box-shadow:0 4px 16px rgba(10,31,68,.08)}
+body.explore-light .logo{color:var(--navy)}
+#page-explore{background:#eef1f7;color:var(--ink);margin:0 -0px;padding-bottom:26px}
+.asia-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.asia-head .compass{width:56px;height:56px;border-radius:16px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:30px;flex:none}
+.asia-head h2{margin:0;color:var(--navy);font-size:clamp(26px,6vw,38px);font-weight:900}
+.asia-head .badge{background:#f3e5c3;color:#7a5c14;border:0;border-radius:999px;padding:7px 16px;font-size:14px}
+.asia-sub{color:#5b6b8c;font-size:16px;line-height:1.8;margin:12px 2px 18px}
+.dest-grid.asia-show{grid-template-columns:1fr 1fr;gap:16px;margin:0}
+.dest2{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 10px 28px rgba(10,31,68,.10);cursor:pointer;color:var(--ink);border:0;text-align:start;padding:0;width:100%}
+.dest2.featured{grid-column:1/-1}
+.dest2 .ph{position:relative;height:190px;overflow:hidden}
+.dest2.featured .ph{height:300px}
+.dest2 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dest2 .ph .nm{position:absolute;bottom:14px;inset-inline-start:20px;color:#fff;font-size:34px;font-weight:900;text-shadow:0 3px 16px rgba(0,0,0,.55);line-height:1.1}
+.dest2.featured .ph .nm{font-size:46px}
+.dest2 .ph .sample{position:absolute;bottom:16px;inset-inline-end:16px;background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px}
+.dest2 .fav{position:absolute;top:12px;inset-inline-end:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:17px}
+.dest2 .fav.on{background:#ffe9ec}
+.dest2 .info{padding:16px 20px 20px;background:#fff}
+.dest2 .ct{color:#7c8aa5;font-size:14px;margin-bottom:8px}
+.dest2 .line{color:var(--navy);font-weight:900;font-size:18px;line-height:1.75;white-space:nowrap}
+.dest2:not(.featured) .line{font-size:15.5px;white-space:normal}
+.dest2 .line .ic{color:var(--navy);margin-inline-end:6px}
+.dest2 .btns{display:flex;gap:12px;margin-top:14px}
+.dest2 .btns span{flex:1;text-align:center;padding:14px 6px;border-radius:999px;font-weight:900;font-size:16px}
+.dest2 .btns .fl{background:var(--navy);color:#fff}
+.dest2 .btns .ht{background:#f3e5c3;color:var(--navy)}
+#page-explore .city-card{background:#fff;border:1px solid #e2e8f4;color:var(--ink)}
+#page-explore .city-card b{color:var(--navy)}
+#page-explore .city-card span{color:#7c8aa5}
+#page-explore .city-card .code{color:#b8912a}
+#page-explore h2.explore-cities{color:var(--navy)}
+#page-explore label.f{color:var(--navy)}
+#page-explore label.f input{background:#fff;color:var(--ink);border-color:#e2e8f4;color-scheme:light}
+#page-explore .sub{color:#5b6b8c}
+/* bottom nav light like screenshot */
+nav.tabs{background:#fff;border-top:1px solid #e2e8f4;box-shadow:0 -8px 28px rgba(10,31,68,.10)}
+nav.tabs button{color:#66738d}
+nav.tabs button.on{color:#d96c1e;background:transparent}
+nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
+@media(max-width:640px){.dest2 .ph{height:150px}.dest2.featured .ph{height:240px}.dest2 .info{padding:13px 15px 16px}.dest2 .btns span{padding:11px 4px;font-size:14.5px}.dest-grid.asia-show{gap:12px}}
 </style>
 </head>
 <body>
@@ -482,7 +528,10 @@ table.cmp{font-size:12.5px}table.cmp th,table.cmp td{padding:7px}
 <!-- ================= EXPLORE ================= -->
 <main id="page-explore" class="tab-page">
   <div class="wrap page-head">
-    <h2>🧭 استكشف <span class="gold">٩٩ مدينة</span></h2>
+    <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge">أسعار تجريبية</span></div>
+    <p class="asia-sub">بالي وبوكيت وهانوي وهونغ كونغ وغيرها — وجهات يحبها مسافرون من أوروبا وأمريكا. الأسعار هنا تجريبية، والحجز الحقيقي عند الشريك.</p>
+    <div class="dest-grid asia-show" id="asiaGridExplore"></div>
+    <h2 class="explore-cities">🧭 استكشف <span class="gold">٩٩ مدينة</span></h2>
     <p class="sub">آسيا والعالم العربي وأوروبا والأمريكتان وأفريقيا — ابحث واضغط أي مدينة لتكون وجهتك.</p>
     <label class="f">ابحث عن مدينة<input id="exploreSearch" placeholder="مثال: كوالالمبور / Bangkok / باريس" oninput="renderExplore()"></label>
     <div class="city-grid" id="exploreGrid"></div>
@@ -710,20 +759,20 @@ const I18N=[
 /* Asia photo cards (14) — sample prices in MRU */
 const HERO_IMG="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=900&auto=format&fit=crop";
 const ASIA=[
-["KUL","كوالالمبور","Kuala Lumpur","ماليزيا",18500,"photo-1570168007204-dfb528c6958f"],
-["BKK","بانكوك","Bangkok","تايلاند",21000,"photo-1508009603885-50cf7c579365"],
-["DPS","بالي","Bali","إندونيسيا",24500,"photo-1537996194471-e657df975ab4"],
-["MNL","مانيلا","Manila","الفلبين",22000,"photo-1559494007-9f5847c49d94"],
-["HKT","بوكيت","Phuket","تايلاند",23500,"photo-1589394815804-964ed0be2eb5"],
-["HAN","هانوي","Hanoi","فيتنام",20500,"photo-1509030450996-dd1a26dda07a"],
-["HKG","هونغ كونغ","Hong Kong","هونغ كونغ",26000,"photo-1536599018102-9f803c140fc1"],
-["TPE","تايبيه","Taipei","تايوان",27000,"photo-1470004914212-05527e49370b"],
-["KIX","أوساكا","Osaka","اليابان",30500,"photo-1590559899731-a382839e5549"],
-["HND","طوكيو","Tokyo","اليابان",31000,"photo-1540959733332-eab4deabeeaf"],
-["ICN","سيول","Seoul","كوريا الجنوبية",29000,"photo-1517154421773-0529f29ea451"],
-["SIN","سنغافورة","Singapore","سنغافورة",26500,"photo-1525625293386-3f8f99389edd"],
-["CGK","جاكرتا","Jakarta","إندونيسيا",23000,"photo-1555899434-94d1368aa7af"],
-["PEK","بكين","Beijing","الصين",25000,"photo-1508804185872-d7badad00f7d"]
+["DPS","بالي","Bali","إندونيسيا",27800,"photo-1537996194471-e657df975ab4",2600],
+["HKT","بوكيت","Phuket","تايلاند",27400,"photo-1589394815804-964ed0be2eb5",1800],
+["BKK","بانكوك","Bangkok","تايلاند",26800,"photo-1508009603885-50cf7c579365",2000],
+["KUL","كوالالمبور","Kuala Lumpur","ماليزيا",18500,"photo-1570168007204-dfb528c6958f",1600],
+["MNL","مانيلا","Manila","الفلبين",22000,"photo-1559494007-9f5847c49d94",1500],
+["HAN","هانوي","Hanoi","فيتنام",20500,"photo-1509030450996-dd1a26dda07a",1200],
+["HKG","هونغ كونغ","Hong Kong","هونغ كونغ",26000,"photo-1536599018102-9f803c140fc1",3200],
+["TPE","تايبيه","Taipei","تايوان",27000,"photo-1470004914212-05527e49370b",2200],
+["KIX","أوساكا","Osaka","اليابان",30500,"photo-1590559899731-a382839e5549",2800],
+["HND","طوكيو","Tokyo","اليابان",31000,"photo-1540959733332-eab4deabeeaf",3400],
+["ICN","سيول","Seoul","كوريا الجنوبية",29000,"photo-1517154421773-0529f29ea451",2400],
+["SIN","سنغافورة","Singapore","سنغافورة",26500,"photo-1525625293386-3f8f99389edd",3800],
+["CGK","جاكرتا","Jakarta","إندونيسيا",23000,"photo-1555899434-94d1368aa7af",1400],
+["PEK","بكين","Beijing","الصين",25000,"photo-1508804185872-d7badad00f7d",2100]
 ];
 /* Real partners (exact links) */
 const PARTNERS=[
@@ -800,7 +849,8 @@ function setTab(name){
   document.querySelectorAll(".tab-page").forEach(p=>p.classList.toggle("on",p.id==="page-"+name));
   document.querySelectorAll("#tabBar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   if(name==="trips")renderTrips();
-  if(name==="explore")renderExplore();
+  document.body.classList.toggle("explore-light",name==="explore");
+  if(name==="explore"){renderAsia();renderExplore()}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1036,18 +1086,23 @@ function renderTrips(){
 }
 
 /* ================= Asia cards + Explore + Partners ================= */
-function asiaCardHTML(a){
+function priceMRU(mru){return fmt(mru).replace(/^([\d,]+(?:\.\d+)?) ([A-Za-z]+)$/,"$2 $1")}
+function asiaCardHTML(a,i){
   const fav=favs.some(f=>f.id==="DEST-"+a[0]);
-  return '<article class="dest" onclick="pickDest(\''+a[0]+'\')">'+
-    '<img loading="lazy" alt="'+esc(a[2])+'" src="https://images.unsplash.com/'+a[5]+'?q=80&w=900&auto=format&fit=crop" onerror="this.onerror=null;this.src=\''+HERO_IMG+'\'">'+
+  return '<article class="dest2'+(i===0?" featured":"")+'" onclick="pickDest(\''+a[0]+'\')">'+
+    '<div class="ph"><img loading="lazy" alt="'+esc(a[2])+'" src="https://images.unsplash.com/'+a[5]+'?q=80&w=1200&auto=format&fit=crop" onerror="this.onerror=null;this.src=\''+HERO_IMG+'\'">'+
     '<button class="fav'+(fav?" on":"")+'" onclick="event.stopPropagation();toggleDestFav(\''+a[0]+'\',\''+a[1]+'\')" aria-label="مفضلة">'+(fav?"❤️":"🤍")+"</button>"+
-    '<div class="shade"></div><div class="in"><h3>'+a[1]+' <small style="font-size:13px;opacity:.85">'+a[2]+"</small></h3>"+
-    '<div class="ct">'+a[3]+" · "+a[0]+'</div><div class="pr">من '+fmt(a[4])+'</div>'+
-    '<span class="badge">سعر تجريبي Sample</span><div class="dest-btns"><span>✈ الطيران</span><span>🏨 الفنادق</span></div></div></article>';
+    '<span class="nm">'+a[1]+'</span><span class="sample">سعر تجريبي</span></div>'+
+    '<div class="info"><div class="ct">'+a[3]+" · "+a[0]+'</div>'+
+    '<div class="line"><span class="ic">✈</span>من '+priceMRU(a[4])+' · تجريبي</div>'+
+    '<div class="line"><span class="ic">▦</span>فنادق من '+priceMRU(a[6]||1800)+' · لليلة · تجريبي</div>'+
+    '<div class="btns"><span class="fl">الطيران</span><span class="ht">الفنادق</span></div></div></article>';
 }
 function renderAsia(){
   const html=ASIA.map(asiaCardHTML).join("");
   $("asiaGrid").innerHTML=html;$("asiaGrid2").innerHTML=html;
+  const ex=$("asiaGridExplore");if(ex)ex.innerHTML=html;
+  ["asiaGrid","asiaGrid2"].forEach(id=>{const g=$(id);if(g)g.classList.add("asia-show")});
 }
 function pickDest(code){
   const c=CITIES.find(x=>x.city===code);
