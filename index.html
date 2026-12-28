@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلتي — قارن واحجز</title><meta name="theme-color" content="#0a1f44"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>body{margin:0;font-family:system-ui,Tahoma,Arial;background:#071633;color:#fff}header{padding:18px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:28px;font-weight:900;color:#f3d27a}.hero{margin:12px;padding:28px;border-radius:24px;background:linear-gradient(160deg,#0a1f44,#123a7a 55%,#8a6a1f)}h1{font-size:38px;line-height:1.25;margin:8px 0}.gold{color:#f3d27a}.card{background:#fff;color:#10203f;margin:12px;padding:18px;border-radius:20px}input,select,button{width:100%;padding:14px;margin:6px 0;border-radius:12px;border:1px solid #ccd;font-size:16px;box-sizing:border-box}button,.btn{background:#d4af37;color:#071633;font-weight:800;border:0;display:block;text-align:center;text-decoration:none;padding:15px;border-radius:14px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:12px}.dest{background:#102a57;padding:18px;border-radius:18px}.price{color:#f3d27a;font-weight:800}small{opacity:.85}#installBox{display:none;background:#f3d27a;color:#071633;margin:12px;padding:16px;border-radius:18px;font-weight:700}footer{padding:20px;text-align:center;opacity:.85}</style></head>
+<body><header><div class="logo">✈ رحلتي</div><div>العربية · MRU أوقية</div></header>
+<div id="installBox">ثبّت تطبيق «رحلتي» على هاتفك<button id="installBtn">تثبيت التطبيق</button><small id="iosSteps"></small></div>
+<section class="hero"><small>رحلتي · قارن واحجز</small><h1>قارن الطيران والفنادق <span class="gold">بالعربية</span></h1><p>أسعار تجريبية هنا — والحجز الحقيقي عند شركائنا. العملة الافتراضية: الأوقية MRU.</p></section>
+<section class="card"><h2>ابحث عن رحلة</h2><label>من<input id="from" value="نواكشوط (NKC)"></label><label>إلى<input id="to" placeholder="كوالالمبور، بانكوك، باريس…"></label><label>تاريخ الذهاب<input type="date"></label><label>تاريخ العودة<input type="date"></label>
+<a class="btn" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb">قارن الرحلات واحجز عند الشريك</a><small>رابط شريك: قد نكسب عمولة دون تكلفة إضافية عليك.</small></section>
+<h2 style="padding:0 16px">وجهات آسيا المحبوبة</h2><section class="grid" id="dests"></section>
+<section class="card"><h2>خدمات رحلتك</h2>
+<a class="btn" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk">أنشطة وجولات — Klook</a>
+<a class="btn" target="_blank" rel="noopener" href="https://tiqets.tpk.lu/yimiQMmU">تذاكر معالم — Tiqets</a>
+<a class="btn" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ">شريحة eSIM للسفر — Airalo</a>
+<p><small>الدفع داخل «رحلتي» تجريبي حاليًا (Bankily تجريبي) — الحجز والدفع الحقيقيان عند الشركاء. الفنادق قريبًا عند فتح شريك فنادق.</small></p></section>
+<footer>رحلتي — قارن واحجز · أسعار تجريبية موسومة</footer>
+<script>
+const dests=[["كوالالمبور","ماليزيا","18,500"],["بانكوك","تايلاند","21,000"],["بالي","إندونيسيا","24,500"],["مانيلا","الفلبين","22,000"],["هانوي","فيتنام","20,500"],["طوكيو","اليابان","31,000"],["سيول","كوريا","29,000"],["سنغافورة","سنغافورة","26,000"],["باريس","فرنسا","16,500"],["دبي","الإمارات","14,000"],["إسطنبول","تركيا","15,500"],["الدار البيضاء","المغرب","9,500"]];
+document.getElementById('dests').innerHTML=dests.map(d=>`<div class="dest"><h3>${d[0]}</h3><p>${d[1]}</p><p class="price">من ${d[2]} MRU</p><small>سعر تجريبي</small></div>`).join('');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+let deferred=null;const box=document.getElementById('installBox');
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone){box.style.display='block';if(isIOS)document.getElementById('iosSteps').textContent='آيفون: افتح في Safari ثم مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.';}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.style.display='block';});
+document.getElementById('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;}else if(isIOS){alert('في Safari: مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة');}else{alert('في Chrome: قائمة ⋮ ← تثبيت التطبيق');}};
+</script></body></html>
