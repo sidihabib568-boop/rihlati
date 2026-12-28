@@ -1,5 +1,5 @@
-// Rihlati service worker — back-button-v15-20261228 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-back-button-v15-20261228";
+// Rihlati service worker — audit-v16-20261228 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-audit-v16-20261228";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -19,9 +19,8 @@ self.addEventListener("fetch", (event) => {
   // Network-first for everything same-origin so design updates are never stale.
   event.respondWith(
     fetch(request, { cache: "no-cache" }).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(request, copy));
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(request, copy)); }
       return res;
-    }).catch(() => caches.match(request).then((hit) => hit || caches.match("./index.html")))
+    }).catch(() => caches.match(request).then((hit) => hit || (request.mode === "navigate" ? caches.match("./index.html") : Response.error())))
   );
 });
