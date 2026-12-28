@@ -12,7 +12,7 @@ export default{async fetch(req,env){
   {headers:{"X-Access-Token":env.TRAVELPAYOUTS_TOKEN}});
  const d=await r.json().catch(()=>({}));
  const offers=(d.data||[]).map(o=>({price:o.price,airline:o.airline,origin:o.origin,destination:o.destination,
-  departure_at:o.departure_at,transfers:o.transfers,
+  departure_at:o.departure_at,return_at:o.return_at,transfers:o.transfers,return_transfers:o.return_transfers,duration:o.duration,duration_to:o.duration_to,duration_back:o.duration_back,flight_number:o.flight_number,
   link:o.link?("https://www.aviasales.com"+o.link+(o.link.includes("?")?"&":"?")+"marker=831124"):""}));
  return new Response(JSON.stringify({offers}),{headers:cors});
 }};
