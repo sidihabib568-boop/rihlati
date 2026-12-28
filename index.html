@@ -14,8 +14,8 @@
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="prices-v21-20261228">
-<link rel="manifest" href="manifest.webmanifest?v=prices-v21-20261228">
+<meta name="rihlati-version" content="providers-v22-20261228">
+<link rel="manifest" href="manifest.webmanifest?v=providers-v22-20261228">
 <link rel="icon" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -377,7 +377,7 @@ nav.tabs button.on{color:#d96c1e;background:transparent}
 nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
 @media(max-width:640px){.dest2 .ph{height:150px}.dest2.featured .ph{height:240px}.dest2 .info{padding:13px 15px 16px}.dest2 .btns span{padding:11px 4px;font-size:14.5px}.dest-grid.asia-show{gap:12px}}
 
-/* ===== prices-v21-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
+/* ===== providers-v22-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
 body:has(#page-explore.on){background:#eef1f7!important;color:#10203f!important}
 body:has(#page-explore.on) header{background:#eef1f7!important;color:#0a1f44!important;border-bottom:0!important}
 body:has(#page-explore.on) header select{background:#fff!important;color:#0a1f44!important;border:0!important}
@@ -393,7 +393,7 @@ body:has(#page-explore.on) .logo{color:#0a1f44!important}
 #page-explore label.f input{background:#fff!important;color:#10203f!important;border-color:#e2e8f4!important;color-scheme:light}
 body:has(#page-explore.on) nav.tabs{background:#fff!important;border-top:1px solid #e2e8f4!important}
 
-/* ===== prices-v21-20261228: bottom bar exactly like original screenshot ===== */
+/* ===== providers-v22-20261228: bottom bar exactly like original screenshot ===== */
 body{padding-bottom:108px!important}
 nav.tabs{position:fixed!important;inset:auto 0 0 0!important;z-index:60!important;background:#fff!important;border-top:1px solid #e6eaf2!important;box-shadow:0 -6px 24px rgba(10,31,68,.08)!important;display:flex!important;padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important;overflow:visible!important}
 nav.tabs button{flex:1!important;background:transparent!important;border:0!important;color:#5f6f8d!important;font-weight:700!important;font-size:13px!important;line-height:1.35!important;padding:2px 2px 0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;position:relative!important;cursor:pointer}
@@ -662,7 +662,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="prices-v21-20261228">
+<main id="page-results" class="tab-page" data-version="providers-v22-20261228">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -728,7 +728,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= BOOKING SITE (choose provider) ================= -->
-<main id="page-booking" class="tab-page" data-version="prices-v21-20261228">
+<main id="page-booking" class="tab-page" data-version="providers-v22-20261228">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToResults()" aria-label="رجوع إلى النتائج">← رجوع</button>
@@ -751,7 +751,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="prices-v21-20261228">
+<main id="page-explore" class="tab-page" data-version="providers-v22-20261228">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -854,7 +854,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="prices-v21-20261228">
+<nav class="tabs" id="tabBar" data-version="providers-v22-20261228">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1360,12 +1360,26 @@ function openBooking(id){
   $("bkDetails").style.display="none";$("bkDetailsBtn").textContent="عرض التفاصيل";
   renderProviders();
 }
+/* Skyscanner-like provider rows, honestly: only Aviasales is an accepted flight partner
+   (real marker link; its real price is shown at Aviasales / in White Label above, the card
+   price here stays labelled illustrative). The airline's official site is a comparison row
+   with no invented price and no commission. Other booking companies are named as not yet
+   partners, with no fake prices, until Travelpayouts accepts them. */
+const AIRLINE_SITES={TK:"https://www.turkishairlines.com",QR:"https://www.qatarairways.com",EK:"https://www.emirates.com",AT:"https://www.royalairmaroc.com",L6:"https://www.mauritaniaairlines.mr",AF:"https://www.airfrance.com",SV:"https://www.saudia.com",ET:"https://www.ethiopianairlines.com",EY:"https://www.etihad.com",RJ:"https://www.rj.com",MS:"https://www.egyptair.com",MH:"https://www.malaysiaairlines.com",FZ:"https://www.flydubai.com",TU:"https://www.tunisair.com"};
 function providersFor(r){
   const url=r.link||(rpQuery?realFlightURL(rpQuery.fromTxt,rpQuery.toTxt,rpQuery.dep,rpQuery.ret,rpQuery.trav):"https://aviasales.tpk.lu/edDYY5Yb");
-  const seed=hash(r.id+r.airline);
-  const mk=(name,code,factor,bag,real)=>({name,code,price:Math.round(r.price*factor/100)*100,bag,cabinBag:r.cabinBag||7,
-    rating:(4.0+(hash(name+seed)%9)/10).toFixed(1),real:!!real,url});
-  return [mk("Aviasales — شريكنا المقبول","AV",1.0,r.bag,true)];
+  const rows=[{name:"Aviasales",code:"AV",badge:"✅ شريك مقبول",price:r.demo?r.price:null,
+    priceNote:r.demo?"سعر توضيحي — السعر الحقيقي عند Aviasales":"سعر شريك حقيقي",
+    note:"رابط حقيقي بعلامة رحلتي — الحجز والدفع عند الشركة، وقد نحصل على عمولة دون تكلفة إضافية عليك.",
+    bag:r.bag,cabinBag:r.cabinBag||7,url,cta:"الذهاب إلى الموقع / احجز ↗"}];
+  const site=AIRLINE_SITES[r.airline];
+  if(site)rows.push({name:airlineName(r.airline)+" — الموقع الرسمي",code:r.airline,badge:"مقارنة فقط",price:null,
+    priceNote:"السعر الحقيقي عند الشركة",note:"ليست شراكة بعد — لا عمولة لرحلتي من هذا الرابط، أضفناه لتقارن بنفسك.",
+    bag:r.bag,cabinBag:r.cabinBag||7,url:site,cta:"الموقع الرسمي ↗"});
+  rows.push({name:"Trip.com · Kiwi.com · Mytrip",code:"…",badge:"ليست شركاء بعد",price:null,
+    priceNote:"لا نعرض أسعارها بعد",note:"طلبنا الشراكة عبر Travelpayouts — عند قبولها تظهر هنا بأسعارها الحقيقية وروابطها بعلامة رحلتي.",
+    bag:r.bag,cabinBag:r.cabinBag||7,url:"",cta:""});
+  return rows;
 }
 const ACCEPTED_PARTNERS=[
  {name:"Klook — أنشطة وجولات",code:"KL",desc:"شريك مقبول وحقيقي: جولات وأنشطة وتذاكر في وجهتك، خاصة آسيا.",url:"https://klook.tpk.lu/BnBIwosk",cta:"احجز نشاطًا ↗"},
@@ -1380,11 +1394,14 @@ function acceptedPartnersHTML(){
 function renderProviders(){
   if(!bkOffer)return;
   let list=providersFor(bkOffer).filter(p=>bkBag===0||(bkBag===1?p.cabinBag>0:p.bag>=bkBag));
-  $("bkProviders").innerHTML=acceptedPartnersHTML()+'<h2 class="rp-sec">✈ عروض مواقع حجز الطيران</h2>'+(list.length?list.map(p=>
-    '<article class="prov"><span class="fc-logo">'+esc(p.code)+'</span><div><h4>'+esc(p.name)+'</h4>'+
-    '<p><span class="stars">★★★★★</span> '+p.rating+" · 🧳 يد "+p.cabinBag+"كغ"+(p.bag?" · مسجلة "+p.bag+"كغ":" · بلا أمتعة مسجلة")+"</p>"+
-    '<p>'+(p.real?"رابط شريك حقيقي بعلامة رحلتي":"السعر النهائي عند الموقع")+"</p></div>"+
-    '<div class="pr"><b>'+fmtUM(p.price)+'</b><a class="go" target="_blank" rel="noopener" href="'+esc(p.url)+'">الذهاب إلى الموقع / احجز ↗</a></div></article>'
+  $("bkProviders").innerHTML=acceptedPartnersHTML()+'<h2 class="rp-sec">✈ عروض مواقع حجز الطيران</h2>'+
+   '<p class="rp-note">مثل مواقع المقارنة الكبيرة: اختر الشركة واحجز عندها. الشريك المقبول أولًا، ولا أسعار مخترعة لأي شركة.</p>'+
+   (list.length?list.map(p=>
+    '<article class="prov"><span class="fc-logo">'+esc(p.code)+'</span><div><h4>'+esc(p.name)+' <span class="fc-badge">'+esc(p.badge)+'</span></h4>'+
+    '<p>🧳 يد '+p.cabinBag+"كغ"+(p.bag?" · مسجلة "+p.bag+"كغ":" · بلا أمتعة مسجلة")+"</p>"+
+    '<p>'+esc(p.note)+"</p></div>"+
+    '<div class="pr">'+(p.price?'<b>'+fmtUM(p.price)+'</b>':"")+'<small style="display:block;color:#aebbd6;margin:2px 0">'+esc(p.priceNote)+'</small>'+
+    (p.url?'<a class="go" target="_blank" rel="noopener" href="'+esc(p.url)+'">'+esc(p.cta)+'</a>':"")+'</div></article>'
   ).join(""):'<div class="rp-empty">لا عروض بهذه الأمتعة — جرّب «كل الأمتعة».</div>');
 }
 function rpRender(){
@@ -1612,11 +1629,11 @@ window.addEventListener("appinstalled",()=>{toast("🎉 تم تثبيت «رحل
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_prices-v21-20261228"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_prices-v21-20261228","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_providers-v22-20261228"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_providers-v22-20261228","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=prices-v21-20261228",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=providers-v22-20261228",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
