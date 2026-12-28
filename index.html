@@ -14,8 +14,8 @@
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="whitelabel-v23-20261228">
-<link rel="manifest" href="manifest.webmanifest?v=whitelabel-v23-20261228">
+<meta name="rihlati-version" content="noform-v25-20261228">
+<link rel="manifest" href="manifest.webmanifest?v=noform-v25-20261228">
 <link rel="icon" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -377,7 +377,7 @@ nav.tabs button.on{color:#d96c1e;background:transparent}
 nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
 @media(max-width:640px){.dest2 .ph{height:150px}.dest2.featured .ph{height:240px}.dest2 .info{padding:13px 15px 16px}.dest2 .btns span{padding:11px 4px;font-size:14.5px}.dest-grid.asia-show{gap:12px}}
 
-/* ===== whitelabel-v23-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
+/* ===== noform-v25-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
 body:has(#page-explore.on){background:#eef1f7!important;color:#10203f!important}
 body:has(#page-explore.on) header{background:#eef1f7!important;color:#0a1f44!important;border-bottom:0!important}
 body:has(#page-explore.on) header select{background:#fff!important;color:#0a1f44!important;border:0!important}
@@ -393,7 +393,7 @@ body:has(#page-explore.on) .logo{color:#0a1f44!important}
 #page-explore label.f input{background:#fff!important;color:#10203f!important;border-color:#e2e8f4!important;color-scheme:light}
 body:has(#page-explore.on) nav.tabs{background:#fff!important;border-top:1px solid #e2e8f4!important}
 
-/* ===== whitelabel-v23-20261228: bottom bar exactly like original screenshot ===== */
+/* ===== noform-v25-20261228: bottom bar exactly like original screenshot ===== */
 body{padding-bottom:108px!important}
 nav.tabs{position:fixed!important;inset:auto 0 0 0!important;z-index:60!important;background:#fff!important;border-top:1px solid #e6eaf2!important;box-shadow:0 -6px 24px rgba(10,31,68,.08)!important;display:flex!important;padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important;overflow:visible!important}
 nav.tabs button{flex:1!important;background:transparent!important;border:0!important;color:#5f6f8d!important;font-weight:700!important;font-size:13px!important;line-height:1.35!important;padding:2px 2px 0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;position:relative!important;cursor:pointer}
@@ -662,13 +662,14 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="whitelabel-v23-20261228">
+<main id="page-results" class="tab-page" data-version="noform-v25-20261228">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
       <div><h2 id="rpTitle">نتائج البحث</h2><small id="rpSub"></small></div>
       <button class="rp-bell" onclick="rpAlert()" aria-label="تنبيه سعر">🔔</button>
     </div>
+    <section id="partnerReal" aria-label="أسعار حقيقية من الشريك"><h2 class="rp-sec">✈️ أسعار حقيقية من الشريك — أولًا</h2><p class="rp-note" id="partnerPrefillNote">بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.</p><div id="tpwl-tickets" style="margin:8px 0"></div></section>
     <div class="rp-progress" id="rpProgress"><i></i></div>
     <div class="rp-actions">
       <button onclick="toggleRpPanel('rpFilterPanel')">تصفية</button>
@@ -699,7 +700,7 @@ body:has(#page-booking.on) header{display:none!important}
       <button class="rp-tab" data-sort="cheap" onclick="setRpSort('cheap')">الأرخص</button>
       <button class="rp-tab" data-sort="fast" onclick="setRpSort('fast')">الأسرع</button>
     </div>
-    <h2 class="rp-sec">✈️ أسعار حقيقية من الشريك — ابحث هنا</h2><p class="rp-note">أدخل رحلتك في نموذج الشريك التالي لتظهر الأسعار الحقيقية القابلة للحجز داخل «رحلتي» مباشرة أسفله.</p><div id="tpwl-search" style="background:#fff;border-radius:16px;padding:10px;margin:8px 0"></div><div id="tpwl-tickets" style="margin:8px 0"></div><p class="rp-note">قائمة شركات الطيران أدناه للاختيار والمقارنة — سعر توضيحي مُعايَر تقريبيًا على أسعار السوق حسب المسافة ونوع الرحلة — السعر النهائي عند موقع الحجز. أسعار الشريك الحقيقية تظهر في نتائج White Label أعلاه وعند موقع الحجز.</p><p class="rp-countline" id="rpCountLine"></p><div id="rpList"></div>
+<p class="rp-note">قائمة شركات الطيران أدناه للاختيار والمقارنة — سعر توضيحي مُعايَر تقريبيًا على أسعار السوق حسب المسافة ونوع الرحلة — السعر النهائي عند موقع الحجز. أسعار الشريك الحقيقية تظهر في نتائج White Label أعلاه وعند موقع الحجز.</p><p class="rp-countline" id="rpCountLine"></p><div id="rpList"></div>
     <button class="rp-more" id="rpMore" style="display:none" onclick="rpShowMore()">المزيد من النتائج</button>
     <div class="rp-alert">
       <div><b>هل تهمك هذه الرحلات؟</b><p>فعّل تنبيهات الأسعار لتصلك إشعارات عند ارتفاع الأسعار أو انخفاضها.</p></div>
@@ -728,7 +729,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= BOOKING SITE (choose provider) ================= -->
-<main id="page-booking" class="tab-page" data-version="whitelabel-v23-20261228">
+<main id="page-booking" class="tab-page" data-version="noform-v25-20261228">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToResults()" aria-label="رجوع إلى النتائج">← رجوع</button>
@@ -751,7 +752,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="whitelabel-v23-20261228">
+<main id="page-explore" class="tab-page" data-version="noform-v25-20261228">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -854,7 +855,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="whitelabel-v23-20261228">
+<nav class="tabs" id="tabBar" data-version="noform-v25-20261228">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1191,8 +1192,59 @@ function setRpSort(v){rpSort=v;rpShown=5;$("rpSortSel").value=v;document.querySe
 function rpShowMore(){rpShown+=5;rpRender()}
 function rpAlert(){if(!rpQuery)return;const dest=rpQuery.fromTxt+" ← "+rpQuery.toTxt;const cheapest=results.length?Math.min(...results.map(r=>r.price)):0;const target=cheapest?Math.round(cheapest*0.9):20000;if(!alerts.some(a=>a.dest===dest&&a.price===target))alerts.unshift({id:Date.now(),dest,price:target});store.set("rihlati_alerts",alerts);$("rpAlertSwitch").classList.add("on");toast("🔔 فُعّل تنبيه الأسعار تحت "+fmt(target))}
 function shareOffer(id){const r=results.find(x=>x.id===id);const txt=r?r.title+" — "+r.route+" — "+fmtUM(r.price):"رحلتي";if(navigator.share)navigator.share({title:"رحلتي",text:txt,url:location.href}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(txt+" "+location.href).then(()=>toast("نُسخ العرض للمشاركة")).catch(()=>toast(txt))}}
+
+/* ===== Real partner prices triggered by Rihlati search (Travelpayouts flightSearch) =====
+   No partner search form on the page (Habib rejected it): only #tpwl-tickets renders. */
+/*
+   Official completed-form link format: ?flightSearch=ORIGIN+DDMM+DEST+[DDMM return]+adults
+   e.g. NKC1801KUL25012 = Nouakchott -> Kuala Lumpur 18 Jan, return 25 Jan, 2 adults.
+   The widget reads it on page load, so a main-search submit reloads once with the
+   parameter (pending search kept in sessionStorage and restored), and real partner
+   prices render first in results via #tpwl-tickets. Our own cards below cannot
+   carry the widget prices (they render inside the widget), so they keep their
+   honest illustrative label. */
+function partnerFlightSearchCode(fromTxt,toTxt,dep,ret,trav){
+  const f=findCity(fromTxt),t=findCity(toTxt);
+  if(!f||!t||!dep)return "";
+  const adults=Math.min(9,Math.max(1,parseInt(trav||"1",10)||1));
+  return f.city+ddmm(dep)+t.city+(ret?ddmm(ret):"")+adults;
+}
+function prefillPartnerForm(fromTxt,toTxt,dep,ret,trav,legs){
+  if(mode!=="flight")return false;
+  const leg=(legs&&legs.length)?legs[0]:null;
+  const code=leg?partnerFlightSearchCode(leg.f,leg.t,leg.d,"",trav)
+                :partnerFlightSearchCode(fromTxt,toTxt,dep,ret,trav);
+  if(!code)return false;
+  if(new URLSearchParams(location.search).get("flightSearch")===code)return false;
+  try{sessionStorage.setItem("rihlati_pending_search",JSON.stringify(
+    {code,fromTxt,toTxt,dep,ret,trav,legs:legs||null,tripType,ts:Date.now()}))}catch(e){}
+  location.assign(location.pathname+"?flightSearch="+encodeURIComponent(code));
+  return true;
+}
+function parsePartnerCode(code){
+  const m=/^([A-Z]{3})(\d{2})(\d{2})([A-Z]{3})(?:(\d{2})(\d{2}))?([1-9])$/.exec(code||"");
+  if(!m)return null;
+  const iso=(dd,mm,notBefore)=>{
+    const now=new Date();let y=now.getFullYear();
+    let d=new Date(Date.UTC(y,parseInt(mm,10)-1,parseInt(dd,10)));
+    const floor=notBefore?new Date(notBefore+"T00:00:00Z"):new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+    if(d<floor)d=new Date(Date.UTC(y+1,parseInt(mm,10)-1,parseInt(dd,10)));
+    return d.toISOString().slice(0,10);
+  };
+  const dep=iso(m[2],m[3]);
+  const ret=m[5]?iso(m[5],m[6],dep):"";
+  const label=c=>{const x=CITIES.find(v=>v.city===c);return x?cityLabel(x):c};
+  return {fromTxt:label(m[1]),toTxt:label(m[4]),dep,ret,trav:parseInt(m[7],10),legs:null,
+          tripType:ret?"round":"oneway"};
+}
 function showPricesInside(fromTxt,toTxt,dep,ret,trav,legs){
+  if(prefillPartnerForm(fromTxt,toTxt,dep,ret,trav,legs))return; /* reloading with ?flightSearch= prefilled */
   rpQuery={fromTxt,toTxt,dep,ret,trav,legs:legs||null};rpShown=5;results=[];
+  const pr=$("partnerReal");if(pr)pr.style.display=mode==="flight"?"block":"none";
+  const pn=$("partnerPrefillNote");
+  if(pn)pn.textContent=(legs&&legs.length>1)
+    ?"بحثك في «رحلتي» فقط — الأسعار الحقيقية للمقطع الأول تظهر هنا أولًا مباشرة أسفله، وبقية المقاطع أسفل النتائج."
+    :"بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.";
   setTab("results");
   $("rpTitle").textContent=mode==="hotel"?("فنادق "+toTxt):(fromTxt+" – "+toTxt);
   $("rpSub").textContent=[dateTxt(dep),ret?dateTxt(ret):"",trav+" مسافر"].filter(Boolean).join(" · ");
@@ -1629,11 +1681,11 @@ window.addEventListener("appinstalled",()=>{toast("🎉 تم تثبيت «رحل
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_whitelabel-v23-20261228"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_whitelabel-v23-20261228","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_noform-v25-20261228"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_noform-v25-20261228","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=whitelabel-v23-20261228",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=noform-v25-20261228",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -1652,8 +1704,26 @@ if("serviceWorker" in navigator){
   applyLang(curLang);
   renderAsia();renderPartners();renderExplore();renderTrips();renderCal();convert();loadRealRates();
   refreshInstallUI();
-  /* White Label: when partner search returns (?flightSearch=...), open results page so real tickets are visible */
-  function openPartnerResults(){if(new URLSearchParams(location.search).has("flightSearch")){setTab("results",true);setTimeout(()=>{const t=$("tpwl-tickets");if(t)t.scrollIntoView({behavior:"smooth"})},600)}}
+  /* ?flightSearch=CODE = Rihlati search already sent to the partner results.
+     Restore the main search, open results with real prices first, scroll to them. */
+  function openPartnerResults(){
+    const code=new URLSearchParams(location.search).get("flightSearch");
+    if(!code)return;
+    let q=null;
+    try{const raw=sessionStorage.getItem("rihlati_pending_search");
+      if(raw){const pend=JSON.parse(raw);if(pend&&pend.code===code)q=pend}}catch(e){}
+    if(!q)q=parsePartnerCode(code);
+    if(q){
+      mode="flight";setMode("flight");setTripType(q.tripType||(q.ret?"round":"oneway"));
+      if(q.fromTxt)$("fromIn").value=q.fromTxt;
+      if(q.toTxt)$("toIn").value=q.toTxt;
+      if(q.dep)$("depIn").value=q.dep;
+      if(q.ret)$("retIn").value=q.ret;
+      if(q.trav)$("travIn").value=String(Math.min(6,Math.max(1,q.trav)));
+      showPricesInside(q.fromTxt,q.toTxt,q.dep,q.ret,q.trav,q.legs||null);
+    }else setTab("results",true);
+    setTimeout(()=>{const t=$("partnerReal");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},650);
+  }
   window.addEventListener("urlchange",openPartnerResults);
   openPartnerResults();
 })();
