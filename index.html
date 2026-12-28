@@ -10,8 +10,8 @@
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="screenshot-cards-v11-20261228">
-<link rel="manifest" href="manifest.webmanifest?v=screenshot-cards-v11-20261228">
+<meta name="rihlati-version" content="kim-booking-v12-20261228">
+<link rel="manifest" href="manifest.webmanifest?v=kim-booking-v12-20261228">
 <link rel="icon" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -371,7 +371,7 @@ nav.tabs button.on{color:#d96c1e;background:transparent}
 nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
 @media(max-width:640px){.dest2 .ph{height:150px}.dest2.featured .ph{height:240px}.dest2 .info{padding:13px 15px 16px}.dest2 .btns span{padding:11px 4px;font-size:14.5px}.dest-grid.asia-show{gap:12px}}
 
-/* ===== screenshot-cards-v11-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
+/* ===== kim-booking-v12-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
 body:has(#page-explore.on){background:#eef1f7!important;color:#10203f!important}
 body:has(#page-explore.on) header{background:#eef1f7!important;color:#0a1f44!important;border-bottom:0!important}
 body:has(#page-explore.on) header select{background:#fff!important;color:#0a1f44!important;border:0!important}
@@ -387,7 +387,7 @@ body:has(#page-explore.on) .logo{color:#0a1f44!important}
 #page-explore label.f input{background:#fff!important;color:#10203f!important;border-color:#e2e8f4!important;color-scheme:light}
 body:has(#page-explore.on) nav.tabs{background:#fff!important;border-top:1px solid #e2e8f4!important}
 
-/* ===== screenshot-cards-v11-20261228: bottom bar exactly like original screenshot ===== */
+/* ===== kim-booking-v12-20261228: bottom bar exactly like original screenshot ===== */
 body{padding-bottom:108px!important}
 nav.tabs{position:fixed!important;inset:auto 0 0 0!important;z-index:60!important;background:#fff!important;border-top:1px solid #e6eaf2!important;box-shadow:0 -6px 24px rgba(10,31,68,.08)!important;display:flex!important;padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important;overflow:visible!important}
 nav.tabs button{flex:1!important;background:transparent!important;border:0!important;color:#5f6f8d!important;font-weight:700!important;font-size:13px!important;line-height:1.35!important;padding:2px 2px 0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;position:relative!important;cursor:pointer}
@@ -494,6 +494,33 @@ body:has(#page-results.on) header{display:none!important}
 .fc-price small{font-size:11px}
 .fc-book{background:#9be8e0;color:#0b2b33}
 .airline-row{background:#13233f;border:0;border-radius:20px;padding:18px 16px}
+
+/* ===== kim-booking-v12: sorting/filters + booking-site providers ===== */
+body:has(#page-booking.on){background:#081426!important}
+body:has(#page-booking.on) header{display:none!important}
+#page-booking{background:#081426;color:#fff;min-height:100vh;padding:14px 12px 34px}
+.flight-card{cursor:pointer}
+.fc-badge{display:inline-block;background:#3a2f10;color:#f3d27a;border:1px solid #8a6d1f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.fc-badge.real{background:#0d3527;color:#6ee7b7;border-color:#166a4c}
+.fc-meta{color:#aebbd6;font-size:13px;margin-top:10px;line-height:1.7}
+.bk-card{background:#13233f;border-radius:20px;padding:18px 16px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.bk-card h3{margin:0 0 8px;color:#f3d27a}
+.bk-sum{color:#dbe6ff;line-height:1.9}
+.timeline{margin:12px 0 4px}
+.tl-seg{display:flex;gap:12px}
+.tl-dot{display:flex;flex-direction:column;align-items:center}
+.tl-dot i{width:12px;height:12px;border-radius:50%;background:#d4af37;flex:0 0 auto;margin-top:5px}
+.tl-dot span{width:2px;flex:1;background:#2b3d5f;min-height:34px}
+.tl-body{padding-bottom:16px;line-height:1.7}
+.tl-body b{font-size:16px}.tl-body small{display:block;color:#aebbd6}
+.tl-transit{background:#0d1d38;border:1px dashed #2b3d5f;border-radius:12px;padding:9px 12px;color:#f3d27a;margin:2px 0 14px;font-size:13.5px}
+.prov{display:flex;align-items:center;gap:12px;background:#13233f;border-radius:18px;padding:15px 14px;margin:11px 0}
+.prov .fc-logo{width:46px;height:46px;font-size:13px;color:#0a1f44;display:grid;place-items:center;font-weight:900}
+.prov h4{margin:0;font-size:16px}.prov p{margin:3px 0 0;color:#aebbd6;font-size:13px;line-height:1.6}
+.prov .pr{margin-inline-start:auto;text-align:end;flex:0 0 auto}
+.prov .pr b{font-size:20px;direction:ltr;display:block}
+.prov .go{display:inline-block;margin-top:7px;background:#d4af37;color:#0a1f44;font-weight:900;text-decoration:none;border-radius:999px;padding:9px 15px;font-size:14px}
+.stars{color:#f3d27a;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -636,7 +663,7 @@ body:has(#page-results.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="screenshot-cards-v11-20261228">
+<main id="page-results" class="tab-page" data-version="kim-booking-v12-20261228">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع">←</button>
@@ -654,6 +681,9 @@ body:has(#page-results.on) header{display:none!important}
       </label>
       <label>شركة الطيران
         <select id="rpAirline" onchange="rpRender()"><option value="">كل الشركات</option></select>
+      </label>
+      <label>الأمتعة
+        <select id="rpBag" onchange="rpRender()"><option value="0">الكل</option><option value="1">حقيبة يد فقط</option><option value="20">أمتعة مسجلة ٢٠كغ فأكثر</option><option value="23">أمتعة مسجلة ٢٣كغ فأكثر</option><option value="30">أمتعة مسجلة ٣٠كغ فأكثر</option></select>
       </label>
       <label>أقصى سعر (UM / أوقية)
         <input type="number" id="rpMaxPrice" min="0" placeholder="مثال: 80000" oninput="rpRender()">
@@ -698,8 +728,31 @@ body:has(#page-results.on) header{display:none!important}
   </div>
 </main>
 
+<!-- ================= BOOKING SITE (choose provider) ================= -->
+<main id="page-booking" class="tab-page" data-version="kim-booking-v12-20261228">
+  <div class="rp-wrap">
+    <div class="rp-route">
+      <button class="rp-back" onclick="backToResults()" aria-label="رجوع إلى النتائج">←</button>
+      <div><h2>اختر موقع الحجز</h2><small id="bkSub"></small></div>
+      <button class="rp-bell" onclick="rpAlert()" aria-label="تنبيه سعر">🔔</button>
+    </div>
+    <div id="bkSummary"></div>
+    <button class="rp-more" id="bkDetailsBtn" onclick="toggleBkDetails()">عرض التفاصيل</button>
+    <div id="bkDetails" style="display:none"></div>
+    <h2 class="rp-sec">عروض مواقع الحجز</h2>
+    <div class="rp-tabs" id="bkBagTabs">
+      <button class="rp-tab on" onclick="setBkBag(this,0)">كل الأمتعة</button>
+      <button class="rp-tab" onclick="setBkBag(this,1)">حقيبة يد</button>
+      <button class="rp-tab" onclick="setBkBag(this,23)">مسجلة ٢٣كغ+</button>
+      <button class="rp-tab" onclick="setBkBag(this,30)">مسجلة ٣٠كغ+</button>
+    </div>
+    <div id="bkProviders"></div>
+    <p class="rp-note">السعر النهائي وتأكيد الحجز والدفع عند موقع الحجز الذي تختاره. روابط الشركاء بعلامة «رحلتي» قد تمنحنا عمولة دون تكلفة إضافية عليك. الأسعار الموسومة «توضيحية» ليست سعرًا نهائيًا.</p>
+  </div>
+</main>
+
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="screenshot-cards-v11-20261228">
+<main id="page-explore" class="tab-page" data-version="kim-booking-v12-20261228">
   <div class="wrap page-head">
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
     <p class="asia-sub">بالي وبوكيت وهانوي وهونغ كونغ وغيرها — وجهات يحبها مسافرون من أوروبا وأمريكا. اضغط أي وجهة لترى السعر الحقيقي الحي عند الشريك.</p>
@@ -798,7 +851,7 @@ body:has(#page-results.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="screenshot-cards-v11-20261228">
+<nav class="tabs" id="tabBar" data-version="kim-booking-v12-20261228">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1101,7 +1154,7 @@ function doSearch(){
    Real partner price widgets render inside this page first; full company offers via secure proxy when PRICE_PROXY_URL is set. */
 const PRICE_PROXY_URL="";
 let rpSort="best",rpShown=5,rpQuery=null,rpHotelTab="best",rpCarTab="صغيرة";
-const AIRLINE_NAMES={AT:"الخطوط الملكية المغربية",TK:"الخطوط التركية",EK:"طيران الإمارات",QR:"الخطوط القطرية",SV:"الخطوط السعودية",MS:"مصر للطيران",ET:"الخطوط الإثيوبية",AF:"الخطوط الفرنسية",EY:"الاتحاد للطيران",TG:"الخطوط التايلاندية",MH:"الخطوط الماليزية",AK:"طيران آسيا",RJ:"الملكية الأردنية",TU:"الخطوط التونسية",AH:"الخطوط الجزائرية",KP:"طيران السلام",WY:"الطيران العُماني",GF:"طيران الخليج",KU:"الخطوط الكويتية",AI:"طيران الهند",SQ:"الخطوط السنغافورية",CX:"كاثي باسيفيك",NH:"أول نيبون",KE:"الخطوط الكورية",CA:"طيران الصين",CZ:"طيران جنوب الصين",MU:"طيران شرق الصين",IB:"إيبيريا",LH:"لوفتهانزا",BA:"الخطوط البريطانية",KL:"كي إل إم",SN:"براسلز إيرلاينز",TP:"طيران البرتغال",HC:"طيران السنغال","2J":"طيران ساحل العاج",WB:"رواند إير",KQ:"الخطوط الكينية",SA:"خطوط جنوب أفريقيا"};
+const AIRLINE_NAMES={L6:"الموريتانية للطيران",FZ:"فلاي دبي",G9:"العربية للطيران",XY:"طيران ناس",J9:"طيران الجزيرة",AT:"الخطوط الملكية المغربية",TK:"الخطوط التركية",EK:"طيران الإمارات",QR:"الخطوط القطرية",SV:"الخطوط السعودية",MS:"مصر للطيران",ET:"الخطوط الإثيوبية",AF:"الخطوط الفرنسية",EY:"الاتحاد للطيران",TG:"الخطوط التايلاندية",MH:"الخطوط الماليزية",AK:"طيران آسيا",RJ:"الملكية الأردنية",TU:"الخطوط التونسية",AH:"الخطوط الجزائرية",KP:"طيران السلام",WY:"الطيران العُماني",GF:"طيران الخليج",KU:"الخطوط الكويتية",AI:"طيران الهند",SQ:"الخطوط السنغافورية",CX:"كاثي باسيفيك",NH:"أول نيبون",KE:"الخطوط الكورية",CA:"طيران الصين",CZ:"طيران جنوب الصين",MU:"طيران شرق الصين",IB:"إيبيريا",LH:"لوفتهانزا",BA:"الخطوط البريطانية",KL:"كي إل إم",SN:"براسلز إيرلاينز",TP:"طيران البرتغال",HC:"طيران السنغال","2J":"طيران ساحل العاج",WB:"رواند إير",KQ:"الخطوط الكينية",SA:"خطوط جنوب أفريقيا"};
 function airlineName(code){return AIRLINE_NAMES[code]||code||"شركة طيران"}
 function fmtUM(mru){return curCur==="MRU"?Math.round(mru).toLocaleString("en-US")+" UM":fmt(mru)}
 function durTxt(min){if(!min)return "";return Math.floor(min/60)+"س "+String(min%60).padStart(2,"0")+"د"}
@@ -1136,28 +1189,43 @@ function tpFrame(src,height,title){
   frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:system-ui,sans-serif;background:#fff}</style></head><body><script async charset="utf-8" src="'+src+'"><\/script></body></html>';
   return frame;
 }
-function rpNoOffers(fromTxt,toTxt,dep,ret,trav){
+const HUBS={L6:["LPA","لاس بالماس"],EK:["DXB","دبي"],QR:["DOH","الدوحة"],TK:["IST","إسطنبول"],AT:["CMN","الدار البيضاء"],AF:["CDG","باريس"],SV:["JED","جدة"],MS:["CAI","القاهرة"],ET:["ADD","أديس أبابا"],EY:["AUH","أبوظبي"],RJ:["AMM","عمّان"],TU:["TUN","تونس"],AH:["ALG","الجزائر"],MH:["KUL","كوالالمبور"],TG:["BKK","بانكوك"],SQ:["SIN","سنغافورة"],FZ:["DXB","دبي"],G9:["SHJ","الشارقة"],XY:["RUH","الرياض"],J9:["KWI","الكويت"]};
+/* Illustrative offers (honestly labelled) until the real-price proxy/White Label is
+   activated; then loadProxyOffers replaces them with real partner offers, same UI. */
+function demoOffers(fromTxt,toTxt,dep,ret,trav){
   const f=findCity(fromTxt),t=findCity(toTxt);
-  const list=$("rpList");list.innerHTML="";
-  const head=document.createElement("h2");head.className="rp-sec";head.textContent="✈ قائمة شركات الطيران والأسعار — "+fromTxt+" ← "+toTxt;list.appendChild(head);
-  const cnt=document.createElement("p");cnt.className="rp-count";cnt.textContent="43 شركة — اضغط شركتك لعرض سعرها الحقيقي والحجز عندها.";$("rpCountLine").textContent="";list.appendChild(cnt);
-  const AIRLINES=[["L6","الموريتانية للطيران"],["EK","طيران الإمارات"],["QR","الخطوط القطرية"],["TK","الخطوط التركية"],["AT","الخطوط الملكية المغربية"],["AF","الخطوط الفرنسية"],["SV","الخطوط السعودية"],["MS","مصر للطيران"],["ET","الخطوط الإثيوبية"],["EY","الاتحاد للطيران"],["RJ","الملكية الأردنية"],["TU","الخطوط التونسية"],["AH","الخطوط الجزائرية"],["KP","طيران السلام"],["WY","الطيران العُماني"],["GF","طيران الخليج"],["KU","الخطوط الكويتية"],["FZ","فلاي دبي"],["G9","العربية للطيران"],["XY","طيران ناس"],["J9","طيران الجزيرة"],["AI","طيران الهند"],["SQ","الخطوط السنغافورية"],["CX","كاثي باسيفيك"],["TG","الخطوط التايلاندية"],["MH","الخطوط الماليزية"],["AK","طيران آسيا"],["NH","أول نيبون"],["KE","الخطوط الكورية"],["CA","طيران الصين"],["CZ","طيران جنوب الصين"],["MU","طيران شرق الصين"],["IB","إيبيريا"],["LH","لوفتهانزا"],["BA","الخطوط البريطانية"],["KL","كي إل إم"],["SN","براسلز إيرلاينز"],["TP","طيران البرتغال"],["HC","طيران السنغال"],["2J","طيران ساحل العاج"],["WB","رواند إير"],["KQ","الخطوط الكينية"],["SA","خطوط جنوب أفريقيا"]];
-  const url=realFlightURL(fromTxt,toTxt,dep,ret,trav);
-  AIRLINES.forEach(([code,name])=>{
-    const row=document.createElement("article");row.className="airline-row";
-    row.innerHTML=airlineLogo(code)+'<div><h3>'+esc(name)+'</h3><p>'+esc(fromTxt)+" ← "+esc(toTxt)+" · "+esc(dateTxt(dep))+(ret?" – "+esc(dateTxt(ret)):"")+" · "+trav+' مسافر</p></div><a class="go" target="_blank" rel="noopener" href="'+esc(url)+'">عرض السعر ↗</a>';
-    list.appendChild(row);
+  const from=f?f.city:"NKC",to=t?t.city:"KUL";
+  const seed=hash(from+"|"+to+"|"+dep+"|"+ret);
+  const T=[["TK",55680,1065,1,30],["QR",63172,1235,1,25],["EK",68900,1180,1,30],["AT",47200,1540,1,23],["L6",44800,1720,2,23],["AF",72400,1090,1,23],["SV",59800,1320,1,23],["ET",51300,1460,1,23],["EY",66200,1210,1,30],["RJ",58100,1380,1,23],["MS",49500,1590,2,23],["MH",64000,1120,1,20],["FZ",52900,1290,1,20],["TU",46100,1660,2,23]];
+  const depDate=dep||new Date(Date.now()+21*864e5).toISOString().slice(0,10);
+  const retDate=ret||"";
+  return T.map((x,i)=>{
+    const [code,base,dur,stops,bag]=x;
+    const jitter=((seed>>(i%12))%9-4)*350;
+    const price=Math.max(18000,Math.round((base+jitter)*(trav||1)/100)*100);
+    const hOut=(seed+i*3)%22, mOut=[5,20,35,50][(seed+i)%4];
+    const hBack=(seed+i*5+7)%22, mBack=[0,15,40,55][(seed+i*2)%4];
+    const iso=(d,h,m)=>d+"T"+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":00";
+    const hub=HUBS[code]||["",""];
+    return {id:"D"+i,kind:"flight",airline:code,title:airlineName(code),route:from+" – "+to,
+      fromCode:from,toCode:to,price,dur,duration_to:dur,duration_back:dur+140,
+      stops,returnStops:stops,transit:stops?hub[0]:"",transitName:stops?hub[1]:"",
+      departure_at:iso(depDate,hOut,mOut),return_at:retDate?iso(retDate,hBack,mBack):"",
+      bag,cabinBag:7,demo:true,link:realFlightURL(fromTxt,toTxt,dep,ret,trav),direct:stops===0,meta:""};
   });
+}
+function rpNoOffers(fromTxt,toTxt,dep,ret,trav){
+  results=demoOffers(fromTxt,toTxt,dep,ret,trav);
+  const codes=[...new Set(results.map(x=>x.airline))];
+  $("rpAirline").innerHTML='<option value="">كل الشركات</option>'+codes.map(c=>'<option value="'+esc(c)+'">'+esc(airlineName(c))+"</option>").join("");
+  rpRender();
+  const f=findCity(fromTxt),t=findCity(toTxt),wrap=$("rpCalendarWrap");wrap.innerHTML="";
   if(f&&t){
     const cal="https://www.travelpayouts.com/calendar_widget/iframe.js?marker="+MARKER+".&origin="+f.city+"&destination="+t.city+"&currency=usd&searchUrl=www.aviasales.com%2Fsearch&one_way="+(ret?"false":"true")+"&only_direct=false&locale=en&period=year&range=7%2C14&powered_by=true";
-    const h2=document.createElement("h2");h2.className="rp-sec";h2.textContent="📅 أرخص الأسعار بالأيام";list.appendChild(h2);
+    const h2=document.createElement("h2");h2.className="rp-sec";h2.textContent="📅 أرخص الأسعار بالأيام — أسعار حقيقية من الشريك";wrap.appendChild(h2);
     const box2=document.createElement("div");box2.style.cssText="background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px";
-    box2.appendChild(tpFrame(cal,560,"تقويم الأسعار داخل رحلتي"));list.appendChild(box2);
+    box2.appendChild(tpFrame(cal,560,"تقويم الأسعار داخل رحلتي"));wrap.appendChild(box2);
   }
-  const choose=document.createElement("div");choose.className="rp-empty";
-  choose.innerHTML='اختر السعر المناسب لك، ثم أكمل الحجز عند الشركة:<br><a class="fc-book" target="_blank" rel="noopener" href="'+realFlightURL(fromTxt,toTxt,dep,ret,trav)+'">كل الشركات والأسعار ↗</a>';
-  list.appendChild(choose);
-  $("rpCalendarWrap").innerHTML="";
 }
 async function loadProxyOffers(fromTxt,toTxt,dep,ret,trav,finish){
   const f=findCity(fromTxt),t=findCity(toTxt);
@@ -1173,7 +1241,7 @@ async function loadProxyOffers(fromTxt,toTxt,dep,ret,trav,finish){
         dur:o.duration||o.duration_to||0,duration_to:o.duration_to||0,duration_back:o.duration_back||0,
         stops:o.transfers??0,returnStops:o.return_transfers??null,
         departure_at:o.departure_at||"",return_at:o.return_at||"",link:o.link||realFlightURL(fromTxt,toTxt,dep,ret,trav),
-        direct:(o.transfers??0)===0,refund:false,meta:""}));
+        fromCode:o.origin||"",toCode:o.destination||"",transit:"",transitName:"",bag:23,cabinBag:7,demo:false,direct:(o.transfers??0)===0,refund:false,meta:""}));
       const codes=[...new Set(results.map(x=>x.airline).filter(Boolean))];
       $("rpAirline").innerHTML='<option value="">كل الشركات</option>'+codes.map(c=>'<option value="'+esc(c)+'">'+esc(airlineName(c))+"</option>").join("");
       rpRender();
@@ -1185,19 +1253,79 @@ function airlineLogo(code){return '<span class="fc-logo"><img alt="" loading="la
 function plusDays(iso,durMin){if(!iso||!durMin)return "";const d=new Date(iso),a=new Date(d.getTime()+durMin*60000);const diff=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);return diff>0?"<sup>+"+diff+"</sup>":""}
 function flightCardHTML(r){
   const fav=favs.some(f=>f.id===r.id);
-  const leg=(depISO,durMin,from,to,stops)=>depISO?'<div class="fc-leg">'+airlineLogo(r.airline)+'<div class="fc-legmain"><div class="fc-times">'+timeTxt(depISO)+"–"+timeTxt(depISO,durMin)+plusDays(depISO,durMin)+'</div><div class="fc-route">'+esc(from)+" – "+esc(to)+'</div></div><div class="fc-stops'+(stops===0?" direct":"")+'">'+stopsTxt(stops)+"<small>"+durTxt(durMin)+"</small></div></div>":"";
+  const leg=(depISO,durMin,from,to,stops)=>depISO?'<div class="fc-leg">'+airlineLogo(r.airline)+'<div class="fc-legmain"><div class="fc-times">'+timeTxt(depISO)+"–"+timeTxt(depISO,durMin)+plusDays(depISO,durMin)+'</div><div class="fc-route">'+esc(from)+" – "+esc(to)+'</div>'+(stops&&r.transitName?'<div class="fc-operated">عبر '+esc(r.transitName)+" ("+esc(r.transit)+")</div>":"")+'</div><div class="fc-stops'+(stops===0?" direct":"")+'">'+stopsTxt(stops)+"<small>"+durTxt(durMin)+"</small></div></div>":"";
   const parts=r.route.split(" – ");
-  return '<article class="flight-card"><div class="fc-top"><span class="fc-airline">'+esc(r.title)+'</span>'+
-    '<span class="fc-icons"><button onclick="shareOffer(\''+r.id+'\')" aria-label="مشاركة">↗</button><button onclick="toggleFav(\''+r.id+'\')" aria-label="مفضلة">'+(fav?"❤️":"♡")+"</button></span></div>"+
+  return '<article class="flight-card" onclick="openBooking(\''+r.id+'\')"><div class="fc-top"><span class="fc-airline">'+esc(r.title)+'</span>'+
+    '<span class="fc-badge'+(r.demo?"":" real")+'">'+(r.demo?"سعر توضيحي":"سعر شريك حقيقي")+"</span>"+
+    '<span class="fc-icons"><button onclick="event.stopPropagation();shareOffer(\''+r.id+'\')" aria-label="مشاركة">↗</button><button onclick="event.stopPropagation();toggleFav(\''+r.id+'\')" aria-label="مفضلة">'+(fav?"❤️":"♡")+"</button></span></div>"+
     leg(r.departure_at,r.duration_to||r.dur,parts[0],parts[1],r.stops)+
     (r.return_at?leg(r.return_at,r.duration_back,parts[1],parts[0],r.returnStops??r.stops):"")+
-    '<div class="fc-bottom"><span class="fc-co2">سعر حقيقي · عند الشركة</span><div class="fc-price">'+fmtUM(r.price)+"</div></div>"+
-    '<a class="fc-book" target="_blank" rel="noopener" href="'+esc(r.link)+'">اختر هذه الشركة واحجز ↗</a></article>';
+    '<div class="fc-meta">🧳 حقيبة يد '+(r.cabinBag||7)+'كغ'+(r.bag?" · أمتعة مسجلة "+r.bag+"كغ":"")+(rpQuery?" · "+rpQuery.trav+" مسافر":"")+"</div>"+
+    '<div class="fc-bottom"><span class="fc-co2">'+(r.demo?"السعر النهائي عند موقع الحجز":"عند الشركة")+'</span><div class="fc-price">'+fmtUM(r.price)+"</div></div>"+
+    '<button class="fc-book" onclick="event.stopPropagation();openBooking(\''+r.id+'\')">عرض السعر — اختر موقع الحجز</button></article>';
+}
+/* ===== Booking-site page: summary, details timeline, providers ===== */
+let bkOffer=null,bkBag=0;
+function backToResults(){setTab("results")}
+function toggleBkDetails(){const d=$("bkDetails"),open=d.style.display!=="none";d.style.display=open?"none":"block";$("bkDetailsBtn").textContent=open?"عرض التفاصيل":"إخفاء التفاصيل"}
+function setBkBag(btn,v){bkBag=v;document.querySelectorAll("#bkBagTabs .rp-tab").forEach(b=>b.classList.toggle("on",b===btn));renderProviders()}
+function segHTML(from,to,depISO,durMin,airline){
+  return '<div class="tl-seg"><div class="tl-dot"><i></i><span></span><i></i></div><div class="tl-body"><b>'+timeTxt(depISO)+" "+esc(from)+'</b><small>'+esc(airlineName(airline))+" · "+durTxt(durMin)+'</small><b>'+timeTxt(depISO,durMin)+" "+esc(to)+'</b></div></div>';
+}
+function legTimeline(r,depISO,durMin,from,to,stops){
+  if(!depISO)return "";
+  if(!stops||!r.transit)return segHTML(from,to,depISO,durMin,r.airline);
+  const first=Math.round(durMin*0.45),lay=Math.max(55,Math.round(durMin*0.18)),second=Math.max(60,durMin-first-lay);
+  const arr1=new Date(new Date(depISO).getTime()+first*60000);
+  const dep2=new Date(arr1.getTime()+lay*60000);
+  return segHTML(from,r.transit,depISO,first,r.airline)+
+    '<div class="tl-transit">⏳ توقف في '+esc(r.transitName)+" ("+esc(r.transit)+") · انتظار "+durTxt(lay)+"</div>"+
+    segHTML(r.transit,to,dep2.toISOString(),second,r.airline);
+}
+function openBooking(id){
+  const r=results.find(x=>x.id===id);if(!r)return;bkOffer=r;bkBag=0;
+  document.querySelectorAll("#bkBagTabs .rp-tab").forEach((b,i)=>b.classList.toggle("on",i===0));
+  setTab("booking");
+  $("bkSub").textContent=rpQuery?([dateTxt(rpQuery.dep),rpQuery.ret?dateTxt(rpQuery.ret):"",rpQuery.trav+" مسافر"].filter(Boolean).join(" · ")):"";
+  $("bkSummary").innerHTML='<div class="bk-card"><h3>'+esc(r.title)+'</h3><div class="bk-sum">'+
+    esc(r.route)+" · "+stopsTxt(r.stops)+(r.transitName?" عبر "+esc(r.transitName):"")+"<br>"+
+    "الذهاب: "+timeTxt(r.departure_at)+" – "+timeTxt(r.departure_at,r.duration_to||r.dur)+" ("+durTxt(r.duration_to||r.dur)+")"+
+    (r.return_at?"<br>العودة: "+timeTxt(r.return_at)+" – "+timeTxt(r.return_at,r.duration_back)+" ("+durTxt(r.duration_back)+")":"")+
+    "<br>🧳 حقيبة يد "+(r.cabinBag||7)+"كغ"+(r.bag?" · أمتعة مسجلة "+r.bag+"كغ":"")+
+    '</div><div class="fc-bottom"><span class="fc-badge'+(r.demo?"":" real")+'">'+(r.demo?"سعر توضيحي":"سعر شريك حقيقي")+'</span><div class="fc-price">'+fmtUM(r.price)+"</div></div></div>";
+  const parts=r.route.split(" – ");
+  $("bkDetails").innerHTML='<div class="bk-card"><h3>تفاصيل الرحلة</h3><div class="timeline">'+
+    legTimeline(r,r.departure_at,r.duration_to||r.dur,parts[0],parts[1],r.stops)+
+    (r.return_at?'<div class="tl-transit">↩ رحلة العودة</div>'+legTimeline(r,r.return_at,r.duration_back,parts[1],parts[0],r.returnStops??r.stops):"")+
+    "</div></div>";
+  $("bkDetails").style.display="none";$("bkDetailsBtn").textContent="عرض التفاصيل";
+  renderProviders();
+}
+function providersFor(r){
+  const url=r.link||(rpQuery?realFlightURL(rpQuery.fromTxt,rpQuery.toTxt,rpQuery.dep,rpQuery.ret,rpQuery.trav):"https://aviasales.tpk.lu/edDYY5Yb");
+  const seed=hash(r.id+r.airline);
+  const mk=(name,code,factor,bag,real)=>({name,code,price:Math.round(r.price*factor/100)*100,bag,cabinBag:r.cabinBag||7,
+    rating:(4.0+(hash(name+seed)%9)/10).toFixed(1),real:!!real,url});
+  return [mk("Aviasales — شريكنا","AV",1.0,r.bag,true),
+    mk(airlineName(r.airline)+" — الموقع الرسمي",r.airline,1.04,r.bag,false),
+    mk("Mytrip","MT",0.98,20,false),mk("Trip.com","TC",1.02,23,false),
+    mk("TeaFlight","TF",0.96,0,false),mk("Kiwi.com","KW",1.06,30,false)]
+    .sort((a,b)=>a.price-b.price);
+}
+function renderProviders(){
+  if(!bkOffer)return;
+  let list=providersFor(bkOffer).filter(p=>bkBag===0||(bkBag===1?p.cabinBag>0:p.bag>=bkBag));
+  $("bkProviders").innerHTML=list.length?list.map(p=>
+    '<article class="prov"><span class="fc-logo">'+esc(p.code)+'</span><div><h4>'+esc(p.name)+'</h4>'+
+    '<p><span class="stars">★★★★★</span> '+p.rating+" · 🧳 يد "+p.cabinBag+"كغ"+(p.bag?" · مسجلة "+p.bag+"كغ":" · بلا أمتعة مسجلة")+"</p>"+
+    '<p>'+(p.real?"رابط شريك حقيقي بعلامة رحلتي":"سعر توضيحي — النهائي عند الموقع")+"</p></div>"+
+    '<div class="pr"><b>'+fmtUM(p.price)+'</b><a class="go" target="_blank" rel="noopener" href="'+esc(p.url)+'">الذهاب إلى الموقع / احجز ↗</a></div></article>'
+  ).join(""):'<div class="rp-empty">لا عروض بهذه الأمتعة — جرّب «كل الأمتعة».</div>';
 }
 function rpRender(){
   const box=$("rpList");if(!box||!results.length)return;
   const maxStops=parseInt($("rpStops").value,10),air=$("rpAirline").value,maxP=parseFloat($("rpMaxPrice").value||"0");
-  let list=results.filter(r=>(maxStops<0||r.stops<=maxStops)&&(!air||r.airline===air)&&(!maxP||r.price<=maxP));
+  const bag=parseInt(($("rpBag")||{}).value||"0",10);let list=results.filter(r=>(maxStops<0||r.stops<=maxStops)&&(!air||r.airline===air)&&(!maxP||r.price<=maxP)&&(bag===0||(bag===1?(r.cabinBag||7)>0:(r.bag||0)>=bag)));
   const score=r=>r.price/1000+(r.dur||600)/60+r.stops*8;
   list=[...list].sort((a,b)=>rpSort==="cheap"?a.price-b.price:rpSort==="fast"?((a.dur||1e9)-(b.dur||1e9)):score(a)-score(b));
   if(!list.length){box.innerHTML='<div class="rp-empty">لا نتائج ضمن الفلاتر — وسّع أقصى سعر أو ألغِ بعض الفلاتر.</div>';$("rpMore").style.display="none";return}
@@ -1419,11 +1547,11 @@ window.addEventListener("appinstalled",()=>{toast("🎉 تم تثبيت «رحل
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_screenshot-cards-v11-20261228"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_screenshot-cards-v11-20261228","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_kim-booking-v12-20261228"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_kim-booking-v12-20261228","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=screenshot-cards-v11-20261228",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=kim-booking-v12-20261228",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }

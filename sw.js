@@ -1,5 +1,5 @@
-// Rihlati service worker — screenshot-cards-v11-20261228 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-screenshot-cards-v11-20261228";
+// Rihlati service worker — kim-booking-v12-20261228 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-kim-booking-v12-20261228";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
