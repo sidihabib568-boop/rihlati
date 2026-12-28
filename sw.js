@@ -1,5 +1,5 @@
-// Rihlati service worker — prices-inside-v6-20261228 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-prices-inside-v6-20261228";
+// Rihlati service worker — prices-fix-v7-20261228 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-prices-fix-v7-20261228";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
