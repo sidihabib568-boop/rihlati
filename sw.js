@@ -1,5 +1,5 @@
-// Rihlati service worker — whitelabel-v18-20261228 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-whitelabel-v18-20261228";
+// Rihlati service worker — currency-v19-20261228 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-currency-v19-20261228";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
