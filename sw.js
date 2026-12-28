@@ -1,5 +1,5 @@
-// Rihlati service worker — partners-first-v14-20261228 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-partners-first-v14-20261228";
+// Rihlati service worker — back-button-v15-20261228 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-back-button-v15-20261228";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -10,8 +10,8 @@
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="partners-first-v14-20261228">
-<link rel="manifest" href="manifest.webmanifest?v=partners-first-v14-20261228">
+<meta name="rihlati-version" content="back-button-v15-20261228">
+<link rel="manifest" href="manifest.webmanifest?v=back-button-v15-20261228">
 <link rel="icon" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -371,7 +371,7 @@ nav.tabs button.on{color:#d96c1e;background:transparent}
 nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
 @media(max-width:640px){.dest2 .ph{height:150px}.dest2.featured .ph{height:240px}.dest2 .info{padding:13px 15px 16px}.dest2 .btns span{padding:11px 4px;font-size:14.5px}.dest-grid.asia-show{gap:12px}}
 
-/* ===== partners-first-v14-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
+/* ===== back-button-v15-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
 body:has(#page-explore.on){background:#eef1f7!important;color:#10203f!important}
 body:has(#page-explore.on) header{background:#eef1f7!important;color:#0a1f44!important;border-bottom:0!important}
 body:has(#page-explore.on) header select{background:#fff!important;color:#0a1f44!important;border:0!important}
@@ -387,7 +387,7 @@ body:has(#page-explore.on) .logo{color:#0a1f44!important}
 #page-explore label.f input{background:#fff!important;color:#10203f!important;border-color:#e2e8f4!important;color-scheme:light}
 body:has(#page-explore.on) nav.tabs{background:#fff!important;border-top:1px solid #e2e8f4!important}
 
-/* ===== partners-first-v14-20261228: bottom bar exactly like original screenshot ===== */
+/* ===== back-button-v15-20261228: bottom bar exactly like original screenshot ===== */
 body{padding-bottom:108px!important}
 nav.tabs{position:fixed!important;inset:auto 0 0 0!important;z-index:60!important;background:#fff!important;border-top:1px solid #e6eaf2!important;box-shadow:0 -6px 24px rgba(10,31,68,.08)!important;display:flex!important;padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important;overflow:visible!important}
 nav.tabs button{flex:1!important;background:transparent!important;border:0!important;color:#5f6f8d!important;font-weight:700!important;font-size:13px!important;line-height:1.35!important;padding:2px 2px 0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;position:relative!important;cursor:pointer}
@@ -409,7 +409,7 @@ body:has(#page-results.on) header{display:none!important}
 #page-results{background:#050d1f;color:#fff;min-height:100vh;padding:14px 12px 34px}
 .rp-wrap{max-width:760px;margin:0 auto}
 .rp-route{display:flex;align-items:center;gap:12px;background:#16233f;border:1px solid #22345c;border-radius:14px;padding:12px 14px}
-.rp-back{background:none;border:0;color:#fff;font-size:24px;line-height:1;padding:4px}
+.rp-back{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#e7c65a,#b8860b);border:0;color:#1c1603;font-size:15px;font-weight:900;line-height:1;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap}.rp-back:active{transform:scale(.97)}.page-back{display:inline-flex;align-items:center;gap:6px;background:#0b1e3a;border:1px solid #d4af37;color:#f3d27a;font-size:15px;font-weight:900;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:44px;margin:0 0 14px}.page-back:active{transform:scale(.97)}
 .rp-route h2{color:#fff;font-size:17px;margin:0;line-height:1.4}
 .rp-route small{color:#aebbd6;font-size:13px}
 .rp-bell{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:20px}
@@ -663,10 +663,10 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="partners-first-v14-20261228">
+<main id="page-results" class="tab-page" data-version="back-button-v15-20261228">
   <div class="rp-wrap">
     <div class="rp-route">
-      <button class="rp-back" onclick="backToSearch()" aria-label="رجوع">←</button>
+      <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
       <div><h2 id="rpTitle">نتائج البحث</h2><small id="rpSub"></small></div>
       <button class="rp-bell" onclick="rpAlert()" aria-label="تنبيه سعر">🔔</button>
     </div>
@@ -729,10 +729,10 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= BOOKING SITE (choose provider) ================= -->
-<main id="page-booking" class="tab-page" data-version="partners-first-v14-20261228">
+<main id="page-booking" class="tab-page" data-version="back-button-v15-20261228">
   <div class="rp-wrap">
     <div class="rp-route">
-      <button class="rp-back" onclick="backToResults()" aria-label="رجوع إلى النتائج">←</button>
+      <button class="rp-back" onclick="backToResults()" aria-label="رجوع إلى النتائج">← رجوع</button>
       <div><h2>اختر موقع الحجز</h2><small id="bkSub"></small></div>
       <button class="rp-bell" onclick="rpAlert()" aria-label="تنبيه سعر">🔔</button>
     </div>
@@ -752,8 +752,9 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="partners-first-v14-20261228">
+<main id="page-explore" class="tab-page" data-version="back-button-v15-20261228">
   <div class="wrap page-head">
+    <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
     <p class="asia-sub">بالي وبوكيت وهانوي وهونغ كونغ وغيرها — وجهات يحبها مسافرون من أوروبا وأمريكا. اضغط أي وجهة لترى السعر الحقيقي الحي عند الشريك.</p>
     <div class="dest-grid asia-show" id="asiaGridExplore"></div>
@@ -767,6 +768,7 @@ body:has(#page-booking.on) header{display:none!important}
 <!-- ================= MY TRIPS ================= -->
 <main id="page-trips" class="tab-page">
   <div class="wrap page-head">
+    <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <h2>🧳 رحلاتي</h2>
     <p class="sub">المفضلة والتنبيهات والبحث الأخير وخطة رحلتك — محفوظة على جهازك (localStorage).</p>
     <section class="card"><h2 style="margin-top:0">❤️ المفضلة</h2><div id="favList"></div></section>
@@ -793,6 +795,7 @@ body:has(#page-booking.on) header{display:none!important}
 <!-- ================= OFFERS ================= -->
 <main id="page-offers" class="tab-page">
   <div class="wrap page-head">
+    <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <h2>🎁 العروض</h2>
     <p class="sub">عروض شركائنا الحقيقية — احجز الآن.</p>
     <div id="partnersOffers"></div>
@@ -811,6 +814,7 @@ body:has(#page-booking.on) header{display:none!important}
 <!-- ================= ACCOUNT ================= -->
 <main id="page-account" class="tab-page">
   <div class="wrap page-head">
+    <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <h2>👤 حسابي</h2>
     <p class="sub">الحجز والدفع الحقيقيان عند شركائنا — ببطاقتك وبأمان.</p>
 
@@ -851,7 +855,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="partners-first-v14-20261228">
+<nav class="tabs" id="tabBar" data-version="back-button-v15-20261228">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1071,7 +1075,11 @@ function applyCurrency(c){
 }
 
 /* ================= Tabs ================= */
-function setTab(name){
+let curTab="home";const tabStack=[];
+function goBackTab(){const prev=tabStack.length?tabStack.pop():"home";setTab(prev,true)}
+function setTab(name,fromBack){
+  if(!fromBack&&name!==curTab){if(name==="home")tabStack.length=0;else tabStack.push(curTab)}
+  curTab=name;
   document.querySelectorAll(".tab-page").forEach(p=>p.classList.toggle("on",p.id==="page-"+name));
   document.querySelectorAll("#tabBar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
   if(name==="trips")renderTrips();
@@ -1161,7 +1169,7 @@ function durTxt(min){if(!min)return "";return Math.floor(min/60)+"س "+String(mi
 function timeTxt(iso,addMin){if(!iso)return "";const d=new Date(iso);if(isNaN(d))return "";if(addMin)d.setMinutes(d.getMinutes()+addMin);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
 function dateTxt(iso){if(!iso)return "";const d=new Date(iso+"T12:00:00");if(isNaN(d))return iso;return d.toLocaleDateString("ar",{day:"numeric",month:"short"})}
 function skeletonHTML(){let h="";for(let i=0;i<3;i++)h+='<div class="skel"><div class="row"><div class="box"></div><div style="flex:1"><div class="bar" style="width:55%"></div><div class="bar" style="width:80%"></div></div><div style="flex:.6"><div class="bar"></div><div class="bar" style="width:70%"></div></div></div><div class="row"><div class="box"></div><div style="flex:1"><div class="bar" style="width:65%"></div><div class="bar" style="width:45%"></div></div><div style="flex:.6"><div class="bar" style="width:60%"></div></div></div></div>';return h+'<h2 class="rp-sec">الفنادق</h2><div class="skel"><div class="bar" style="height:90px"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:40%"></div></div>'}
-function backToSearch(){setTab("home");setTimeout(()=>$("searchCard").scrollIntoView({behavior:"smooth"}),80)}
+function backToSearch(){tabStack.length=0;setTab("home",true);setTimeout(()=>$("searchCard").scrollIntoView({behavior:"smooth"}),80)}
 function toggleRpPanel(id){const el=$(id);const open=el.classList.contains("open");document.querySelectorAll(".rp-panel").forEach(p=>p.classList.remove("open"));if(!open)el.classList.add("open")}
 function setRpSort(v){rpSort=v;rpShown=5;$("rpSortSel").value=v;document.querySelectorAll("#rpTabs .rp-tab").forEach(b=>b.classList.toggle("on",b.dataset.sort===v));rpRender()}
 function rpShowMore(){rpShown+=5;rpRender()}
@@ -1266,7 +1274,7 @@ function flightCardHTML(r){
 }
 /* ===== Booking-site page: summary, details timeline, providers ===== */
 let bkOffer=null,bkBag=0;
-function backToResults(){setTab("results")}
+function backToResults(){if(tabStack.length&&tabStack[tabStack.length-1]==="results")tabStack.pop();setTab("results",true)}
 function toggleBkDetails(){const d=$("bkDetails"),open=d.style.display!=="none";d.style.display=open?"none":"block";$("bkDetailsBtn").textContent=open?"عرض التفاصيل":"إخفاء التفاصيل"}
 function setBkBag(btn,v){bkBag=v;document.querySelectorAll("#bkBagTabs .rp-tab").forEach(b=>b.classList.toggle("on",b===btn));renderProviders()}
 function segHTML(from,to,depISO,durMin,airline){
@@ -1557,11 +1565,11 @@ window.addEventListener("appinstalled",()=>{toast("🎉 تم تثبيت «رحل
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_partners-first-v14-20261228"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_partners-first-v14-20261228","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_back-button-v15-20261228"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_back-button-v15-20261228","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=partners-first-v14-20261228",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=back-button-v15-20261228",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
