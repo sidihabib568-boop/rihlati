@@ -1,5 +1,5 @@
 // Rihlati service worker for GitHub Pages (root scope, real separate file).
-const CACHE = "rihlati-shell-v1";
+const CACHE = "rihlati-shell-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
