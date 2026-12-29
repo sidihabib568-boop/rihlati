@@ -20,8 +20,8 @@ window.addEventListener("appinstalled",function(){window.__rihlatiInstallPrompt=
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="audit-v40-20261229">
-<link rel="manifest" href="manifest.webmanifest?v=audit-v40-20261229">
+<meta name="rihlati-version" content="panel-v41-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=panel-v41-20261229">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -472,6 +472,14 @@ body:has(#page-results.on) header{display:none!important}
 .rp-empty{background:#101c33;border:1px dashed #2a3a5c;border-radius:18px;padding:20px;color:#dbe6ff;line-height:1.8;margin:12px 0}
 .rp-note{color:#8fa1c4;font-size:13px;line-height:1.7;margin:16px 2px}
 
+
+/* ===== panel-v41: internal service panel like price results page ===== */
+body:has(#page-service.on){background:#081426!important}
+body:has(#page-service.on) header{display:none!important}
+#page-service{background:#081426;color:#fff;min-height:100vh;padding:14px 12px 34px}
+#page-service .svc-note{color:#8fa1c4;font-size:13px;line-height:1.7;margin:16px 2px}
+#page-service select{width:100%;margin:8px 0;padding:13px;border-radius:12px;border:1px solid rgba(243,210,122,.5);background:#0d2a5c;color:#fff;font-weight:700;font-size:16px}
+
 /* ===== drive-airlines-v10: long airline price list page ===== */
 .airline-row{display:flex;align-items:center;gap:12px;background:#101c33;border:1px solid #1e2c4a;border-radius:16px;padding:14px;margin:10px 0;color:#fff}
 .airline-row .fc-logo{width:46px;height:46px;font-size:14px}
@@ -681,12 +689,12 @@ body:has(#page-booking.on) header{display:none!important}
     <h2>🧳 خدمات <span class="gold">رحلتك</span> <span class="badge real">حجز حقيقي</span></h2>
     <p class="sub">خدمات حقيقية عند شركائنا — احجز الآن.</p>
     <div class="svc-grid">
-      <div class="svc"><div class="ic">🎡</div><h3>أنشطة وجولات</h3><p>جولات وأنشطة في آسيا والعالم عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">احجز نشاطًا ↗</a></div>
-      <div class="svc"><div class="ic">🎟️</div><h3>تذاكر المعالم</h3><p>تذاكر متاحف ومعالم عند شريكنا Tiqets.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://tiqets.tpk.lu/yimiQMmU" data-href="https://tiqets.tpk.lu/yimiQMmU">احجز تذكرة ↗</a></div>
-      <div class="svc"><div class="ic">🕋</div><h3>العمرة</h3><p>رحلات إلى جدة والمدينة المنورة للعمرة — كل شركائنا هنا:</p><span class="badge real">بحث حقيقي</span><div><a class="btn small" target="_blank" rel="noopener" data-dest="JED" data-kind="flight" href="https://aviasales.tpk.lu/edDYY5Yb">✈ طيران جدة — Aviasales ↗</a><a class="btn small" target="_blank" rel="noopener" data-dest="MED" data-kind="flight" href="https://aviasales.tpk.lu/edDYY5Yb">✈ طيران المدينة — Aviasales ↗</a><a class="btn small" target="_blank" rel="noopener" data-dest="MAK" data-kind="hotel" href="https://search.hotellook.com/hotels?destination=Makkah&amp;marker=831124">🏨 فنادق مكة — Hotellook ↗</a><a class="btn small" target="_blank" rel="noopener" data-dest="MED" data-kind="hotel" href="https://search.hotellook.com/hotels?destination=Madinah&amp;marker=831124">🏨 فنادق المدينة — Hotellook ↗</a><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">🎡 أنشطة ونقل — Klook ↗</a><a class="btn small" target="_blank" rel="noopener" href="https://tiqets.tpk.lu/yimiQMmU" data-href="https://tiqets.tpk.lu/yimiQMmU">🎟️ تذاكر — Tiqets ↗</a><a class="btn small" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ" data-href="https://airalo.tpk.lu/cme7J7KJ">📶 eSIM السعودية — Airalo ↗</a><a class="btn small" target="_blank" rel="noopener" href="https://www.nusuk.sa" data-href="https://www.nusuk.sa">🛂 تأشيرة العمرة — نسك الرسمية ↗</a></div><small class="note">روابط شركاء: قد نكسب عمولة دون تكلفة إضافية عليك. الأسعار والحجز والدفع عند الشريك.</small></div>
-      <div class="svc"><div class="ic">🛂</div><h3>التأشيرة الإلكترونية eVisa</h3><p>اختر أي دولة من آسيا أو أوروبا، وسنفتح لك بوابتها الحكومية الرسمية. تحقق من أهليتك حسب جنسيتك — «رحلتي» لا تبيع التأشيرات.</p><span class="badge real">بوابات رسمية</span><select id="eVisaCountry" aria-label="اختر دولة التأشيرة" style="display:block;width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(243,210,122,.5);background:#0d2a5c;color:#fff;font-weight:700"><optgroup label="🌏 آسيا"><option value="https://malaysiavisa.imi.gov.my">ماليزيا</option><option value="https://thaievisa.go.th">تايلاند</option><option value="https://evisa.imigrasi.go.id">إندونيسيا</option><option value="https://evisa.gov.vn">فيتنام</option><option value="https://indianvisaonline.gov.in/evisa/">الهند</option><option value="https://eta.gov.lk">سريلانكا</option><option value="https://www.evisa.gov.kh">كمبوديا</option><option value="https://www.ica.gov.sg/enter-transit-depart/entering-singapore/check-if-you-need-an-entry-visa">سنغافورة — تحقق هل تحتاج تأشيرة</option><option value="https://www.evisa.mofa.go.jp">اليابان</option><option value="https://www.k-eta.go.kr">كوريا الجنوبية K-ETA</option><option value="https://laoevisa.gov.la">لاوس</option><option value="https://evisa.moip.gov.mm">ميانمار</option><option value="https://evisa.gov.ph">الفلبين</option></optgroup><optgroup label="🇪🇺 أوروبا"><option value="https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en">شنغن — إرشاد الاتحاد الأوروبي الرسمي</option><option value="https://www.france-visas.gouv.fr">فرنسا / شنغن France-Visas</option><option value="https://www.gov.uk/apply-uk-visa">بريطانيا</option><option value="https://www.irishimmigration.ie/coming-to-visit-ireland/">أيرلندا</option><option value="https://www.evisa.gov.tr">تركيا</option><option value="https://www.evisa.gov.ge">جورجيا</option><option value="https://evisa.gov.az/en/">أذربيجان</option><option value="https://evisa.mfa.am">أرمينيا</option><option value="https://evisa.gov.md">مولدوفا</option><option value="https://evisa.mfa.gov.ua">أوكرانيا</option></optgroup></select><button class="btn small" onclick="eVisaGo()">افتح البوابة الرسمية ↗</button></div>
-      <div class="svc"><div class="ic">🚗</div><h3>تأجير سيارة</h3><p>أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">ابحث عند Klook ↗</a></div>
-      <div class="svc"><div class="ic">📶</div><h3>شريحة eSIM</h3><p>إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ" data-href="https://airalo.tpk.lu/cme7J7KJ">اشترِ eSIM ↗</a></div>
+      <div class="svc" onclick="openService('activities')" style="cursor:pointer"><div class="ic">🎡</div><h3>أنشطة وجولات</h3><p>جولات وأنشطة في آسيا والعالم عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('activities')">احجز نشاطًا ←</button></div>
+      <div class="svc" onclick="openService('tickets')" style="cursor:pointer"><div class="ic">🎟️</div><h3>تذاكر المعالم</h3><p>تذاكر متاحف ومعالم عند شريكنا Tiqets.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('tickets')">احجز تذكرة ←</button></div>
+      <div class="svc" onclick="openService('umrah')" style="cursor:pointer"><div class="ic">🕋</div><h3>العمرة</h3><p>رحلات إلى جدة والمدينة المنورة للعمرة عند شركائنا.</p><span class="badge real">بحث حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('umrah')">كل شركاء العمرة ←</button></div>
+      <div class="svc" onclick="openService('evisa')" style="cursor:pointer"><div class="ic">🛂</div><h3>التأشيرة الإلكترونية eVisa</h3><p>بوابات حكومية رسمية لدول آسيا وأوروبا.</p><span class="badge real">بوابات رسمية</span><button class="btn small" onclick="event.stopPropagation();openService('evisa')">اختر الدولة ←</button></div>
+      <div class="svc" onclick="openService('car')" style="cursor:pointer"><div class="ic">🚗</div><h3>تأجير سيارة</h3><p>أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('car')">ابحث عند Klook ←</button></div>
+      <div class="svc" onclick="openService('esim')" style="cursor:pointer"><div class="ic">📶</div><h3>شريحة eSIM</h3><p>إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('esim')">اشترِ eSIM ←</button></div>
     </div>
 
     <!-- currency converter -->
@@ -722,7 +730,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="audit-v40-20261229">
+<main id="page-results" class="tab-page" data-version="panel-v41-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -746,8 +754,21 @@ body:has(#page-booking.on) header{display:none!important}
   </div>
 </main>
 
+
+<!-- ================= SERVICE PANEL (internal page like price results) ================= -->
+<main id="page-service" class="tab-page" data-version="panel-v41-20261229">
+  <div class="rp-wrap">
+    <div class="rp-route">
+      <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
+      <div><h2 id="svcTitle">خدمات رحلتك</h2><small id="svcSub"></small></div>
+    </div>
+    <div id="svcBody"></div>
+    <p class="svc-note">روابط شركاء: قد نكسب عمولة دون تكلفة إضافية عليك. الأسعار والحجز والدفع عند الشريك.</p>
+  </div>
+</main>
+
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="audit-v40-20261229">
+<main id="page-explore" class="tab-page" data-version="panel-v41-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -870,7 +891,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="audit-v40-20261229">
+<nav class="tabs" id="tabBar" data-version="panel-v41-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1489,6 +1510,54 @@ function destPriceURL(code,kind){
   return realFlightURL(from,destLabel(code),dep,ret,trav);
 }
 
+
+/* panel-v41: tapping a service opens internal panel page like price results */
+const EVISA_ASIA=[["ماليزيا","https://malaysiavisa.imi.gov.my"],["تايلاند","https://thaievisa.go.th"],["إندونيسيا","https://evisa.imigrasi.go.id"],["فيتنام","https://evisa.gov.vn"],["الهند","https://indianvisaonline.gov.in/evisa/"],["سريلانكا","https://eta.gov.lk"],["كمبوديا","https://www.evisa.gov.kh"],["سنغافورة — تحقق هل تحتاج تأشيرة","https://www.ica.gov.sg/enter-transit-depart/entering-singapore/check-if-you-need-an-entry-visa"],["اليابان","https://www.evisa.mofa.go.jp"],["كوريا الجنوبية K-ETA","https://www.k-eta.go.kr"],["لاوس","https://laoevisa.gov.la"],["ميانمار","https://evisa.moip.gov.mm"],["الفلبين","https://evisa.gov.ph"]];
+const EVISA_EUROPE=[["شنغن — إرشاد الاتحاد الأوروبي الرسمي","https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"],["فرنسا / شنغن France-Visas","https://www.france-visas.gouv.fr"],["بريطانيا","https://www.gov.uk/apply-uk-visa"],["أيرلندا","https://www.irishimmigration.ie/coming-to-visit-ireland/"],["تركيا","https://www.evisa.gov.tr"],["جورجيا","https://www.evisa.gov.ge"],["أذربيجان","https://evisa.gov.az/en/"],["أرمينيا","https://evisa.mfa.am"],["مولدوفا","https://evisa.gov.md"],["أوكرانيا","https://evisa.mfa.gov.ua"]];
+function svcRow(ic,title,desc,href,label,extra){
+  const dh=(extra&&extra.indexOf("data-dest")>=0)?"":' data-href="'+href+'"';
+  return '<div class="airline-row"><div class="fc-logo">'+ic+'</div><div><h3>'+title+'</h3><p>'+desc+'</p></div>'+
+  '<a class="go" target="_blank" rel="noopener" href="'+href+'"'+dh+' '+(extra||"")+'>'+label+' ↗</a></div>';
+}
+function openService(key){
+  const T={umrah:["🕋 العمرة — كل شركائنا","طيران وفنادق وأنشطة وتذاكر وeSIM وتأشيرة نسك"],
+    evisa:["🛂 التأشيرة الإلكترونية eVisa","اختر أي دولة من آسيا أو أوروبا — بوابتها الحكومية الرسمية"],
+    activities:["🎡 أنشطة وجولات","جولات وأنشطة عند شركائنا"],
+    tickets:["🎟️ تذاكر المعالم","تذاكر متاحف ومعالم عند شركائنا"],
+    car:["🚗 تأجير سيارة","نقل وخدمات وجهتك عند شركائنا"],
+    esim:["📶 شريحة eSIM","إنترنت فوري عند الوصول دون تبديل شريحتك"]};
+  const t=T[key]||T.activities;
+  $("svcTitle").textContent=t[0];$("svcSub").textContent=t[1];
+  let h="";
+  if(key==="umrah"){
+    h+=svcRow("✈","طيران جدة — Aviasales","أسعار طيران حقيقية إلى جدة بمدينة مغادرتك وتواريخك وعدد المسافرين.","https://aviasales.tpk.lu/edDYY5Yb","الأسعار",'data-dest="JED" data-kind="flight"');
+    h+=svcRow("✈","طيران المدينة — Aviasales","أسعار طيران حقيقية إلى المدينة المنورة.","https://aviasales.tpk.lu/edDYY5Yb","الأسعار",'data-dest="MED" data-kind="flight"');
+    h+=svcRow("🏨","فنادق مكة — Hotellook","أسعار فنادق حقيقية في مكة بتواريخك وعدد الضيوف.","https://search.hotellook.com/hotels?destination=Makkah&marker=831124","الأسعار",'data-dest="MAK" data-kind="hotel"');
+    h+=svcRow("🏨","فنادق المدينة — Hotellook","أسعار فنادق حقيقية في المدينة المنورة.","https://search.hotellook.com/hotels?destination=Madinah&marker=831124","الأسعار",'data-dest="MED" data-kind="hotel"');
+    h+=svcRow("🎡","أنشطة ونقل — Klook","أنشطة ونقل وخدمات في وجهتك.","https://klook.tpk.lu/BnBIwosk","احجز");
+    h+=svcRow("🎟️","تذاكر — Tiqets","تذاكر معالم وأنشطة.","https://tiqets.tpk.lu/yimiQMmU","احجز");
+    h+=svcRow("📶","eSIM السعودية — Airalo","إنترنت في السعودية دون تجوال ودون تبديل شريحتك.","https://airalo.tpk.lu/cme7J7KJ","اشترِ");
+    h+=svcRow("🛂","تأشيرة العمرة — نسك الرسمية","منصة نسك الحكومية الرسمية لتأشيرة العمرة والباقات.","https://www.nusuk.sa","افتح");
+  }else if(key==="evisa"){
+    h+='<p class="rp-note">تحقق من أهليتك حسب جنسيتك — «رحلتي» لا تبيع التأشيرات، والضغط يفتح البوابة الحكومية الرسمية للدولة.</p>';
+    h+='<h2 class="rp-sec">🌏 آسيا</h2>'+EVISA_ASIA.map(c=>svcRow("🛂",c[0],"بوابة حكومية رسمية",c[1],"افتح")).join("");
+    h+='<h2 class="rp-sec">🇪🇺 أوروبا</h2>'+EVISA_EUROPE.map(c=>svcRow("🛂",c[0],"بوابة حكومية رسمية",c[1],"افتح")).join("");
+  }else if(key==="activities"){
+    h+=svcRow("🎡","Klook — أنشطة وجولات","جولات وأنشطة وتذاكر في وجهتك، خاصة آسيا.","https://klook.tpk.lu/BnBIwosk","احجز نشاطًا");
+    h+=svcRow("🎟️","Tiqets — تذاكر المعالم","تذاكر متاحف ومعالم وجولات.","https://tiqets.tpk.lu/yimiQMmU","احجز تذكرة");
+  }else if(key==="tickets"){
+    h+=svcRow("🎟️","Tiqets — تذاكر المعالم","تذاكر متاحف ومعالم عند شريكنا Tiqets.","https://tiqets.tpk.lu/yimiQMmU","احجز تذكرة");
+    h+=svcRow("🎡","Klook — أنشطة وجولات","جولات وأنشطة وتذاكر في وجهتك.","https://klook.tpk.lu/BnBIwosk","احجز نشاطًا");
+  }else if(key==="car"){
+    h+=svcRow("🚗","Klook — نقل وخدمات الوجهة","نقل وأنشطة وخدمات وجهتك عند شريكنا Klook.","https://klook.tpk.lu/BnBIwosk","ابحث");
+  }else if(key==="esim"){
+    h+=svcRow("📶","Airalo — شريحة eSIM","إنترنت فوري عند الوصول لأكثر من ٢٠٠ بلد، دون تبديل شريحتك.","https://airalo.tpk.lu/cme7J7KJ","اشترِ eSIM");
+  }
+  $("svcBody").innerHTML=h;
+  setTab("service");
+  if(typeof __fixAllPartnerAnchors==="function")__fixAllPartnerAnchors();
+}
+
 function eVisaGo(){
   const sel=$("eVisaCountry");
   if(sel&&sel.value){if(typeof __touchNav==="function"&&__touchNav()){location.href=sel.value;return}
@@ -1604,7 +1673,7 @@ function convert(){
   $("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) — audit-v40-20261229 =================
+/* ================= Install (PWA) — panel-v41-20261229 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -1680,11 +1749,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit-v40-20261229"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit-v40-20261229","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_panel-v41-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_panel-v41-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=audit-v40-20261229",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=panel-v41-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
