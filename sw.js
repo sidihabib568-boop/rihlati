@@ -1,5 +1,5 @@
-// Rihlati service worker — esim-v31-20261229 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-esim-v31-20261229";
+// Rihlati service worker — services-v32-20261229 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-services-v32-20261229";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 const ICONS = ["./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", (event) => {
