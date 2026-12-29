@@ -20,8 +20,8 @@ window.addEventListener("appinstalled",function(){window.__rihlatiInstallPrompt=
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="services-v32-20261229">
-<link rel="manifest" href="manifest.webmanifest?v=services-v32-20261229">
+<meta name="rihlati-version" content="destprices-v33-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=destprices-v33-20261229">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -363,9 +363,10 @@ body.explore-light .logo{color:var(--navy)}
 .dest2 .ct{color:#7c8aa5;font-size:14px;margin-bottom:8px}
 .dest2 .line{color:var(--navy);font-weight:900;font-size:18px;line-height:1.75;white-space:nowrap}
 .dest2:not(.featured) .line{font-size:15.5px;white-space:normal}
+.city-card .cc-btns{display:flex;gap:6px;margin-top:8px}.city-card .cc-btns a{flex:1;text-align:center;padding:7px 2px;border-radius:999px;font-weight:900;font-size:12.5px;text-decoration:none}.city-card .cc-fl{background:var(--navy);color:#fff}.city-card .cc-ht{background:#f3e5c3;color:var(--navy)}
 .dest2 .line .ic{color:var(--navy);margin-inline-end:6px}
 .dest2 .btns{display:flex;gap:12px;margin-top:14px}
-.dest2 .btns span{flex:1;text-align:center;padding:14px 6px;border-radius:999px;font-weight:900;font-size:16px}
+.dest2 .btns span,.dest2 .btns a{flex:1;text-align:center;padding:14px 6px;border-radius:999px;font-weight:900;font-size:16px;text-decoration:none;display:block}
 .dest2 .btns .fl{background:var(--navy);color:#fff}
 .dest2 .btns .ht{background:#f3e5c3;color:var(--navy)}
 #page-explore .city-card{background:#fff;border:1px solid #e2e8f4;color:var(--ink)}
@@ -583,7 +584,7 @@ body:has(#page-booking.on) header{display:none!important}
 .rp-partner-grid{display:grid;gap:0}
 @media(min-width:700px){.rp-partner-grid{grid-template-columns:1fr 1fr;gap:0 12px}}
 
-/* ===== services-v32-20261229: prominent eSIM (Airalo accepted partner) ===== */
+/* ===== destprices-v33-20261229: prominent eSIM (Airalo accepted partner) ===== */
 .esim-hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#12315f,#0a1f44 55%,#071530);border:1.5px solid rgba(212,175,55,.75);border-radius:24px;padding:22px 20px;margin:18px 0;color:#fff;box-shadow:0 16px 38px rgba(0,0,0,.32)}
 .esim-hero::before{content:"📶";position:absolute;inset-inline-end:-8px;top:-22px;font-size:118px;opacity:.14;transform:rotate(-10deg)}
 .esim-hero h2{margin:0 0 8px;color:#f3d27a;font-size:25px;line-height:1.35}
@@ -611,7 +612,7 @@ body:has(#page-booking.on) header{display:none!important}
 <main id="page-home" class="tab-page on">
   <section class="hero">
     <div class="hero-bg" role="img" aria-label="جناح طائرة فوق سحب ذهبية وقت الغروب"></div>
-    <div class="hero-shade"></div><div class="arc"></div><div class="bali-card"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600&auto=format&fit=crop" alt="بالي"><div>بالي<small>ابحث عن السعر الحقيقي</small></div></div>
+    <div class="hero-shade"></div><div class="arc"></div><div class="bali-card" style="cursor:pointer" onclick="destGo('DPS','flight')" title="أسعار طيران بالي الحقيقية"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600&auto=format&fit=crop" alt="بالي"><div>بالي<small>ابحث عن السعر الحقيقي</small></div></div>
     <div class="hero-in">
       <span class="eyebrow">رحلتي · 16 لغة</span>
       <h1><span id="heroTitle">قارن</span> <span class="gold-word" id="heroGold">الطيران</span><br><span id="heroTail">والفنادق بالعربية</span></h1>
@@ -693,7 +694,7 @@ body:has(#page-booking.on) header{display:none!important}
 
     <!-- Asia -->
     <h2>🌏 وجهات <span class="gold">آسيا</span> المحبوبة <span class="badge real">ابحث عن السعر الحقيقي</span></h2>
-    <p class="sub">من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا.</p>
+    <p class="sub">من كوالالمبور إلى طوكيو — اضغط «الطيران» أو «الفنادق» في أي بطاقة لتنتقل مباشرة إلى الأسعار الحقيقية عند شريكنا.</p>
     <div class="dest-grid" id="asiaGrid"></div>
 
     <!-- services -->
@@ -767,14 +768,14 @@ body:has(#page-booking.on) header{display:none!important}
 
     <!-- cheapest destinations -->
     <h2>💸 وجهات <span class="gold">قريبة</span> من نواكشوط <span class="badge real">ابحث عن السعر الحقيقي</span></h2>
-    <p class="sub">اضغط أي وجهة لبدء البحث الحقيقي إليها.</p>
+    <p class="sub">اضغط أي وجهة لتنتقل مباشرة إلى أسعار طيرانها الحقيقية عند شريكنا.</p>
     <div class="cheap-grid">
-      <button class="cheap-card" onclick="pickDest('BJL')"><span class="code">BJL</span><b>بانجول</b><div class="pr">ابحث الآن ✈</div></button>
-      <button class="cheap-card" onclick="pickDest('CKY')"><span class="code">CKY</span><b>كوناكري</b><div class="pr">ابحث الآن ✈</div></button>
-      <button class="cheap-card" onclick="pickDest('RAK')"><span class="code">RAK</span><b>مراكش</b><div class="pr">ابحث الآن ✈</div></button>
-      <button class="cheap-card" onclick="pickDest('AGA')"><span class="code">AGA</span><b>أكادير</b><div class="pr">ابحث الآن ✈</div></button>
-      <button class="cheap-card" onclick="pickDest('DKR')"><span class="code">DKR</span><b>داكار</b><div class="pr">ابحث الآن ✈</div></button>
-      <button class="cheap-card" onclick="pickDest('CMN')"><span class="code">CMN</span><b>الدار البيضاء</b><div class="pr">ابحث الآن ✈</div></button>
+      <button class="cheap-card" onclick="destGo('BJL','flight')"><span class="code">BJL</span><b>بانجول</b><div class="pr">ابحث الآن ✈</div></button>
+      <button class="cheap-card" onclick="destGo('CKY','flight')"><span class="code">CKY</span><b>كوناكري</b><div class="pr">ابحث الآن ✈</div></button>
+      <button class="cheap-card" onclick="destGo('RAK','flight')"><span class="code">RAK</span><b>مراكش</b><div class="pr">ابحث الآن ✈</div></button>
+      <button class="cheap-card" onclick="destGo('AGA','flight')"><span class="code">AGA</span><b>أكادير</b><div class="pr">ابحث الآن ✈</div></button>
+      <button class="cheap-card" onclick="destGo('DKR','flight')"><span class="code">DKR</span><b>داكار</b><div class="pr">ابحث الآن ✈</div></button>
+      <button class="cheap-card" onclick="destGo('CMN','flight')"><span class="code">CMN</span><b>الدار البيضاء</b><div class="pr">ابحث الآن ✈</div></button>
     </div>
 
     <!-- partners -->
@@ -785,7 +786,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="services-v32-20261229">
+<main id="page-results" class="tab-page" data-version="destprices-v33-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -816,7 +817,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="services-v32-20261229">
+<main id="page-explore" class="tab-page" data-version="destprices-v33-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -939,7 +940,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="services-v32-20261229">
+<nav class="tabs" id="tabBar" data-version="destprices-v33-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1523,16 +1524,54 @@ function renderTrips(){
 
 /* ================= Asia cards + Explore + Partners ================= */
 function priceMRU(mru){return fmt(mru)}
+/* ===== destprices-v33: destination cards go straight to real prices =====
+   الطيران -> Aviasales marked route prices; الفنادق -> Hotellook marked prices.
+   Uses current origin/dates/passengers from search, else app defaults
+   (NKC, +21/+28 days, 2 travellers). Href is refreshed on tap (capture,
+   registered before the partner-transition handler) so changed search
+   values are honoured; the beautiful transition then reserves the tab. */
+const DEST_EXTRA={BJL:["بانجول","Banjul"],CKY:["كوناكري","Conakry"],AGA:["أكادير","Agadir"],DPS:["بالي","Bali"],HKT:["بوكيت","Phuket"]};
+function destLabel(code){
+  const c=CITIES.find(x=>x.city===code);if(c)return cityLabel(c);
+  const a=ASIA.find(x=>x[0]===code);if(a)return a[1]+" ("+code+")";
+  const e=DEST_EXTRA[code];return (e?e[0]:code)+" ("+code+")";
+}
+function destPriceURL(code,kind){
+  const today=new Date();const iso=d=>d.toISOString().slice(0,10);
+  const plus=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return iso(d)};
+  let dep=($("depIn")||{}).value||"",ret=($("retIn")||{}).value||"";
+  if(!dep||dep<iso(today))dep=plus(21);
+  if(!ret||ret<dep)ret=plus(28);
+  const trav=parseInt(($("travIn")||{}).value||"2",10)||2;
+  const from=(($("fromIn")||{}).value||"").trim()||"نواكشوط (NKC)";
+  if(kind==="hotel"){
+    const c=CITIES.find(x=>x.city===code),a=ASIA.find(x=>x[0]===code),e=DEST_EXTRA[code];
+    const dest=c?c.en:(a?a[2]:(e?e[1]:code));
+    return realHotelURL(dest,dep,ret,trav);
+  }
+  return realFlightURL(from,destLabel(code),dep,ret,trav);
+}
+function destGo(code,kind){
+  const a=document.createElement("a");
+  a.href=destPriceURL(code,kind);a.target="_blank";a.rel="noopener";
+  a.textContent=kind==="hotel"?"Hotellook":"Aviasales";
+  document.body.appendChild(a);a.click();a.remove();
+}
+document.addEventListener("click",function(e){
+  const path=e.composedPath?e.composedPath():[e.target];
+  const anchor=path.find(n=>n&&n.tagName==="A"&&n.dataset&&n.dataset.dest);
+  if(anchor)anchor.href=destPriceURL(anchor.dataset.dest,anchor.dataset.kind||"flight");
+},true);
 function asiaCardHTML(a,i){
   const fav=favs.some(f=>f.id==="DEST-"+a[0]);
-  return '<article class="dest2'+(i===0?" featured":"")+'" onclick="pickDest(\''+a[0]+'\')">'+
+  return '<article class="dest2'+(i===0?" featured":"")+'" onclick="destGo(\''+a[0]+'\',\'flight\')" title="أسعار طيران '+esc(a[1])+' الحقيقية">'+
     '<div class="ph"><img loading="lazy" alt="'+esc(a[2])+'" src="https://images.unsplash.com/'+a[5]+'?q=80&w=1200&auto=format&fit=crop" onerror="this.onerror=null;this.src=\''+HERO_IMG+'\'">'+
     '<button class="fav'+(fav?" on":"")+'" onclick="event.stopPropagation();toggleDestFav(\''+a[0]+'\',\''+a[1]+'\')" aria-label="مفضلة">'+(fav?"❤️":"🤍")+"</button>"+
     '<span class="nm">'+a[1]+'</span><span class="sample">السعر الحقيقي عند البحث</span></div>'+
     '<div class="info"><div class="ct">'+a[3]+" · "+a[0]+'</div>'+
     '<div class="line"><span class="ic">✈</span>طيران: ابحث عن السعر الحقيقي</div>'+
     '<div class="line"><span class="ic">▦</span>فنادق: ابحث عن السعر الحقيقي</div>'+
-    '<div class="btns"><span class="fl">الطيران</span><span class="ht">الفنادق</span></div></div></article>';
+    '<div class="btns"><a class="fl" data-dest="'+a[0]+'" data-kind="flight" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"flight"))+'">✈ الطيران — الأسعار ↗</a><a class="ht" data-dest="'+a[0]+'" data-kind="hotel" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"hotel"))+'">🏨 الفنادق — الأسعار ↗</a></div></div></article>';
 }
 function renderAsia(){
   const html=ASIA.map(asiaCardHTML).join("");
@@ -1561,7 +1600,7 @@ function renderExplore(){
   const q=($("exploreSearch").value||"").trim().toLowerCase();
   const list=CITIES.filter(c=>!q||c.ar.includes(q)||c.en.toLowerCase().includes(q)||c.country.includes(q)||c.city.toLowerCase()===q);
   $("exploreGrid").innerHTML=list.length?list.map(c=>
-    '<button class="city-card" onclick="pickDest(\''+c.city+'\')"><span class="code">'+c.city+"</span><b>"+c.ar+"</b><span>"+c.en+" · "+c.country+"</span></button>"
+    '<div class="city-card" style="cursor:pointer" onclick="destGo(\''+c.city+'\',\'flight\')" title="أسعار طيران '+esc(c.ar)+' الحقيقية"><span class="code">'+c.city+"</span><b>"+c.ar+"</b><span>"+c.en+" · "+c.country+'</span><span class="cc-btns"><a class="cc-fl" data-dest="'+c.city+'" data-kind="flight" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(c.city,"flight"))+'">✈ الطيران ↗</a><a class="cc-ht" data-dest="'+c.city+'" data-kind="hotel" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(c.city,"hotel"))+'">🏨 الفنادق ↗</a></span></div>'
   ).join(""):'<div class="empty">لا مدينة مطابقة — جرّب اسمًا آخر.</div>';
 }
 function renderPartners(){
@@ -1588,7 +1627,7 @@ function convert(){
   $("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) — services-v32-20261229 =================
+/* ================= Install (PWA) — destprices-v33-20261229 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -1664,11 +1703,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_services-v32-20261229"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_services-v32-20261229","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_destprices-v33-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_destprices-v33-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=services-v32-20261229",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=destprices-v33-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
