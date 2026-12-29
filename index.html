@@ -14,8 +14,8 @@
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="noform-v25-20261228">
-<link rel="manifest" href="manifest.webmanifest?v=noform-v25-20261228">
+<meta name="rihlati-version" content="transition-v26-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=transition-v26-20261229">
 <link rel="icon" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -377,7 +377,7 @@ nav.tabs button.on{color:#d96c1e;background:transparent}
 nav.tabs button[data-tab="trips"] .ic{border-color:#fff}
 @media(max-width:640px){.dest2 .ph{height:150px}.dest2.featured .ph{height:240px}.dest2 .info{padding:13px 15px 16px}.dest2 .btns span{padding:11px 4px;font-size:14.5px}.dest-grid.asia-show{gap:12px}}
 
-/* ===== noform-v25-20261228: Explore light Asia first, white city cards (cache-bust fix) ===== */
+/* ===== transition-v26-20261229: Explore light Asia first, white city cards (cache-bust fix) ===== */
 body:has(#page-explore.on){background:#eef1f7!important;color:#10203f!important}
 body:has(#page-explore.on) header{background:#eef1f7!important;color:#0a1f44!important;border-bottom:0!important}
 body:has(#page-explore.on) header select{background:#fff!important;color:#0a1f44!important;border:0!important}
@@ -393,7 +393,7 @@ body:has(#page-explore.on) .logo{color:#0a1f44!important}
 #page-explore label.f input{background:#fff!important;color:#10203f!important;border-color:#e2e8f4!important;color-scheme:light}
 body:has(#page-explore.on) nav.tabs{background:#fff!important;border-top:1px solid #e2e8f4!important}
 
-/* ===== noform-v25-20261228: bottom bar exactly like original screenshot ===== */
+/* ===== transition-v26-20261229: bottom bar exactly like original screenshot ===== */
 body{padding-bottom:108px!important}
 nav.tabs{position:fixed!important;inset:auto 0 0 0!important;z-index:60!important;background:#fff!important;border-top:1px solid #e6eaf2!important;box-shadow:0 -6px 24px rgba(10,31,68,.08)!important;display:flex!important;padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important;overflow:visible!important}
 nav.tabs button{flex:1!important;background:transparent!important;border:0!important;color:#5f6f8d!important;font-weight:700!important;font-size:13px!important;line-height:1.35!important;padding:2px 2px 0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;position:relative!important;cursor:pointer}
@@ -527,6 +527,33 @@ body:has(#page-booking.on) header{display:none!important}
 .prov .pr b{font-size:20px;direction:ltr;display:block}
 .prov .go{display:inline-block;margin-top:7px;background:#d4af37;color:#0a1f44;font-weight:900;text-decoration:none;border-radius:999px;padding:9px 15px;font-size:14px}
 .stars{color:#f3d27a;letter-spacing:1px}
+
+/* ===== transition-v26: elegant partner handoff ===== */
+.partner-transition{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 18%,rgba(212,175,55,.28),transparent 34%),linear-gradient(160deg,rgba(7,22,51,.97),rgba(10,31,68,.94) 55%,rgba(7,22,51,.98));color:#fff;backdrop-filter:blur(10px)}
+.partner-transition.show{display:flex;animation:ptFade .28s ease both}
+.pt-card{width:min(430px,100%);text-align:center;padding:34px 26px 26px;border:1px solid rgba(243,210,122,.42);border-radius:30px;background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.055));box-shadow:0 30px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18);animation:ptRise .42s cubic-bezier(.2,.9,.25,1.15) both}
+.pt-logo{font-size:34px;font-weight:950;color:var(--gold2);letter-spacing:.2px}.pt-logo small{display:block;font-size:11px;color:#dbe6ff;letter-spacing:3px;margin-top:2px}
+.pt-route{position:relative;height:92px;margin:12px 4px 4px}
+.pt-route svg{width:100%;height:100%;overflow:visible}
+.pt-arc{fill:none;stroke:rgba(243,210,122,.9);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 9;animation:ptDash 1.15s linear infinite}
+.pt-dot{fill:#fff;stroke:var(--gold);stroke-width:3}
+.pt-plane{position:absolute;top:8px;inset-inline-start:8%;font-size:34px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));animation:ptFly 1.5s ease-in-out infinite alternate}
+.pt-partner{display:inline-block;margin:4px 0 10px;padding:7px 16px;border-radius:999px;background:rgba(212,175,55,.17);border:1px solid rgba(243,210,122,.55);color:var(--gold2);font-weight:950;font-size:18px}
+.pt-card h2{color:#fff;margin:4px 0 8px;font-size:clamp(23px,6vw,30px);line-height:1.45}
+.pt-card p{color:#e8efff;line-height:1.75;margin:0 auto 14px;max-width:350px}
+.pt-progress{height:7px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin:18px 0 8px}
+.pt-progress i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--gold),#fff0b8,var(--gold));animation:ptLoad 1.5s ease forwards}
+.pt-status{font-size:13px;color:#cbd9f5;min-height:20px}
+.pt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pt-actions a,.pt-actions button{border-radius:15px;padding:14px 10px;font-weight:950;font-size:16px;text-decoration:none}
+.pt-continue{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy2);box-shadow:0 10px 24px rgba(212,175,55,.32)}
+.pt-cancel{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.pt-disclosure{font-size:12px!important;color:#b9c8e8!important;margin-top:16px!important}
+@keyframes ptFade{from{opacity:0}to{opacity:1}}@keyframes ptRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes ptDash{to{stroke-dashoffset:-32}}@keyframes ptFly{from{transform:translate(0,18px) rotate(-8deg)}to{transform:translate(-150px,-8px) rotate(-18deg)}}
+@keyframes ptLoad{to{width:100%}}
+@media(max-width:430px){.pt-card{padding:28px 18px 22px;border-radius:26px}.pt-route{height:78px}.pt-actions{grid-template-columns:1fr}.pt-cancel{order:2}}
+@media(prefers-reduced-motion:reduce){.partner-transition.show,.pt-card,.pt-arc,.pt-plane,.pt-progress i{animation:none!important}.pt-progress i{width:100%}}
 </style>
 </head>
 <body>
@@ -662,7 +689,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="noform-v25-20261228">
+<main id="page-results" class="tab-page" data-version="transition-v26-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -729,7 +756,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= BOOKING SITE (choose provider) ================= -->
-<main id="page-booking" class="tab-page" data-version="noform-v25-20261228">
+<main id="page-booking" class="tab-page" data-version="transition-v26-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToResults()" aria-label="رجوع إلى النتائج">← رجوع</button>
@@ -752,7 +779,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="noform-v25-20261228">
+<main id="page-explore" class="tab-page" data-version="transition-v26-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -847,6 +874,26 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <div id="compareTray"><span id="compareTrayTxt"></span><button onclick="showCompare()">قارن الآن ⚖️</button><button onclick="clearCompare()">مسح</button></div>
+
+<div class="partner-transition" id="partnerTransition" role="dialog" aria-modal="true" aria-labelledby="ptTitle" aria-describedby="ptText" hidden>
+  <div class="pt-card">
+    <div class="pt-logo">✈ رحلتي<small>RIHLATI · قارن واحجز</small></div>
+    <div class="pt-route" aria-hidden="true">
+      <svg viewBox="0 0 360 92" preserveAspectRatio="none"><path class="pt-arc" d="M18 76 C110 8 250 8 342 70"/><circle class="pt-dot" cx="18" cy="76" r="7"/><circle class="pt-dot" cx="342" cy="70" r="7"/></svg>
+      <span class="pt-plane">✈️</span>
+    </div>
+    <span class="pt-partner" id="ptPartner">شريك الحجز</span>
+    <h2 id="ptTitle">ننقلك الآن إلى شريكنا</h2>
+    <p id="ptText">لإتمام الحجز، السعر النهائي والدفع عند الشريك.</p>
+    <div class="pt-progress" aria-hidden="true"><i id="ptProgress"></i></div>
+    <div class="pt-status" id="ptStatus" aria-live="polite">جارٍ تجهيز صفحة الحجز الآمنة…</div>
+    <div class="pt-actions">
+      <a class="pt-continue" id="ptContinue" href="#" target="_blank" rel="noopener">المتابعة الآن ↗</a>
+      <button class="pt-cancel" id="ptCancel" type="button">رجوع إلى رحلتي</button>
+    </div>
+    <p class="pt-disclosure">قد نحصل على عمولة من الشريك دون أي تكلفة إضافية عليك.</p>
+  </div>
+</div>
 <div id="toast"></div>
 
 <footer>
@@ -855,7 +902,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="noform-v25-20261228">
+<nav class="tabs" id="tabBar" data-version="transition-v26-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1681,14 +1728,77 @@ window.addEventListener("appinstalled",()=>{toast("🎉 تم تثبيت «رحل
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_noform-v25-20261228"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_noform-v25-20261228","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_transition-v26-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_transition-v26-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=noform-v25-20261228",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=transition-v26-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
+
+
+/* ================= Elegant partner transition (transition-v26) ================= */
+(function(){
+  const box=$("partnerTransition"),partnerEl=$("ptPartner"),titleEl=$("ptTitle"),textEl=$("ptText"),
+        statusEl=$("ptStatus"),continueEl=$("ptContinue"),cancelEl=$("ptCancel"),progressEl=$("ptProgress");
+  let timer=null,currentURL="",lastFocus=null;
+  const NAMES=[["aviasales","Aviasales"],["klook","Klook"],["tiqets","Tiqets"],["airalo","Airalo"],["hotellook","Hotellook"]];
+  function partnerName(url,anchor){
+    const hay=(url.hostname+" "+url.pathname+" "+(anchor?anchor.textContent:"")).toLowerCase();
+    for(const [key,name] of NAMES)if(hay.includes(key))return name;
+    return "شريك الحجز";
+  }
+  function isPartnerURL(url){
+    const h=url.hostname.toLowerCase();
+    return h==="tpk.lu"||h.endsWith(".tpk.lu")||h==="aviasales.com"||h.endsWith(".aviasales.com")||
+      h==="search.hotellook.com"||h.endsWith(".hotellook.com")||h==="klook.com"||h.endsWith(".klook.com")||
+      h==="tiqets.com"||h.endsWith(".tiqets.com")||h==="airalo.com"||h.endsWith(".airalo.com");
+  }
+  function closeTransition(){
+    if(timer){clearTimeout(timer);timer=null}
+    box.classList.remove("show");box.hidden=true;document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  function openPartner(){
+    if(!currentURL)return;
+    const win=window.open(currentURL,"_blank","noopener");
+    if(win){closeTransition()}
+    else{
+      statusEl.textContent="المتصفح منع الفتح التلقائي — اضغط «المتابعة الآن» لإتمام الانتقال.";
+      continueEl.focus();
+    }
+  }
+  function showTransition(url,anchor){
+    currentURL=url.href;lastFocus=document.activeElement;
+    const name=partnerName(url,anchor);
+    partnerEl.textContent=name;
+    titleEl.textContent="ننقلك الآن إلى شريكنا "+name;
+    textEl.textContent="لإتمام الحجز، السعر النهائي والدفع عند الشريك.";
+    statusEl.textContent="جارٍ تجهيز صفحة الحجز الآمنة…";
+    continueEl.href=currentURL;
+    progressEl.style.animation="none";void progressEl.offsetWidth;progressEl.style.animation="";
+    box.hidden=false;box.classList.add("show");document.body.style.overflow="hidden";
+    cancelEl.focus();
+    if(timer)clearTimeout(timer);
+    timer=setTimeout(openPartner,1500);
+  }
+  document.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const path=e.composedPath?e.composedPath():[e.target];
+    const anchor=path.find(n=>n&&n.tagName==="A"&&n.href);
+    if(!anchor||anchor.id==="ptContinue")return;
+    let url;try{url=new URL(anchor.href,location.href)}catch(_){return}
+    const inWhiteLabel=path.some(n=>n&&n.id==="tpwl-tickets");
+    if(!/^https?:$/.test(url.protocol)||(!isPartnerURL(url)&&!inWhiteLabel))return;
+    e.preventDefault();e.stopPropagation();
+    showTransition(url,anchor);
+  },true);
+  continueEl.addEventListener("click",function(){setTimeout(closeTransition,80)});
+  cancelEl.addEventListener("click",closeTransition);
+  box.addEventListener("click",function(e){if(e.target===box)closeTransition()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("show"))closeTransition()});
+})();
 
 /* ================= Init ================= */
 (function init(){
