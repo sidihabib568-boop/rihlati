@@ -1,5 +1,5 @@
-// Rihlati service worker — badges-v27-20261229 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-badges-v27-20261229";
+// Rihlati service worker — real-only-v28-20261229 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-real-only-v28-20261229";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
