@@ -14,10 +14,10 @@
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="real-only-v28-20261229">
-<link rel="manifest" href="manifest.webmanifest?v=real-only-v28-20261229">
-<link rel="icon" href="icons/icon.svg">
-<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="rihlati-version" content="install-v29-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=install-v29-20261229">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -156,7 +156,7 @@ table.cmp th{background:#f6f8fd;color:var(--navy)}
 .plus .amt{font-size:42px;font-weight:900}
 .plus ul{line-height:2;color:#e8efff;padding-inline-start:20px}
 /* install */
-#installBox{display:none;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy2);border-radius:20px;padding:19px;margin:16px 0;font-weight:800;box-shadow:0 12px 28px rgba(212,175,55,.4)}
+#installBox{display:block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy2);border-radius:20px;padding:19px;margin:16px 0;font-weight:800;box-shadow:0 12px 28px rgba(212,175,55,.4)}
 #installBox .btn{background:var(--navy);color:#fff;box-shadow:none}
 /* bottom nav */
 nav.tabs{position:fixed;inset:auto 0 0 0;z-index:60;background:rgba(7,22,51,.97);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-top:2px solid var(--gold)}
@@ -609,8 +609,10 @@ body:has(#page-booking.on) header{display:none!important}
   <div class="wrap">
     <div id="installBox">
       📱 ثبّت تطبيق «رحلتي» على هاتفك — يفتح مثل تطبيق حقيقي، بلا متجر تطبيقات.
-      <button class="btn" id="installBtn">تثبيت التطبيق</button>
-      <small class="note" id="iosSteps" style="color:#5c4a08"></small>
+      <button class="btn" id="installBtn">📱 تثبيت التطبيق</button>
+      <button class="btn" id="copyInstallLinkBtn" type="button">🔗 نسخ رابط التطبيق</button>
+      <small class="note" id="iosSteps"></small>
+      <small class="note" id="installStatus" role="status" aria-live="polite"></small>
     </div>
 
     <!-- ===== Search ===== -->
@@ -711,7 +713,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="real-only-v28-20261229">
+<main id="page-results" class="tab-page" data-version="install-v29-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -736,7 +738,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="real-only-v28-20261229">
+<main id="page-explore" class="tab-page" data-version="install-v29-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -823,7 +825,7 @@ body:has(#page-booking.on) header{display:none!important}
         <label class="f">العملة — أوقية / دولار / يورو<select id="curSel2"></select></label>
       </div>
       <button class="btn navy" onclick="promptInstall()">📱 تثبيت التطبيق على الهاتف</button>
-      <small class="note" id="iosSteps2"></small>
+      <small class="note" id="iosSteps2"></small><small class="note" id="installStatus2" role="status" aria-live="polite"></small>
       
       <small class="note">بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي خادم.</small>
     </section>
@@ -859,7 +861,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="real-only-v28-20261229">
+<nav class="tabs" id="tabBar" data-version="install-v29-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1501,38 +1503,58 @@ function convert(){
   $("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) ================= */
+/* ================= Install (PWA) — install-v29-20261229 ================= */
 let deferredPrompt=null;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
 const IOS_STEPS="آيفون (Safari): اضغط زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».";
+const ANDROID_STEPS="أندرويد (Chrome): اضغط زر التثبيت هنا، أو قائمة ⋮ ← «تثبيت التطبيق». افتح الرابط في Chrome نفسه، لا داخل تطبيق آخر.";
+const INSTALL_URL="https://sidihabib568-boop.github.io/rihlati/";
+function setInstallStatus(msg){const a=$("installStatus"),b=$("installStatus2");if(a)a.textContent=msg;if(b)b.textContent=msg;}
 function refreshInstallUI(){
-  if(isStandalone){$("installBox").style.display="none";return}
-  $("installBox").style.display="block";
-  if(isIOS){$("iosSteps").textContent=IOS_STEPS;$("iosSteps2").textContent=IOS_STEPS}
+  const box=$("installBox");if(!box)return;
+  if(isStandalone){box.style.display="none";setInstallStatus("✅ «رحلتي» مثبّت على هذا الجهاز.");return;}
+  box.style.display="block";
+  const steps=isIOS?IOS_STEPS:ANDROID_STEPS;
+  const s1=$("iosSteps"),s2=$("iosSteps2");
+  if(s1)s1.textContent=steps; if(s2)s2.textContent=steps;
+  const btn=$("installBtn");
+  if(btn)btn.textContent=deferredPrompt?"📱 تثبيت التطبيق الآن":"📱 تثبيت التطبيق";
 }
 window.addEventListener("beforeinstallprompt",e=>{
   e.preventDefault();deferredPrompt=e;refreshInstallUI();
+  setInstallStatus("✅ التثبيت بضغطة واحدة متاح الآن على هذا الجهاز.");
 });
 async function promptInstall(){
+  if(isStandalone){setInstallStatus("✅ «رحلتي» مثبّت أصلًا على هذا الجهاز.");return;}
   if(deferredPrompt){
-    deferredPrompt.prompt();
-    const choice=await deferredPrompt.userChoice;
-    if(choice&&choice.outcome==="accepted")toast("🎉 جارٍ تثبيت «رحلتي» على هاتفك");
-    deferredPrompt=null;refreshInstallUI();
-  }else if(isIOS){alert(IOS_STEPS)}
-  else{alert("في Chrome: افتح قائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».")}
+    const p=deferredPrompt;deferredPrompt=null;
+    try{
+      await p.prompt();
+      const choice=await p.userChoice;
+      if(choice&&choice.outcome==="accepted"){setInstallStatus("🎉 تم قبول التثبيت — جارٍ تثبيت «رحلتي».");toast("🎉 جارٍ تثبيت «رحلتي» على هاتفك");}
+      else setInstallStatus("لم يُثبّت بعد. يمكنك المحاولة من قائمة Chrome ⋮ ← «تثبيت التطبيق».");
+    }catch(err){setInstallStatus(ANDROID_STEPS);}
+    refreshInstallUI();return;
+  }
+  setInstallStatus(isIOS?IOS_STEPS:ANDROID_STEPS);
+  const box=$("installBox");if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function copyInstallLink(){
+  try{await navigator.clipboard.writeText(INSTALL_URL);setInstallStatus("✅ نُسخ الرابط: "+INSTALL_URL);toast("✅ نُسخ رابط «رحلتي»");}
+  catch(e){setInstallStatus("انسخ هذا الرابط وافتحه في Chrome أو Safari: "+INSTALL_URL);}
 }
 $("installBtn").addEventListener("click",promptInstall);
-window.addEventListener("appinstalled",()=>{toast("🎉 تم تثبيت «رحلتي» — أهلًا بك!");refreshInstallUI()});
+const __copyBtn=$("copyInstallLinkBtn");if(__copyBtn)__copyBtn.addEventListener("click",copyInstallLink);
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;setInstallStatus("🎉 تم تثبيت «رحلتي» — أهلًا بك!");toast("🎉 تم تثبيت «رحلتي» — أهلًا بك!");refreshInstallUI();});
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_real-only-v28-20261229"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_real-only-v28-20261229","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_install-v29-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_install-v29-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=real-only-v28-20261229",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=install-v29-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }

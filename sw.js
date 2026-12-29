@@ -1,8 +1,9 @@
-// Rihlati service worker — real-only-v28-20261229 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-real-only-v28-20261229";
+// Rihlati service worker — install-v29-20261229 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-install-v29-20261229";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
+const ICONS = ["./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(async (c) => { await c.addAll(CORE); await Promise.allSettled(ICONS.map((u) => c.add(u))); }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
