@@ -20,8 +20,8 @@ window.addEventListener("appinstalled",function(){window.__rihlatiInstallPrompt=
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="restore-v36-20261229">
-<link rel="manifest" href="manifest.webmanifest?v=restore-v36-20261229">
+<meta name="rihlati-version" content="activity-v37-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=activity-v37-20261229">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -722,7 +722,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="restore-v36-20261229">
+<main id="page-results" class="tab-page" data-version="activity-v37-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -747,7 +747,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="restore-v36-20261229">
+<main id="page-explore" class="tab-page" data-version="activity-v37-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -870,7 +870,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="restore-v36-20261229">
+<nav class="tabs" id="tabBar" data-version="activity-v37-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1455,7 +1455,7 @@ function renderTrips(){
 /* ================= Asia cards + Explore + Partners ================= */
 function priceMRU(mru){return fmt(mru)}
 
-/* restore-v36: invisible functional fixes only — original design/labels kept.
+/* activity-v37: invisible functional fixes only — original design/labels kept.
    Destination الطيران/الفنادق go straight to real partner prices;
    Drive-emptied tpk.lu hrefs restored at tap time. */
 const DEST_EXTRA={BJL:["بانجول","Banjul"],CKY:["كوناكري","Conakry"],AGA:["أكادير","Agadir"],DPS:["بالي","Bali"],HKT:["بوكيت","Phuket"],JED:["جدة","Jeddah"]};
@@ -1496,13 +1496,40 @@ function destGo(code,kind){
   a.href=destPriceURL(code,kind);a.target="_blank";a.rel="noopener";
   document.body.appendChild(a);a.click();a.remove();
 }
-document.addEventListener("click",function(e){
+/* activity-v37: «احجز نشاطًا» tap fix, invisible only.
+   Root causes on phone/webview: (1) target=_blank is swallowed by in-app
+   webviews that cannot create windows; (2) Travelpayouts Drive may empty
+   tpk.lu hrefs after load. Fix: restore marked href on pointerdown/
+   touchstart/click capture, navigate same-window on touch/webview,
+   MutationObserver reverts Drive href changes. Design/labels untouched. */
+const __touchNav=()=>{const ua=navigator.userAgent||"";
+  return (window.matchMedia&&matchMedia("(pointer:coarse)").matches)||"ontouchstart" in window||
+    /; wv\)|FBAN|FBAV|Instagram|Twitter|Line\/|MicroMessenger|Snapchat/i.test(ua)};
+function __fixPartnerAnchor(a){
+  if(!a||!a.dataset||!a.dataset.href)return;
+  if(a.getAttribute("href")!==a.dataset.href)a.setAttribute("href",a.dataset.href);
+  if(__touchNav())a.removeAttribute("target");else a.target="_blank";
+  a.rel="noopener";
+}
+function __fixAllPartnerAnchors(){document.querySelectorAll("a[data-href]").forEach(__fixPartnerAnchor)}
+["pointerdown","touchstart","click"].forEach(ev=>document.addEventListener(ev,function(e){
   const path=e.composedPath?e.composedPath():[e.target];
   const anchor=path.find(n=>n&&n.tagName==="A"&&n.dataset&&n.dataset.dest);
-  if(anchor)anchor.href=destPriceURL(anchor.dataset.dest,anchor.dataset.kind||"flight");
+  if(anchor){anchor.href=destPriceURL(anchor.dataset.dest,anchor.dataset.kind||"flight");
+    if(__touchNav())anchor.removeAttribute("target");}
   const pa=path.find(n=>n&&n.tagName==="A"&&n.dataset&&n.dataset.href);
-  if(pa&&pa.href!==pa.dataset.href)pa.href=pa.dataset.href;
-},true);
+  if(pa)__fixPartnerAnchor(pa);
+},{capture:true,passive:true}));
+if(window.MutationObserver){
+  const mo=new MutationObserver(muts=>{for(const m of muts){
+    if(m.type==="attributes"&&m.attributeName==="href")__fixPartnerAnchor(m.target);
+    else if(m.type==="childList")__fixAllPartnerAnchors();}});
+  const startMO=()=>{if(document.body)mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]})};
+  if(document.body)startMO();else document.addEventListener("DOMContentLoaded",startMO);
+}
+document.addEventListener("DOMContentLoaded",__fixAllPartnerAnchors);
+window.addEventListener("load",__fixAllPartnerAnchors);
+setTimeout(__fixAllPartnerAnchors,800);setTimeout(__fixAllPartnerAnchors,2500);
 function asiaCardHTML(a,i){
   const fav=favs.some(f=>f.id==="DEST-"+a[0]);
   return '<article class="dest2'+(i===0?" featured":"")+'" onclick="destGo(\''+a[0]+'\',\'flight\')">'+
@@ -1561,7 +1588,7 @@ function convert(){
   $("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) — restore-v36-20261229 =================
+/* ================= Install (PWA) — activity-v37-20261229 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -1637,11 +1664,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_restore-v36-20261229"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_restore-v36-20261229","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_activity-v37-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_activity-v37-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=restore-v36-20261229",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=activity-v37-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
