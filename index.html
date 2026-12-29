@@ -13,15 +13,16 @@ window.addEventListener("appinstalled",function(){window.__rihlatiInstallPrompt=
 </script>
 <!-- Travelpayouts White Label widget 26579 — official main code (module) -->
 <script data-noptimize="1" data-cfasync="false" data-wpfc-render="false">
-(function(){var script=document.createElement("script");script.async=1;script.type="module";script.src="https://tpwgts.com/wl_web/main.js?wl_id=26579";document.head.appendChild(script);window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidihabib568-boop.github.io/rihlati/"};})();
+(function(){var script=document.createElement("script");script.async=1;script.type="module";script.src="https://tpwgts.com/wl_web/main.js?wl_id=26579";document.head.appendChild(script);var _c="MRU",_l="ar";try{_c=JSON.parse(localStorage.getItem("rihlati_currency")||'"MRU"');_l=JSON.parse(localStorage.getItem("rihlati_lang")||'"ar"')}catch(e){}
+window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidihabib568-boop.github.io/rihlati/",currency:(_c==="EUR"?"eur":"usd"),language:(_l==="fr"?"fr":_l==="en"?"en":"ar")};})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="panel-v41-20261229">
-<link rel="manifest" href="manifest.webmanifest?v=panel-v41-20261229">
+<meta name="rihlati-version" content="auditfix-v42-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=auditfix-v42-20261229">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -590,6 +591,10 @@ body:has(#page-booking.on) header{display:none!important}
 .rp-big-book{display:block;text-align:center;background:linear-gradient(135deg,#f3d27a,#d4af37);color:#0a1f44;font-weight:950;font-size:18px;text-decoration:none;border-radius:16px;padding:16px 14px;box-shadow:0 10px 24px rgba(212,175,55,.3)}
 .rp-partner-grid{display:grid;gap:0}
 @media(min-width:700px){.rp-partner-grid{grid-template-columns:1fr 1fr;gap:0 12px}}
+/* auditfix-v42 */
+nav.tabs{z-index:2147483646!important}
+body{padding-bottom:150px}
+@media(max-width:640px){header{gap:6px;padding:10px 10px}header select{max-width:104px!important;font-size:13px;padding:10px 6px}.logo{font-size:22px!important}.logo .mark{width:42px!important;height:42px!important}}
 </style>
 </head>
 <body>
@@ -646,13 +651,13 @@ body:has(#page-booking.on) header{display:none!important}
 
       <div id="simpleSearch">
         <div class="grid2">
-          <label class="f"><span data-i18n="from">من</span><input id="fromIn" list="cityList" value="نواكشوط (NKC)"></label>
-          <label class="f"><span data-i18n="to">إلى</span><input id="toIn" list="cityList" value="كوالالمبور (KUL)" placeholder="كوالالمبور، بانكوك، باريس…"></label>
+          <label class="f"><span data-i18n="from" id="fromLbl">من</span><input id="fromIn" list="cityList" value="نواكشوط (NKC)"></label>
+          <label class="f"><span data-i18n="to" id="toLbl">إلى</span><input id="toIn" list="cityList" value="كوالالمبور (KUL)" placeholder="كوالالمبور، بانكوك، باريس…"></label>
         </div>
         <div style="text-align:center"><button class="swap" onclick="swapCities()" title="تبديل">⇄</button></div>
         <div class="grid3">
-          <label class="f"><span data-i18n="dep">تاريخ الذهاب</span><input type="date" id="depIn"></label>
-          <label class="f" id="retWrap"><span data-i18n="ret">تاريخ العودة</span><input type="date" id="retIn"></label>
+          <label class="f"><span data-i18n="dep" id="depLbl">تاريخ الذهاب</span><input type="date" id="depIn"></label>
+          <label class="f" id="retWrap"><span data-i18n="ret" id="retLbl">تاريخ العودة</span><input type="date" id="retIn"></label>
           <label class="f"><span data-i18n="trav">المسافرون</span>
             <select id="travIn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
           </label>
@@ -670,7 +675,7 @@ body:has(#page-booking.on) header{display:none!important}
 
       <datalist id="cityList"></datalist>
       <button class="btn" id="searchBtn" onclick="doSearch()">🔍 <span data-i18n="search">ابحث وقارن</span></button>
-      <small class="note">الأسعار تظهر هنا داخل «رحلتي» أولًا، ثم تختار الشركة وتكمل الحجز عندها. العملة الافتراضية الأولى: <b>الأوقية MRU</b>، ويمكنك التبديل من الأعلى إلى <b>الدولار USD $</b> أو <b>اليورو EUR €</b> فتتحول الأسعار فورًا.</small>
+      <small class="note">الأسعار تظهر هنا داخل «رحلتي» أولًا، ثم تختار الشركة وتكمل الحجز عندها. العملة الافتراضية الأولى: <b>الأوقية MRU</b>، ويمكنك التبديل من الأعلى إلى <b>الدولار USD $</b> أو <b>اليورو EUR €</b> فتتحول أسعار «رحلتي» فورًا؛ أسعار الشريك قد تظهر بالدولار مع معادل تقريبي بالأوقية.</small>
     </section>
 
     <!-- cheapest 14 days -->
@@ -704,7 +709,7 @@ body:has(#page-booking.on) header{display:none!important}
       <div class="grid3">
         <label class="f">المبلغ<input type="number" id="convAmt" value="10000" min="0" oninput="convert()"></label>
         <label class="f">من<select id="convFrom" onchange="convert()"></select></label>
-        <label class="f">إلى<select id="convTo" onchange="convert()"></select></label>
+        <label class="f">إلى<select id="convTo" onchange="convert()"></select></label><button class="swap" type="button" onclick="swapConv()" title="تبديل العملتين" aria-label="تبديل العملتين">⇄</button>
       </div>
       <div class="price" id="convOut" style="margin-top:10px"></div>
       <small class="note" id="convRate"></small>
@@ -730,14 +735,14 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="panel-v41-20261229">
+<main id="page-results" class="tab-page" data-version="auditfix-v42-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
       <div><h2 id="rpTitle">نتائج البحث</h2><small id="rpSub"></small></div>
       <button class="rp-bell" onclick="rpAlert()" aria-label="تنبيه سعر">🔔</button>
     </div>
-    <section id="partnerReal" aria-label="أسعار حقيقية من الشريك"><h2 class="rp-sec">✈️ أسعار حقيقية من الشريك — أولًا</h2><p class="rp-note" id="partnerPrefillNote">بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.</p><div id="tpwl-tickets" style="margin:8px 0"></div></section>
+    <section id="partnerReal" aria-label="أسعار حقيقية من الشريك"><h2 class="rp-sec">✈️ أسعار حقيقية من الشريك — أولًا</h2><p class="rp-note" id="partnerPrefillNote">بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.</p><p class="rp-note" id="currencyNote"></p><div id="tpwl-tickets" style="margin:8px 0"></div></section>
     <div class="rp-progress" id="rpProgress"><i></i></div>
     <p class="rp-loading" id="rpLoading">جارٍ البحث…</p>
     <div id="rpFallback"></div>
@@ -756,7 +761,7 @@ body:has(#page-booking.on) header{display:none!important}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="panel-v41-20261229">
+<main id="page-service" class="tab-page" data-version="auditfix-v42-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -768,7 +773,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="panel-v41-20261229">
+<main id="page-explore" class="tab-page" data-version="auditfix-v42-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -817,7 +822,7 @@ body:has(#page-booking.on) header{display:none!important}
     <div id="partnersOffers"></div>
     <div class="plus">
       <h3>⭐ رحلتي Plus <span class="badge">قريبًا</span></h3>
-      <div class="amt">$5<small style="font-size:16px"> / شهر — قريبًا</small></div>
+      <div class="amt">$5 <small class="plusMru" style="font-size:16px"></small><small style="font-size:16px"> / شهر — قريبًا</small></div>
       <ul><li>تنبيهات أسعار فورية غير محدودة</li><li>أرخص ١٤ يومًا لكل وجهاتك المفضلة</li><li>دعم عربي أولوية</li></ul>
       <button class="btn" onclick="demoMsg('اشتراك رحلتي Plus ($5)')">Plus قريبًا</button>
       <small class="note" style="color:#dbe6ff">سنعلن إطلاق Plus هنا قريبًا.</small>
@@ -836,14 +841,14 @@ body:has(#page-booking.on) header{display:none!important}
 
     <section class="card">
       <h2 style="margin-top:0">💳 الدفع عند الحجز <span class="badge real">عند الشركاء</span></h2>
-      <div class="pay first"><div class="ic">📲</div><div><h3>Bankily — بنكيلي <span class="badge">الأول في موريتانيا</span></h3><p>لأهلنا في موريتانيا: ادفع عند الشريك بالوسيلة المتاحة في صفحة الحجز.</p></div><a class="btn small" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">ابحث واحجز ↗</a></div>
+      <div class="pay first"><div class="ic">📲</div><div><h3>Bankily — بنكيلي <span class="badge">تجريبي / قريبًا</span></h3><p>قريبًا لأهلنا في موريتانيا — شركاؤنا لا يقبلون Bankily بعد، والدفع حاليًا بالوسيلة المتاحة في صفحة حجز الشريك.</p></div><a class="btn small" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">ابحث واحجز ↗</a></div>
       <div class="pay"><div class="ic">💳</div><div><h3>بطاقة Visa / Mastercard <span class="badge real">عند الشريك</span></h3><p>للمسافرين من أوروبا والخليج والعالم.</p></div><a class="btn small ghost" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">احجز بالبطاقة ↗</a></div>
       <div class="pay"><div class="ic">🏦</div><div><h3>حجز آمن <span class="badge real">عند الشريك</span></h3><p>الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.</p></div><a class="btn small ghost" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">احجز نشاطًا ↗</a></div>
     </section>
 
     <div class="plus">
       <h3>⭐ رحلتي Plus <span class="badge">قريبًا</span></h3>
-      <div class="amt">$5<small style="font-size:16px"> / شهر — قريبًا</small></div>
+      <div class="amt">$5 <small class="plusMru" style="font-size:16px"></small><small style="font-size:16px"> / شهر — قريبًا</small></div>
       <ul><li>تنبيهات أسعار فورية</li><li>مقارنات موسّعة وخطة رحلة ذكية</li><li>دعم عربي أولوية</li></ul>
       <button class="btn" onclick="demoMsg('اشتراك رحلتي Plus ($5)')">Plus قريبًا</button>
     </div>
@@ -857,6 +862,7 @@ body:has(#page-booking.on) header{display:none!important}
       <button class="btn navy" onclick="promptInstall()">📱 تثبيت التطبيق على الهاتف</button>
       <small class="note" id="iosSteps2" hidden></small><small class="note" id="installStatus2" role="status" aria-live="polite"></small>
       
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn small ghost" onclick="openService('help')">🆘 المساعدة والتواصل</button><button class="btn small ghost" onclick="openService('privacy')">🔒 الخصوصية</button><button class="btn small ghost" onclick="openService('terms')">📄 الشروط</button></div>
       <small class="note">بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي خادم.</small>
     </section>
   </div>
@@ -891,7 +897,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="panel-v41-20261229">
+<nav class="tabs" id="tabBar" data-version="auditfix-v42-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1007,7 +1013,7 @@ const CITIES=[
 const I18N=[
 {lang:"ar",label:"العربية",dir:"rtl",hero:"قارن",gold:"الطيران",sub:"ابحث الآن: أسعار حقيقية مباشرة عند شركائنا، و99 مدينة، والأوقية MRU أولًا.",search:"ابحث وقارن",from:"من",to:"إلى",dep:"تاريخ الذهاب",ret:"تاريخ العودة",trav:"المسافرون",flights:"طيران",hotels:"فنادق",home:"الرئيسية",explore:"استكشف",trips:"رحلاتي",offers:"العروض",account:"الحساب"},
 {lang:"en",label:"English",dir:"ltr",hero:"Compare flights & hotels",gold:"worldwide",sub:"99 cities, MRU first. Live real prices and booking with our trusted partners.",search:"Search & compare",from:"From",to:"To",dep:"Departure",ret:"Return",trav:"Travellers",flights:"Flights",hotels:"Hotels",home:"Home",explore:"Explore",trips:"My Trips",offers:"Offers",account:"Account"},
-{lang:"fr",label:"Français",dir:"ltr",hero:"Comparez vols et hôtels",gold:"partout",sub:"99 cities, MRU first. Live real prices and booking with our trusted partners.",search:"Rechercher",from:"De",to:"À",dep:"Départ",ret:"Retour",trav:"Voyageurs",flights:"Vols",hotels:"Hôtels",home:"Accueil",explore:"Explorer",trips:"Mes voyages",offers:"Offres",account:"Compte"},
+{lang:"fr",label:"Français",dir:"ltr",hero:"Comparez vols et hôtels",gold:"partout",sub:"99 villes, MRU en premier. Prix réels et réservation chez nos partenaires.",search:"Rechercher",from:"De",to:"À",dep:"Départ",ret:"Retour",trav:"Voyageurs",flights:"Vols",hotels:"Hôtels",home:"Accueil",explore:"Explorer",trips:"Mes voyages",offers:"Offres",account:"Compte"},
 {lang:"es",label:"Español",dir:"ltr",hero:"Compara vuelos y hoteles",gold:"en todo el mundo",sub:"99 cities, MRU first. Live real prices and booking with our trusted partners.",search:"Buscar y comparar",from:"Desde",to:"Hasta",dep:"Salida",ret:"Regreso",trav:"Viajeros",flights:"Vuelos",hotels:"Hoteles",home:"Inicio",explore:"Explorar",trips:"Mis viajes",offers:"Ofertas",account:"Cuenta"},
 {lang:"de",label:"Deutsch",dir:"ltr",hero:"Flüge & Hotels vergleichen",gold:"weltweit",sub:"99 cities, MRU first. Live real prices and booking with our trusted partners.",search:"Suchen & vergleichen",from:"Von",to:"Nach",dep:"Abflug",ret:"Rückflug",trav:"Reisende",flights:"Flüge",hotels:"Hotels",home:"Start",explore:"Entdecken",trips:"Meine Reisen",offers:"Angebote",account:"Konto"},
 {lang:"it",label:"Italiano",dir:"ltr",hero:"Confronta voli e hotel",gold:"nel mondo",sub:"99 cities, MRU first. Live real prices and booking with our trusted partners.",search:"Cerca e confronta",from:"Da",to:"A",dep:"Partenza",ret:"Ritorno",trav:"Viaggiatori",flights:"Voli",hotels:"Hotel",home:"Home",explore:"Esplora",trips:"I miei viaggi",offers:"Offerte",account:"Account"},
@@ -1103,13 +1109,22 @@ function buildLangSelectors(){
   $("convFrom").innerHTML=curOpts; $("convTo").innerHTML=curOpts;
   $("convFrom").value="MRU"; $("convTo").value="USD";
 }
+
+const FR_MAP={"أنشطة وجولات":"Activités et excursions","تذاكر المعالم":"Billets d'attractions","العمرة":"Omra","التأشيرة الإلكترونية eVisa":"Visa électronique eVisa","تأجير سيارة":"Location de voiture","شريحة eSIM":"Carte eSIM","احجز نشاطًا ←":"Réserver une activité ←","احجز تذكرة ←":"Réserver un billet ←","كل شركاء العمرة ←":"Tous les partenaires Omra ←","اختر الدولة ←":"Choisir le pays ←","ابحث عند Klook ←":"Chercher sur Klook ←","اشترِ eSIM ←":"Acheter une eSIM ←","شريك حقيقي":"Partenaire réel","بحث حقيقي":"Recherche réelle","بوابات رسمية":"Portails officiels","خدمات حقيقية عند شركائنا — احجز الآن.":"Services réels chez nos partenaires — réservez maintenant.","محوّل العملات":"Convertisseur de devises","أسعار صرف حقيقية":"Taux de change réels","المبلغ":"Montant","من":"De","إلى":"À","اختر يوم السفر":"Choisissez le jour de voyage","وجهات قريبة من نواكشوط":"Destinations proches de Nouakchott","احجز فعليًا عند شركائنا":"Réservez chez nos partenaires","العروض":"Offres","حسابي":"Mon compte","الإعدادات":"Paramètres","اللغة":"Langue","← رجوع":"← Retour","نتائج البحث":"Résultats de recherche","أسعار حقيقية من الشريك — أولًا":"Prix réels du partenaire — d'abord","الفنادق والسيارات عند الشركاء":"Hôtels et voitures chez les partenaires","ذهاب وعودة":"Aller-retour","ذهاب فقط":"Aller simple","رحلات متعددة المدن":"Multi-villes","الغرف":"Chambres","النجوم":"Étoiles","بحثك الأخير":"Recherches récentes","المساعدة والتواصل":"Aide et contact","الخصوصية":"Confidentialité","الشروط":"Conditions"};
+function applyFrenchBody(on){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&!/SCRIPT|STYLE/.test(n.parentNode.tagName)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{const t=n.textContent.trim();if(!t)return;
+    if(on&&FR_MAP[t]){n._ar=n.textContent;n.textContent=n.textContent.replace(t,FR_MAP[t])}
+    else if(!on&&n._ar){n.textContent=n._ar;delete n._ar}});
+}
 function applyLang(code){
   const L=I18N.find(l=>l.lang===code)||I18N[0];
   curLang=L.lang; store.set("rihlati_lang",curLang);
   document.documentElement.lang=L.lang; document.documentElement.dir=L.dir;
   $("heroTitle").textContent=L.hero; $("heroGold").textContent=L.gold; $("heroSub").textContent=L.sub; var ht=$("heroTail"); if(ht) ht.textContent=(code==="ar"?"والفنادق بالعربية":"");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(L[k])el.textContent=L[k]});
-  $("langSel").value=curLang; $("langSel2").value=curLang;
+  $("langSel").value=curLang; $("langSel2").value=curLang; applyFrenchBody(code==="fr"); setMode(mode);
 }
 function refreshPrices(){
   renderAsia(); renderCal(); convert(); renderTrips();
@@ -1144,6 +1159,11 @@ function setMode(m){
   $("modeHotel").classList.toggle("on",m==="hotel");
   $("hotelOpts").style.display=m==="hotel"?"grid":"none";
   $("tripTypeChips").style.display=m==="hotel"?"none":"flex";
+  const fr=curLang==="fr";
+  $("fromLbl").textContent=m==="hotel"?(fr?"Ville de départ (optionnel)":"مدينة المغادرة (اختياري)"):(fr?"De":"من");
+  $("toLbl").textContent=m==="hotel"?(fr?"Destination (ville)":"الوجهة (مدينة)"):(fr?"À":"إلى");
+  $("depLbl").textContent=m==="hotel"?(fr?"Arrivée":"تاريخ الوصول"):(fr?"Départ":"تاريخ الذهاب");
+  $("retLbl").textContent=m==="hotel"?(fr?"Départ de l'hôtel":"تاريخ المغادرة"):(fr?"Retour":"تاريخ العودة");
   if(m==="hotel"){$("multiSearch").style.display="none";$("simpleSearch").style.display="block"}
   else setTripType(tripType);
 }
@@ -1189,7 +1209,7 @@ function realFlightURL(fromTxt,toTxt,dep,ret,trav){
 function realHotelURL(toTxt,dep,ret,trav){
   const t=findCity(toTxt);const dest=t?t.en:toTxt;
   const rooms=($("roomsIn")||{}).value||"1",stars=($("starsIn")||{}).value||"0";
-  const q=new URLSearchParams({destination:dest,adults:trav||2,rooms,marker:MARKER});
+  const q=new URLSearchParams({destination:dest,adults:trav||2,rooms,marker:MARKER,language:(curLang==="fr"?"fr":curLang==="en"?"en":"ar"),currency:(curCur==="EUR"?"eur":"usd")});
   if(stars&&stars!=="0")q.set("stars",stars);
   if(dep)q.set("checkIn",dep); if(ret)q.set("checkOut",ret);
   return "https://search.hotellook.com/hotels?"+q.toString();
@@ -1337,7 +1357,7 @@ function rpNoOffers(fromTxt,toTxt,dep,ret,trav){
   }
   if(mode!=="hotel"&&f&&t){
     const cal="https://www.travelpayouts.com/calendar_widget/iframe.js?marker="+MARKER+".&origin="+f.city+"&destination="+t.city+"&currency="+(curCur==="EUR"?"eur":"usd")+"&searchUrl=www.aviasales.com%2Fsearch&one_way="+(ret?"false":"true")+"&only_direct=false&locale=en&period=year&range=7%2C14&powered_by=true";
-    const h2=document.createElement("h2");h2.className="rp-sec";h2.textContent="📅 أرخص الأسعار بالأيام — أسعار حقيقية من الشريك";wrap.appendChild(h2);
+    const h2=document.createElement("h2");h2.className="rp-sec";h2.textContent="📅 أرخص الأسعار بالأيام — أسعار حقيقية من الشريك ("+(curCur==="EUR"?"يورو":"دولار، لا يدعم الأوقية بعد")+")";wrap.appendChild(h2);
     const box2=document.createElement("div");box2.style.cssText="background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px";
     box2.appendChild(tpFrame(cal,560,"تقويم الأسعار داخل رحلتي"));wrap.appendChild(box2);
   }
@@ -1452,7 +1472,7 @@ function addPlanItem(){
   store.set("rihlati_plan",plan);$("planText").value="";renderTrips();toast("🗺️ أُضيف إلى الخطة");
 }
 function pushRecent(txt){
-  recent=[txt,...recent.filter(r=>r!==txt)].slice(0,8);
+  const norm=x=>x.replace(/\s+/g," ").trim().toLowerCase();recent=[txt,...recent.filter(r=>norm(r)!==norm(txt))].slice(0,8);
   store.set("rihlati_recent",recent);
 }
 function removeItem(kind,id){
@@ -1514,7 +1534,14 @@ function destPriceURL(code,kind){
 /* panel-v41: tapping a service opens internal panel page like price results */
 const EVISA_ASIA=[["ماليزيا","https://malaysiavisa.imi.gov.my"],["تايلاند","https://thaievisa.go.th"],["إندونيسيا","https://evisa.imigrasi.go.id"],["فيتنام","https://evisa.gov.vn"],["الهند","https://indianvisaonline.gov.in/evisa/"],["سريلانكا","https://eta.gov.lk"],["كمبوديا","https://www.evisa.gov.kh"],["سنغافورة — تحقق هل تحتاج تأشيرة","https://www.ica.gov.sg/enter-transit-depart/entering-singapore/check-if-you-need-an-entry-visa"],["اليابان","https://www.evisa.mofa.go.jp"],["كوريا الجنوبية K-ETA","https://www.k-eta.go.kr"],["لاوس","https://laoevisa.gov.la"],["ميانمار","https://evisa.moip.gov.mm"],["الفلبين","https://evisa.gov.ph"]];
 const EVISA_EUROPE=[["شنغن — إرشاد الاتحاد الأوروبي الرسمي","https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"],["فرنسا / شنغن France-Visas","https://www.france-visas.gouv.fr"],["بريطانيا","https://www.gov.uk/apply-uk-visa"],["أيرلندا","https://www.irishimmigration.ie/coming-to-visit-ireland/"],["تركيا","https://www.evisa.gov.tr"],["جورجيا","https://www.evisa.gov.ge"],["أذربيجان","https://evisa.gov.az/en/"],["أرمينيا","https://evisa.mfa.am"],["مولدوفا","https://evisa.gov.md"],["أوكرانيا","https://evisa.mfa.gov.ua"]];
+function partnerDestURL(href){
+  if(!/tpk\.lu/.test(href))return href;
+  const dest=(($("toIn")||{}).value||"").trim(),dep=($("depIn")||{}).value||"";
+  const tag=[dest,dep].filter(Boolean).join("-").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,60);
+  return tag?href+(href.includes("?")?"&":"?")+"sub_id="+encodeURIComponent(tag):href;
+}
 function svcRow(ic,title,desc,href,label,extra){
+  href=partnerDestURL(href);
   const dh=(extra&&extra.indexOf("data-dest")>=0)?"":' data-href="'+href+'"';
   return '<div class="airline-row"><div class="fc-logo">'+ic+'</div><div><h3>'+title+'</h3><p>'+desc+'</p></div>'+
   '<a class="go" target="_blank" rel="noopener" href="'+href+'"'+dh+' '+(extra||"")+'>'+label+' ↗</a></div>';
@@ -1525,7 +1552,8 @@ function openService(key){
     activities:["🎡 أنشطة وجولات","جولات وأنشطة عند شركائنا"],
     tickets:["🎟️ تذاكر المعالم","تذاكر متاحف ومعالم عند شركائنا"],
     car:["🚗 تأجير سيارة","نقل وخدمات وجهتك عند شركائنا"],
-    esim:["📶 شريحة eSIM","إنترنت فوري عند الوصول دون تبديل شريحتك"]};
+    esim:["📶 شريحة eSIM","إنترنت فوري عند الوصول دون تبديل شريحتك"],
+    help:["🆘 المساعدة والتواصل","نحن هنا لمساعدتك"],privacy:["🔒 الخصوصية","كيف نتعامل مع بياناتك"],terms:["📄 الشروط","شروط استخدام رحلتي"]};
   const t=T[key]||T.activities;
   $("svcTitle").textContent=t[0];$("svcSub").textContent=t[1];
   let h="";
@@ -1550,6 +1578,11 @@ function openService(key){
     h+=svcRow("🎡","Klook — أنشطة وجولات","جولات وأنشطة وتذاكر في وجهتك.","https://klook.tpk.lu/BnBIwosk","احجز نشاطًا");
   }else if(key==="car"){
     h+=svcRow("🚗","Klook — نقل وخدمات الوجهة","نقل وأنشطة وخدمات وجهتك عند شريكنا Klook.","https://klook.tpk.lu/BnBIwosk","ابحث");
+  }else if(key==="help"||key==="privacy"||key==="terms"){
+    const txt=key==="help"?"للمساعدة في بحثك أو حجزك: الحجز والدفع وتأكيدهما عند الشريك الذي حجزت عنده، فراجعه أولًا برقم حجزك. تواصل WhatsApp قريبًا — لم ننشر رقمًا بعد حتى لا نضلّلك."
+      :key==="privacy"?"بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط ولا تُرسل لخادم «رحلتي». عند الضغط على رابط شريك تنتقل لموقعه وتسري سياسة خصوصيته، وقد نحصل على عمولة دون تكلفة إضافية عليك."
+      :"«رحلتي» يقارن ويعرض أسعار الشركاء الحقيقية ويربطك بهم؛ الحجز والدفع والإلغاء والاسترداد عند الشريك وبشروطه. لا دفع داخل «رحلتي» حاليًا، وBankily تجريبي/قريبًا وليس وسيلة دفع مقبولة عند الشركاء بعد.";
+    h+='<p class="rp-note" style="font-size:16px;line-height:1.9">'+txt+'</p>';
   }else if(key==="esim"){
     h+=svcRow("📶","Airalo — شريحة eSIM","إنترنت فوري عند الوصول لأكثر من ٢٠٠ بلد، دون تبديل شريحتك.","https://airalo.tpk.lu/cme7J7KJ","اشترِ eSIM");
   }
@@ -1666,14 +1699,22 @@ async function loadRealRates(){
       ratesUpdated=d.time_last_update_utc||"";refreshPrices();}
   }catch(e){}
 }
+function swapConv(){const a=$("convFrom").value;$("convFrom").value=$("convTo").value;$("convTo").value=a;convert()}
+function updateCurrencyNote(){
+  const n=$("currencyNote");if(!n)return;
+  if(curCur==="MRU")n.textContent="💱 أسعار الشريك تظهر بالدولار (لا يدعم الأوقية بعد) — المعادل التقريبي: 1$ ≈ "+Math.round(RATES.USD).toLocaleString("en-US")+" أوقية، و100$ ≈ "+Math.round(100*RATES.USD).toLocaleString("en-US")+" أوقية بسعر الصرف الحالي. السعر النهائي عند الشريك.";
+  else if(curCur==="EUR")n.textContent="💱 أسعار الشريك باليورو عند دعمه، وإلا بالدولار — 1€ ≈ "+Math.round(RATES.EUR).toLocaleString("en-US")+" أوقية. السعر النهائي عند الشريك.";
+  else n.textContent="💱 أسعار الشريك بالدولار — 1$ ≈ "+Math.round(RATES.USD).toLocaleString("en-US")+" أوقية. السعر النهائي عند الشريك.";
+  document.querySelectorAll(".plusMru").forEach(e=>e.textContent="≈ "+Math.round(5*RATES.USD).toLocaleString("en-US")+" أوقية");
+}
 function convert(){
   const amt=parseFloat($("convAmt").value||"0")||0,f=$("convFrom").value,t=$("convTo").value;
   const out=amt*RATES[f]/RATES[t];
   $("convOut").textContent=amt.toLocaleString("en-US")+" "+f+" ≈ "+(out>=1000?Math.round(out).toLocaleString("en-US"):out.toFixed(2))+" "+t;
-  $("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
+  updateCurrencyNote();$("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) — panel-v41-20261229 =================
+/* ================= Install (PWA) — auditfix-v42-20261229 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -1749,11 +1790,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_panel-v41-20261229"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_panel-v41-20261229","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_auditfix-v42-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_auditfix-v42-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=panel-v41-20261229",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=auditfix-v42-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
