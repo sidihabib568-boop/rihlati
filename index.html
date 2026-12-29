@@ -20,8 +20,8 @@ window.addEventListener("appinstalled",function(){window.__rihlatiInstallPrompt=
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="install-v30-20261229">
-<link rel="manifest" href="manifest.webmanifest?v=install-v30-20261229">
+<meta name="rihlati-version" content="esim-v31-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=esim-v31-20261229">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -582,6 +582,16 @@ body:has(#page-booking.on) header{display:none!important}
 .rp-big-book{display:block;text-align:center;background:linear-gradient(135deg,#f3d27a,#d4af37);color:#0a1f44;font-weight:950;font-size:18px;text-decoration:none;border-radius:16px;padding:16px 14px;box-shadow:0 10px 24px rgba(212,175,55,.3)}
 .rp-partner-grid{display:grid;gap:0}
 @media(min-width:700px){.rp-partner-grid{grid-template-columns:1fr 1fr;gap:0 12px}}
+
+/* ===== esim-v31-20261229: prominent eSIM (Airalo accepted partner) ===== */
+.esim-hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#12315f,#0a1f44 55%,#071530);border:1.5px solid rgba(212,175,55,.75);border-radius:24px;padding:22px 20px;margin:18px 0;color:#fff;box-shadow:0 16px 38px rgba(0,0,0,.32)}
+.esim-hero::before{content:"📶";position:absolute;inset-inline-end:-8px;top:-22px;font-size:118px;opacity:.14;transform:rotate(-10deg)}
+.esim-hero h2{margin:0 0 8px;color:#f3d27a;font-size:25px;line-height:1.35}
+.esim-hero p{margin:0 0 12px;color:#e6edff;line-height:1.9;font-size:16px;max-width:560px}
+.esim-points{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.esim-points span{background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);color:#ffe9a8;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:800}
+.esim-cta{display:block;text-align:center;background:linear-gradient(135deg,#f3d27a,#d4af37);color:#0a1f44;font-weight:950;font-size:19px;text-decoration:none;border-radius:16px;padding:16px 14px;box-shadow:0 10px 24px rgba(212,175,55,.32)}
+.esim-hero small{display:block;margin-top:11px;color:#a9bce0;line-height:1.7}
 </style>
 </head>
 <body>
@@ -665,6 +675,15 @@ body:has(#page-booking.on) header{display:none!important}
       <small class="note">الأسعار تظهر هنا داخل «رحلتي» أولًا، ثم تختار الشركة وتكمل الحجز عندها. العملة الافتراضية الأولى: <b>الأوقية MRU</b>، ويمكنك التبديل من الأعلى إلى <b>الدولار USD $</b> أو <b>اليورو EUR €</b> فتتحول الأسعار فورًا.</small>
     </section>
 
+    <!-- eSIM prominent (esim-v31) -->
+    <section class="esim-hero" aria-label="شريحة eSIM للسفر">
+      <h2>📶 شريحة eSIM للسفر</h2>
+      <p>إنترنت في بلد وجهتك منذ لحظة وصولك، دون تجوال مكلف ودون تبديل شريحتك الأصلية. اختر بلد السفر وخطّة البيانات عند شريكنا المقبول <b>Airalo</b>، وفعّلها على هاتفك قبل الإقلاع أو عند الوصول.</p>
+      <div class="esim-points"><span>✓ بلا تجوال</span><span>✓ بلا تبديل شريحة</span><span>✓ تفعيل رقمي على الهاتف</span><span>🤝 شريك مقبول: Airalo</span></div>
+      <a class="esim-cta" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ">احصل على eSIM ↗</a>
+      <small>الأسعار والخطط الحقيقية تظهر عند Airalo قبل الدفع — لا أسعار مخترعة هنا. <b>إفصاح العمولة:</b> قد نحصل على عمولة من الشريك دون أي تكلفة إضافية عليك، والدفع وإتمام الشراء عند الشريك.</small>
+    </section>
+
     <!-- cheapest 14 days -->
     <section class="card">
       <h2 style="margin-top:0">📅 اختر <span class="gold">يوم السفر</span> <span class="badge real">بحث حقيقي</span></h2>
@@ -684,7 +703,25 @@ body:has(#page-booking.on) header{display:none!important}
       <div class="svc"><div class="ic">🎡</div><h3>أنشطة وجولات</h3><p>جولات وأنشطة في آسيا والعالم عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk">احجز نشاطًا ↗</a></div>
       <div class="svc"><div class="ic">🎟️</div><h3>تذاكر المعالم</h3><p>تذاكر متاحف ومعالم عند شريكنا Tiqets.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://tiqets.tpk.lu/yimiQMmU">احجز تذكرة ↗</a></div>
       <div class="svc"><div class="ic">🕋</div><h3>العمرة</h3><p>رحلات إلى جدة والمدينة المنورة للعمرة — ابحث واحجز الآن.</p><span class="badge real">بحث حقيقي</span><button class="btn small" onclick="pickDest('JED')">ابحث رحلات جدة</button></div>
-      <div class="svc"><div class="ic">🛂</div><h3>التأشيرة الإلكترونية eVisa</h3><p>وجهات بلا تأشيرة معقدة مثل دبي وكوالالمبور — ابحث واحجز الآن.</p><span class="badge real">بحث حقيقي</span><button class="btn small" onclick="pickDest('DXB')">ابحث رحلات دبي</button></div>
+      <div class="svc" id="evisaCard"><div class="ic">🛂</div><h3>التأشيرة الإلكترونية eVisa</h3><p>تحقق من متطلبات وجهتك وقدّم فقط عبر البوابة الحكومية الرسمية — «رحلتي» لا تبيع التأشيرات ولا تستلم طلباتها.</p><span class="badge real">روابط رسمية</span><button class="btn small" type="button" aria-expanded="false" aria-controls="evisaPanel" onclick="toggleEVisa(this)">تحقق من التأشيرة 🛂</button>
+        <div id="evisaPanel" hidden style="text-align:start;margin-top:12px;line-height:1.9">
+          <b>قبل التقديم:</b>
+          <ol style="margin:6px 0;padding-inline-start:20px">
+            <li>تأكد أن جوازك صالح وأن جنسيتك مؤهلة لبلد الوجهة.</li>
+            <li>قدّم وادفع فقط في الموقع الحكومي الرسمي، وتجنب المواقع الوسيطة المقلدة.</li>
+            <li>الشروط والرسوم ومدة المعالجة يحددها بلد الوجهة وحده، وقد تتغير.</li>
+          </ol>
+          <b>بوابات رسمية لوجهات محبوبة:</b>
+          <div style="display:grid;gap:8px;margin-top:8px">
+            <a class="btn small ghost" target="_blank" rel="noopener" href="https://malaysiavisa.imi.gov.my">🇲🇾 ماليزيا — MyVISA الرسمي ↗</a>
+            <a class="btn small ghost" target="_blank" rel="noopener" href="https://evisa.gov.tr">🇹🇷 تركيا — e-Visa الرسمي ↗</a>
+            <a class="btn small ghost" target="_blank" rel="noopener" href="https://smartservices.icp.gov.ae">🇦🇪 الإمارات — ICP Smart Services ↗</a>
+            <a class="btn small ghost" target="_blank" rel="noopener" href="https://thaievisa.go.th">🇹🇭 تايلاند — Thai e-Visa الرسمي ↗</a>
+            <a class="btn small ghost" target="_blank" rel="noopener" href="https://evisa.imigrasi.go.id">🇮🇩 إندونيسيا — e-Visa الرسمي ↗</a>
+          </div>
+          <small class="note">لوجهة أخرى: ابحث عن سفارة بلد الوجهة أو بوابة الهجرة الحكومية الرسمية الخاصة بها، ولا تدفع لأي موقع يدّعي أنه «رحلتي».</small>
+        </div>
+      </div>
       <div class="svc"><div class="ic">🚗</div><h3>تأجير سيارة</h3><p>أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk">ابحث عند Klook ↗</a></div>
       <div class="svc"><div class="ic">📶</div><h3>شريحة eSIM</h3><p>إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ">اشترِ eSIM ↗</a></div>
     </div>
@@ -722,7 +759,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="install-v30-20261229">
+<main id="page-results" class="tab-page" data-version="esim-v31-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -739,6 +776,12 @@ body:has(#page-booking.on) header{display:none!important}
       <button class="rp-switch" id="rpAlertSwitch" onclick="rpAlert()" aria-label="تنبيهات الأسعار"></button>
     </div>
     <div id="rpCalendarWrap"></div>
+    <section class="esim-hero" aria-label="شريحة eSIM للسفر">
+      <h2>📶 شريحة eSIM للسفر</h2>
+      <p>قبل أن تسافر: إنترنت في بلد وجهتك منذ لحظة وصولك، دون تجوال مكلف ودون تبديل شريحتك الأصلية، عند شريكنا المقبول <b>Airalo</b>.</p>
+      <a class="esim-cta" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ">احصل على eSIM ↗</a>
+      <small>الأسعار والخطط الحقيقية عند Airalo قبل الدفع. قد نحصل على عمولة من الشريك دون أي تكلفة إضافية عليك.</small>
+    </section>
     <h2 class="rp-sec">الفنادق والسيارات عند الشركاء</h2>
     <div id="rpHotels"></div>
     <div id="rpCars"></div>
@@ -747,7 +790,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="install-v30-20261229">
+<main id="page-explore" class="tab-page" data-version="esim-v31-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -870,7 +913,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="install-v30-20261229">
+<nav class="tabs" id="tabBar" data-version="esim-v31-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1471,6 +1514,7 @@ function renderAsia(){
   const ex=$("asiaGridExplore");if(ex)ex.innerHTML=html;
   ["asiaGrid","asiaGrid2"].forEach(id=>{const g=$(id);if(g)g.classList.add("asia-show")});
 }
+function toggleEVisa(btn){const panel=document.getElementById("evisaPanel");if(!panel)return;const open=panel.hidden;panel.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"إخفاء إرشادات التأشيرة":"تحقق من التأشيرة 🛂";if(open)panel.scrollIntoView({behavior:"smooth",block:"nearest"})}
 function pickDest(code){
   const c=CITIES.find(x=>x.city===code);
   if(!c){const names={BJL:"بانجول (BJL)",CKY:"كوناكري (CKY)",AGA:"أكادير (AGA)"};
@@ -1512,7 +1556,7 @@ function convert(){
   $("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) — install-v30-20261229 =================
+/* ================= Install (PWA) — esim-v31-20261229 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -1588,11 +1632,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_install-v30-20261229"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_install-v30-20261229","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_esim-v31-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_esim-v31-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=install-v30-20261229",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=esim-v31-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
