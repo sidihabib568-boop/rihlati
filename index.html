@@ -20,8 +20,8 @@ window.addEventListener("appinstalled",function(){window.__rihlatiInstallPrompt=
 <title>رحلتي — قارن واحجز | Rihlati</title>
 <meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="tapfix-v35-20261229">
-<link rel="manifest" href="manifest.webmanifest?v=tapfix-v35-20261229">
+<meta name="rihlati-version" content="restore-v36-20261229">
+<link rel="manifest" href="manifest.webmanifest?v=restore-v36-20261229">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -363,7 +363,6 @@ body.explore-light .logo{color:var(--navy)}
 .dest2 .ct{color:#7c8aa5;font-size:14px;margin-bottom:8px}
 .dest2 .line{color:var(--navy);font-weight:900;font-size:18px;line-height:1.75;white-space:nowrap}
 .dest2:not(.featured) .line{font-size:15.5px;white-space:normal}
-.city-card .cc-btns{display:flex;gap:6px;margin-top:8px}.city-card .cc-btns a{flex:1;text-align:center;padding:7px 2px;border-radius:999px;font-weight:900;font-size:12.5px;text-decoration:none}.city-card .cc-fl{background:var(--navy);color:#fff}.city-card .cc-ht{background:#f3e5c3;color:var(--navy)}
 .dest2 .line .ic{color:var(--navy);margin-inline-end:6px}
 .dest2 .btns{display:flex;gap:12px;margin-top:14px}
 .dest2 .btns span,.dest2 .btns a{flex:1;text-align:center;padding:14px 6px;border-radius:999px;font-weight:900;font-size:16px;text-decoration:none;display:block}
@@ -583,16 +582,6 @@ body:has(#page-booking.on) header{display:none!important}
 .rp-big-book{display:block;text-align:center;background:linear-gradient(135deg,#f3d27a,#d4af37);color:#0a1f44;font-weight:950;font-size:18px;text-decoration:none;border-radius:16px;padding:16px 14px;box-shadow:0 10px 24px rgba(212,175,55,.3)}
 .rp-partner-grid{display:grid;gap:0}
 @media(min-width:700px){.rp-partner-grid{grid-template-columns:1fr 1fr;gap:0 12px}}
-
-/* ===== tapfix-v35-20261229: prominent eSIM (Airalo accepted partner) ===== */
-.esim-hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#12315f,#0a1f44 55%,#071530);border:1.5px solid rgba(212,175,55,.75);border-radius:24px;padding:22px 20px;margin:18px 0;color:#fff;box-shadow:0 16px 38px rgba(0,0,0,.32)}
-.esim-hero::before{content:"📶";position:absolute;inset-inline-end:-8px;top:-22px;font-size:118px;opacity:.14;transform:rotate(-10deg)}
-.esim-hero h2{margin:0 0 8px;color:#f3d27a;font-size:25px;line-height:1.35}
-.esim-hero p{margin:0 0 12px;color:#e6edff;line-height:1.9;font-size:16px;max-width:560px}
-.esim-points{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
-.esim-points span{background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.5);color:#ffe9a8;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:800}
-.esim-cta{display:block;text-align:center;background:linear-gradient(135deg,#f3d27a,#d4af37);color:#0a1f44;font-weight:950;font-size:19px;text-decoration:none;border-radius:16px;padding:16px 14px;box-shadow:0 10px 24px rgba(212,175,55,.32)}
-.esim-hero small{display:block;margin-top:11px;color:#a9bce0;line-height:1.7}
 </style>
 </head>
 <body>
@@ -612,7 +601,7 @@ body:has(#page-booking.on) header{display:none!important}
 <main id="page-home" class="tab-page on">
   <section class="hero">
     <div class="hero-bg" role="img" aria-label="جناح طائرة فوق سحب ذهبية وقت الغروب"></div>
-    <div class="hero-shade"></div><div class="arc"></div><div class="bali-card" style="cursor:pointer" onclick="destGo('DPS','flight')" title="أسعار طيران بالي الحقيقية"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600&auto=format&fit=crop" alt="بالي"><div>بالي<small>ابحث عن السعر الحقيقي</small></div></div>
+    <div class="hero-shade"></div><div class="arc"></div><div class="bali-card" onclick="destGo('DPS','flight')"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600&auto=format&fit=crop" alt="بالي"><div>بالي<small>ابحث عن السعر الحقيقي</small></div></div>
     <div class="hero-in">
       <span class="eyebrow">رحلتي · 16 لغة</span>
       <h1><span id="heroTitle">قارن</span> <span class="gold-word" id="heroGold">الطيران</span><br><span id="heroTail">والفنادق بالعربية</span></h1>
@@ -676,15 +665,6 @@ body:has(#page-booking.on) header{display:none!important}
       <small class="note">الأسعار تظهر هنا داخل «رحلتي» أولًا، ثم تختار الشركة وتكمل الحجز عندها. العملة الافتراضية الأولى: <b>الأوقية MRU</b>، ويمكنك التبديل من الأعلى إلى <b>الدولار USD $</b> أو <b>اليورو EUR €</b> فتتحول الأسعار فورًا.</small>
     </section>
 
-    <!-- eSIM prominent (esim-v31) -->
-    <section class="esim-hero" aria-label="شريحة eSIM للسفر">
-      <h2>📶 شريحة eSIM للسفر</h2>
-      <p>إنترنت في بلد وجهتك منذ لحظة وصولك، دون تجوال مكلف ودون تبديل شريحتك الأصلية. اختر بلد السفر وخطّة البيانات عند شريكنا المقبول <b>Airalo</b>، وفعّلها على هاتفك قبل الإقلاع أو عند الوصول.</p>
-      <div class="esim-points"><span>✓ بلا تجوال</span><span>✓ بلا تبديل شريحة</span><span>✓ تفعيل رقمي على الهاتف</span><span>🤝 شريك مقبول: Airalo</span></div>
-      <a class="esim-cta" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ" data-href="https://airalo.tpk.lu/cme7J7KJ">احصل على eSIM ↗</a>
-      <small>الأسعار والخطط الحقيقية تظهر عند Airalo قبل الدفع — لا أسعار مخترعة هنا. <b>إفصاح العمولة:</b> قد نحصل على عمولة من الشريك دون أي تكلفة إضافية عليك، والدفع وإتمام الشراء عند الشريك.</small>
-    </section>
-
     <!-- cheapest 14 days -->
     <section class="card">
       <h2 style="margin-top:0">📅 اختر <span class="gold">يوم السفر</span> <span class="badge real">بحث حقيقي</span></h2>
@@ -694,62 +674,18 @@ body:has(#page-booking.on) header{display:none!important}
 
     <!-- Asia -->
     <h2>🌏 وجهات <span class="gold">آسيا</span> المحبوبة <span class="badge real">ابحث عن السعر الحقيقي</span></h2>
-    <p class="sub">من كوالالمبور إلى طوكيو — اضغط «الطيران» أو «الفنادق» في أي بطاقة لتنتقل مباشرة إلى الأسعار الحقيقية عند شريكنا.</p>
+    <p class="sub">من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا.</p>
     <div class="dest-grid" id="asiaGrid"></div>
 
     <!-- services -->
     <h2>🧳 خدمات <span class="gold">رحلتك</span> <span class="badge real">حجز حقيقي</span></h2>
     <p class="sub">خدمات حقيقية عند شركائنا — احجز الآن.</p>
     <div class="svc-grid">
-      <div class="svc" id="activitiesCard"><div class="ic">🎡</div><h3>أنشطة وجولات</h3><p>جولات وأنشطة في آسيا والعالم عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><div style="display:grid;gap:8px;margin-top:8px"><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">🎡 أنشطة وجولات Klook ↗</a><a class="btn small ghost" target="_blank" rel="noopener" href="https://tiqets.tpk.lu/yimiQMmU" data-href="https://tiqets.tpk.lu/yimiQMmU">🎟️ تذاكر معالم Tiqets ↗</a></div></div>
+      <div class="svc"><div class="ic">🎡</div><h3>أنشطة وجولات</h3><p>جولات وأنشطة في آسيا والعالم عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">احجز نشاطًا ↗</a></div>
       <div class="svc"><div class="ic">🎟️</div><h3>تذاكر المعالم</h3><p>تذاكر متاحف ومعالم عند شريكنا Tiqets.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://tiqets.tpk.lu/yimiQMmU" data-href="https://tiqets.tpk.lu/yimiQMmU">احجز تذكرة ↗</a></div>
-      <div class="svc" id="umrahCard"><div class="ic">🕋</div><h3>العمرة</h3><p>طيران إلى جدة والمدينة، فنادق مكة والمدينة، وتأشيرة العمرة عبر منصة نسك الرسمية.</p><span class="badge real">روابط حقيقية ورسمية</span><button class="btn small" type="button" aria-expanded="false" aria-controls="umrahPanel" onclick="togglePanel(this,'umrahPanel','افتح صفحة العمرة 🕋')">افتح صفحة العمرة 🕋</button>
-        <div id="umrahPanel" hidden style="text-align:start;margin-top:12px;line-height:1.9">
-          <b>✈️ الطيران عند شريكنا Aviasales</b> (من مدينة مغادرتك وتواريخك في البحث أعلاه):
-          <div style="display:grid;gap:8px;margin:8px 0">
-            <a class="btn small" id="umrahFlightJED" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">رحلات إلى جدة (JED) ↗</a>
-            <a class="btn small" id="umrahFlightMED" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">رحلات إلى المدينة المنورة (MED) ↗</a>
-          </div>
-          <b>🏨 الفنادق عند شريكنا Hotellook:</b>
-          <div style="display:grid;gap:8px;margin:8px 0">
-            <a class="btn small ghost" id="umrahHotelMakkah" target="_blank" rel="noopener" href="https://search.hotellook.com/hotels?destination=Makkah&marker=831124">فنادق مكة المكرمة ↗</a>
-            <a class="btn small ghost" id="umrahHotelMadinah" target="_blank" rel="noopener" href="https://search.hotellook.com/hotels?destination=Madinah&marker=831124">فنادق المدينة المنورة ↗</a>
-          </div>
-          <b>🛂 تأشيرة العمرة والتصاريح:</b>
-          <div style="display:grid;gap:8px;margin:8px 0">
-            <a class="btn small ghost" target="_blank" rel="noopener" href="https://www.nusuk.sa">منصة نسك الرسمية — وزارة الحج والعمرة ↗</a>
-          </div>
-          <small class="note">«رحلتي» لا تبيع باقات عمرة ولا تستلم دفعها، ولا أسعار مخترعة هنا: أسعار الطيران والفنادق الحقيقية عند الشركاء، وتأشيرة العمرة وباقاتها عند نسك الرسمية أو مقدمي الخدمة المعتمدين فيها. قد نحصل على عمولة من شركاء الطيران والفنادق دون تكلفة إضافية عليك.</small>
-        </div>
-      </div>
-      <div class="svc" id="evisaCard"><div class="ic">🛂</div><h3>التأشيرة الإلكترونية eVisa</h3><p>تحقق من متطلبات وجهتك وقدّم فقط عبر البوابة الحكومية الرسمية — «رحلتي» لا تبيع التأشيرات ولا تستلم طلباتها.</p><span class="badge real">روابط رسمية</span><button class="btn small" type="button" aria-expanded="false" aria-controls="evisaPanel" onclick="toggleEVisa(this)">تحقق من التأشيرة 🛂</button>
-        <div id="evisaPanel" hidden style="text-align:start;margin-top:12px;line-height:1.9">
-          <b>قبل التقديم:</b>
-          <ol style="margin:6px 0;padding-inline-start:20px">
-            <li>تأكد أن جوازك صالح وأن جنسيتك مؤهلة لبلد الوجهة.</li>
-            <li>قدّم وادفع فقط في الموقع الحكومي الرسمي، وتجنب المواقع الوسيطة المقلدة.</li>
-            <li>الشروط والرسوم ومدة المعالجة يحددها بلد الوجهة وحده، وقد تتغير.</li>
-          </ol>
-          <b>بوابات رسمية لوجهات محبوبة:</b>
-          <div style="display:grid;gap:8px;margin-top:8px">
-            <a class="btn small ghost" target="_blank" rel="noopener" href="https://malaysiavisa.imi.gov.my">🇲🇾 ماليزيا — MyVISA الرسمي ↗</a>
-            <a class="btn small ghost" target="_blank" rel="noopener" href="https://evisa.gov.tr">🇹🇷 تركيا — e-Visa الرسمي ↗</a>
-            <a class="btn small ghost" target="_blank" rel="noopener" href="https://smartservices.icp.gov.ae">🇦🇪 الإمارات — ICP Smart Services ↗</a>
-            <a class="btn small ghost" target="_blank" rel="noopener" href="https://thaievisa.go.th">🇹🇭 تايلاند — Thai e-Visa الرسمي ↗</a>
-            <a class="btn small ghost" target="_blank" rel="noopener" href="https://evisa.imigrasi.go.id">🇮🇩 إندونيسيا — e-Visa الرسمي ↗</a>
-          </div>
-          <small class="note">لوجهة أخرى: ابحث عن سفارة بلد الوجهة أو بوابة الهجرة الحكومية الرسمية الخاصة بها، ولا تدفع لأي موقع يدّعي أنه «رحلتي».</small>
-        </div>
-      </div>
-      <div class="svc" id="carCard"><div class="ic">🚗</div><h3>تأجير سيارة</h3><p>قارن شركات تأجير السيارات في وجهتك واحجز بأسعار حقيقية عند موقع التأجير.</p><span class="badge real">بحث حقيقي</span><div style="display:grid;gap:8px;margin-top:8px"><a class="btn small" target="_blank" rel="noopener" href="https://www.rentalcars.com">🚗 ابحث عن سيارة — الأسعار ↗</a><a class="btn small ghost" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">🎡 نقل وجهتك عند Klook ↗</a><button class="btn small ghost" type="button" aria-expanded="false" aria-controls="carPanel" onclick="togglePanel(this,'carPanel','تفاصيل التأجير')">تفاصيل التأجير</button></div>
-        <div id="carPanel" hidden style="text-align:start;margin-top:12px;line-height:1.9">
-          <div style="display:grid;gap:8px;margin:8px 0">
-            <a class="btn small" target="_blank" rel="noopener" href="https://www.rentalcars.com">🚗 ابحث وقارن في Rentalcars.com ↗</a>
-            <a class="btn small ghost" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">🎡 نقل وأنشطة وجهتك عند شريكنا Klook ↗</a>
-          </div>
-          <small class="note">اختر مكان الاستلام وتاريخيه في موقع التأجير لترى الأسعار الحقيقية وشروط السن والتأمين والوديعة قبل الدفع — لا أسعار مخترعة هنا. <b>بصدق:</b> لا شريك تأجير سيارات مقبولًا لنا بعد، فرابط Rentalcars.com بلا عمولة لنا حاليًا؛ رابط Klook رابط شريك مقبول قد يمنحنا عمولة دون تكلفة إضافية عليك.</small>
-        </div>
-      </div>
+      <div class="svc"><div class="ic">🕋</div><h3>العمرة</h3><p>رحلات إلى جدة والمدينة المنورة للعمرة — ابحث واحجز الآن.</p><span class="badge real">بحث حقيقي</span><button class="btn small" onclick="destGo('JED','flight')">ابحث رحلات جدة</button></div>
+      <div class="svc"><div class="ic">🛂</div><h3>التأشيرة الإلكترونية eVisa</h3><p>وجهات بلا تأشيرة معقدة مثل دبي وكوالالمبور — ابحث واحجز الآن.</p><span class="badge real">بحث حقيقي</span><button class="btn small" onclick="eVisaGo()">ابحث رحلات دبي</button></div>
+      <div class="svc"><div class="ic">🚗</div><h3>تأجير سيارة</h3><p>أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">ابحث عند Klook ↗</a></div>
       <div class="svc"><div class="ic">📶</div><h3>شريحة eSIM</h3><p>إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.</p><span class="badge real">شريك حقيقي</span><a class="btn small" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ" data-href="https://airalo.tpk.lu/cme7J7KJ">اشترِ eSIM ↗</a></div>
     </div>
 
@@ -768,7 +704,7 @@ body:has(#page-booking.on) header{display:none!important}
 
     <!-- cheapest destinations -->
     <h2>💸 وجهات <span class="gold">قريبة</span> من نواكشوط <span class="badge real">ابحث عن السعر الحقيقي</span></h2>
-    <p class="sub">اضغط أي وجهة لتنتقل مباشرة إلى أسعار طيرانها الحقيقية عند شريكنا.</p>
+    <p class="sub">اضغط أي وجهة لبدء البحث الحقيقي إليها.</p>
     <div class="cheap-grid">
       <button class="cheap-card" onclick="destGo('BJL','flight')"><span class="code">BJL</span><b>بانجول</b><div class="pr">ابحث الآن ✈</div></button>
       <button class="cheap-card" onclick="destGo('CKY','flight')"><span class="code">CKY</span><b>كوناكري</b><div class="pr">ابحث الآن ✈</div></button>
@@ -786,7 +722,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="tapfix-v35-20261229">
+<main id="page-results" class="tab-page" data-version="restore-v36-20261229">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -803,12 +739,6 @@ body:has(#page-booking.on) header{display:none!important}
       <button class="rp-switch" id="rpAlertSwitch" onclick="rpAlert()" aria-label="تنبيهات الأسعار"></button>
     </div>
     <div id="rpCalendarWrap"></div>
-    <section class="esim-hero" aria-label="شريحة eSIM للسفر">
-      <h2>📶 شريحة eSIM للسفر</h2>
-      <p>قبل أن تسافر: إنترنت في بلد وجهتك منذ لحظة وصولك، دون تجوال مكلف ودون تبديل شريحتك الأصلية، عند شريكنا المقبول <b>Airalo</b>.</p>
-      <a class="esim-cta" target="_blank" rel="noopener" href="https://airalo.tpk.lu/cme7J7KJ" data-href="https://airalo.tpk.lu/cme7J7KJ">احصل على eSIM ↗</a>
-      <small>الأسعار والخطط الحقيقية عند Airalo قبل الدفع. قد نحصل على عمولة من الشريك دون أي تكلفة إضافية عليك.</small>
-    </section>
     <h2 class="rp-sec">الفنادق والسيارات عند الشركاء</h2>
     <div id="rpHotels"></div>
     <div id="rpCars"></div>
@@ -817,7 +747,7 @@ body:has(#page-booking.on) header{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="tapfix-v35-20261229">
+<main id="page-explore" class="tab-page" data-version="restore-v36-20261229">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -940,7 +870,7 @@ body:has(#page-booking.on) header{display:none!important}
   روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="tapfix-v35-20261229">
+<nav class="tabs" id="tabBar" data-version="restore-v36-20261229">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1405,8 +1335,8 @@ function hotelCardHTML(main){
 function carCardHTML(){
   if(!rpQuery)return "";
   return '<article class="rp-card"><div style="font-size:64px;text-align:center;padding:10px">🚗</div>'+
-    "<h3>سيارة "+esc(rpCarTab)+" في "+esc(rpQuery.toTxt)+"</h3><p>٤–٥ أبواب · قارن شركات التأجير بأسعار حقيقية عند موقع التأجير (لا عمولة لنا بعد).</p>"+
-    '<a class="fc-book" target="_blank" rel="noopener" href="https://www.rentalcars.com">عرض السيارات والأسعار الحقيقية ↗</a></article>';
+    "<h3>سيارة "+esc(rpCarTab)+" في "+esc(rpQuery.toTxt)+"</h3><p>٤–٥ أبواب · نقل وخدمات وجهتك عند شريكنا Klook بأسعار حقيقية.</p>"+
+    '<a class="fc-book" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">عرض السيارات والأسعار ↗</a></article>';
 }
 function renderRpHotelsCars(){const h=$("rpHotels"),c=$("rpCars");if(h)h.innerHTML=hotelCardHTML();if(c)c.innerHTML=carCardHTML()}
 function setRpHotelTab(btn,v){rpHotelTab=v;renderRpHotelsCars()}
@@ -1524,13 +1454,11 @@ function renderTrips(){
 
 /* ================= Asia cards + Explore + Partners ================= */
 function priceMRU(mru){return fmt(mru)}
-/* ===== destprices-v33: destination cards go straight to real prices =====
-   الطيران -> Aviasales marked route prices; الفنادق -> Hotellook marked prices.
-   Uses current origin/dates/passengers from search, else app defaults
-   (NKC, +21/+28 days, 2 travellers). Href is refreshed on tap (capture,
-   registered before the partner-transition handler) so changed search
-   values are honoured; the beautiful transition then reserves the tab. */
-const DEST_EXTRA={BJL:["بانجول","Banjul"],CKY:["كوناكري","Conakry"],AGA:["أكادير","Agadir"],DPS:["بالي","Bali"],HKT:["بوكيت","Phuket"]};
+
+/* restore-v36: invisible functional fixes only — original design/labels kept.
+   Destination الطيران/الفنادق go straight to real partner prices;
+   Drive-emptied tpk.lu hrefs restored at tap time. */
+const DEST_EXTRA={BJL:["بانجول","Banjul"],CKY:["كوناكري","Conakry"],AGA:["أكادير","Agadir"],DPS:["بالي","Bali"],HKT:["بوكيت","Phuket"],JED:["جدة","Jeddah"]};
 function destLabel(code){
   const c=CITIES.find(x=>x.city===code);if(c)return cityLabel(c);
   const a=ASIA.find(x=>x[0]===code);if(a)return a[1]+" ("+code+")";
@@ -1551,31 +1479,40 @@ function destPriceURL(code,kind){
   }
   return realFlightURL(from,destLabel(code),dep,ret,trav);
 }
+
+function eVisaGo(){
+  const to=(($("toIn")||{}).value||"").toLowerCase();
+  const portals=[[/kualalumpur|kuala|malaysia|ماليزيا|كوالالمبور|kul/,"https://malaysiavisa.imi.gov.my"],
+    [/istanbul|turkey|تركيا|اسطنبول|ist|ayt/,"https://evisa.gov.tr"],
+    [/dubai|uae|emirates|دبي|الإمارات|dxb/,"https://smartservices.icp.gov.ae"],
+    [/bangkok|thailand|تايلاند|بانكوك|bkk|hkt/,"https://thaievisa.go.th"],
+    [/bali|jakarta|indonesia|إندونيسيا|بالي|dps|cgk/,"https://evisa.imigrasi.go.id"]];
+  const hit=portals.find(p=>p[0].test(to));
+  const a=document.createElement("a");a.href=hit?hit[1]:"https://malaysiavisa.imi.gov.my";
+  a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+}
 function destGo(code,kind){
   const a=document.createElement("a");
   a.href=destPriceURL(code,kind);a.target="_blank";a.rel="noopener";
-  a.textContent=kind==="hotel"?"Hotellook":"Aviasales";
   document.body.appendChild(a);a.click();a.remove();
 }
 document.addEventListener("click",function(e){
   const path=e.composedPath?e.composedPath():[e.target];
   const anchor=path.find(n=>n&&n.tagName==="A"&&n.dataset&&n.dataset.dest);
   if(anchor)anchor.href=destPriceURL(anchor.dataset.dest,anchor.dataset.kind||"flight");
-  /* tapfix-v35: Travelpayouts Drive empties tpk.lu hrefs for ~5s after load;
-     restore the real marked partner URL at tap time so no tap is swallowed. */
   const pa=path.find(n=>n&&n.tagName==="A"&&n.dataset&&n.dataset.href);
   if(pa&&pa.href!==pa.dataset.href)pa.href=pa.dataset.href;
 },true);
 function asiaCardHTML(a,i){
   const fav=favs.some(f=>f.id==="DEST-"+a[0]);
-  return '<article class="dest2'+(i===0?" featured":"")+'" onclick="destGo(\''+a[0]+'\',\'flight\')" title="أسعار طيران '+esc(a[1])+' الحقيقية">'+
+  return '<article class="dest2'+(i===0?" featured":"")+'" onclick="destGo(\''+a[0]+'\',\'flight\')">'+
     '<div class="ph"><img loading="lazy" alt="'+esc(a[2])+'" src="https://images.unsplash.com/'+a[5]+'?q=80&w=1200&auto=format&fit=crop" onerror="this.onerror=null;this.src=\''+HERO_IMG+'\'">'+
     '<button class="fav'+(fav?" on":"")+'" onclick="event.stopPropagation();toggleDestFav(\''+a[0]+'\',\''+a[1]+'\')" aria-label="مفضلة">'+(fav?"❤️":"🤍")+"</button>"+
     '<span class="nm">'+a[1]+'</span><span class="sample">السعر الحقيقي عند البحث</span></div>'+
     '<div class="info"><div class="ct">'+a[3]+" · "+a[0]+'</div>'+
     '<div class="line"><span class="ic">✈</span>طيران: ابحث عن السعر الحقيقي</div>'+
     '<div class="line"><span class="ic">▦</span>فنادق: ابحث عن السعر الحقيقي</div>'+
-    '<div class="btns"><a class="fl" data-dest="'+a[0]+'" data-kind="flight" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"flight"))+'">✈ الطيران — الأسعار ↗</a><a class="ht" data-dest="'+a[0]+'" data-kind="hotel" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"hotel"))+'">🏨 الفنادق — الأسعار ↗</a></div></div></article>';
+    '<div class="btns"><a class="fl" data-dest="'+a[0]+'" data-kind="flight" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"flight"))+'">الطيران</a><a class="ht" data-dest="'+a[0]+'" data-kind="hotel" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"hotel"))+'">الفنادق</a></div></div></article>';
 }
 function renderAsia(){
   const html=ASIA.map(asiaCardHTML).join("");
@@ -1583,13 +1520,6 @@ function renderAsia(){
   const ex=$("asiaGridExplore");if(ex)ex.innerHTML=html;
   ["asiaGrid","asiaGrid2"].forEach(id=>{const g=$(id);if(g)g.classList.add("asia-show")});
 }
-function togglePanel(btn,id,label){const panel=document.getElementById(id);if(!panel)return;const open=panel.hidden;panel.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"إخفاء":label;if(open){if(id==="umrahPanel")refreshUmrahLinks();panel.scrollIntoView({behavior:"smooth",block:"nearest"})}}
-function refreshUmrahLinks(){try{const from=$("fromIn").value.trim(),dep=$("depIn").value,ret=$("retIn").value,trav=parseInt($("travIn").value||"1",10);
-  $("umrahFlightJED").href=realFlightURL(from,"جدة (JED)",dep,ret,trav);
-  $("umrahFlightMED").href=realFlightURL(from,"المدينة المنورة (MED)",dep,ret,trav);
-  $("umrahHotelMakkah").href=realHotelURL("Makkah",dep,ret,trav);
-  $("umrahHotelMadinah").href=realHotelURL("Madinah",dep,ret,trav);}catch(e){}}
-function toggleEVisa(btn){const panel=document.getElementById("evisaPanel");if(!panel)return;const open=panel.hidden;panel.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?"إخفاء إرشادات التأشيرة":"تحقق من التأشيرة 🛂";if(open)panel.scrollIntoView({behavior:"smooth",block:"nearest"})}
 function pickDest(code){
   const c=CITIES.find(x=>x.city===code);
   if(!c){const names={BJL:"بانجول (BJL)",CKY:"كوناكري (CKY)",AGA:"أكادير (AGA)"};
@@ -1604,7 +1534,7 @@ function renderExplore(){
   const q=($("exploreSearch").value||"").trim().toLowerCase();
   const list=CITIES.filter(c=>!q||c.ar.includes(q)||c.en.toLowerCase().includes(q)||c.country.includes(q)||c.city.toLowerCase()===q);
   $("exploreGrid").innerHTML=list.length?list.map(c=>
-    '<div class="city-card" style="cursor:pointer" onclick="destGo(\''+c.city+'\',\'flight\')" title="أسعار طيران '+esc(c.ar)+' الحقيقية"><span class="code">'+c.city+"</span><b>"+c.ar+"</b><span>"+c.en+" · "+c.country+'</span><span class="cc-btns"><a class="cc-fl" data-dest="'+c.city+'" data-kind="flight" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(c.city,"flight"))+'">✈ الطيران ↗</a><a class="cc-ht" data-dest="'+c.city+'" data-kind="hotel" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(c.city,"hotel"))+'">🏨 الفنادق ↗</a></span></div>'
+    '<button class="city-card" onclick="destGo(\''+c.city+'\',\'flight\')"><span class="code">'+c.city+"</span><b>"+c.ar+"</b><span>"+c.en+" · "+c.country+"</span></button>"
   ).join(""):'<div class="empty">لا مدينة مطابقة — جرّب اسمًا آخر.</div>';
 }
 function renderPartners(){
@@ -1631,7 +1561,7 @@ function convert(){
   $("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) — tapfix-v35-20261229 =================
+/* ================= Install (PWA) — restore-v36-20261229 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -1707,11 +1637,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_tapfix-v35-20261229"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_tapfix-v35-20261229","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_restore-v36-20261229"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_restore-v36-20261229","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=tapfix-v35-20261229",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=restore-v36-20261229",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -1722,7 +1652,7 @@ if("serviceWorker" in navigator){
   const box=$("partnerTransition"),partnerEl=$("ptPartner"),titleEl=$("ptTitle"),textEl=$("ptText"),
         statusEl=$("ptStatus"),continueEl=$("ptContinue"),cancelEl=$("ptCancel"),progressEl=$("ptProgress");
   let timer=null,currentURL="",lastFocus=null,preOpened=null;
-  const NAMES=[["aviasales","Aviasales"],["klook","Klook"],["tiqets","Tiqets"],["airalo","Airalo"],["hotellook","Hotellook"],["rentalcars","Rentalcars"]];
+  const NAMES=[["aviasales","Aviasales"],["klook","Klook"],["tiqets","Tiqets"],["airalo","Airalo"],["hotellook","Hotellook"]];
   function partnerName(url,anchor){
     const hay=(url.hostname+" "+url.pathname+" "+(anchor?anchor.textContent:"")).toLowerCase();
     for(const [key,name] of NAMES)if(hay.includes(key))return name;
@@ -1732,8 +1662,7 @@ if("serviceWorker" in navigator){
     const h=url.hostname.toLowerCase();
     return h==="tpk.lu"||h.endsWith(".tpk.lu")||h==="aviasales.com"||h.endsWith(".aviasales.com")||
       h==="search.hotellook.com"||h.endsWith(".hotellook.com")||h==="klook.com"||h.endsWith(".klook.com")||
-      h==="tiqets.com"||h.endsWith(".tiqets.com")||h==="airalo.com"||h.endsWith(".airalo.com")||
-      h==="rentalcars.com"||h.endsWith(".rentalcars.com");
+      h==="tiqets.com"||h.endsWith(".tiqets.com")||h==="airalo.com"||h.endsWith(".airalo.com");
   }
   function closeTransition(){
     if(timer){clearTimeout(timer);timer=null}
@@ -1743,14 +1672,10 @@ if("serviceWorker" in navigator){
   }
   function openPartner(){
     if(!currentURL)return;
-    /* Tab was pre-opened during the tap itself, so popup blockers cannot stop it. */
     if(preOpened&&!preOpened.closed){try{preOpened.location.href=currentURL;preOpened=null;closeTransition();return}catch(e){}}
     const win=window.open(currentURL,"_blank","noopener");
     if(win){closeTransition()}
-    else{ /* webview / popup blocked: guarantee the transfer in the same tab */
-      statusEl.textContent="ننقلك الآن في نفس النافذة…";
-      location.href=currentURL;
-    }
+    else{statusEl.textContent="ننقلك الآن في نفس النافذة…";location.href=currentURL}
   }
   function showTransition(url,anchor){
     currentURL=url.href;lastFocus=document.activeElement;
@@ -1766,11 +1691,6 @@ if("serviceWorker" in navigator){
     if(timer)clearTimeout(timer);
     timer=setTimeout(openPartner,1500);
   }
-  /* tapfix-v34: on touch phones / in-app webviews the reserved about:blank
-     window can be blocked or stranded, swallowing the tap (activities/cars
-     reported not working). There we never intercept: the real anchor
-     (target=_blank) navigates natively, same-window if _blank is ignored.
-     The beautiful transition remains on desktop pointers. */
   const touchOrWebview=()=>{const ua=navigator.userAgent||"";
     return (window.matchMedia&&matchMedia("(pointer:coarse)").matches)||"ontouchstart" in window||
       /; wv\)|FBAN|FBAV|Instagram|Twitter|Line\/|MicroMessenger|Snapchat/i.test(ua)};
