@@ -526,6 +526,19 @@ button,a{touch-action:manipulation}
 .city-compact .code{color:var(--gold2);font-weight:900;font-size:12px;letter-spacing:1px}
 .res-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .version-mark{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 8px}
+
+/* no-flash-20261230: kill light flash on every transition, no visual redesign */
+html{background:#071228;color-scheme:dark}
+body{background:#071228}
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+a,button,label,select,input,textarea,[role="button"],.pick-opt,.dest,.open-card,.svc{touch-action:manipulation}
+#picker,#modal,.search-screen{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pick-sheet{animation:none!important}
+.page.enter-r .page-head,.page.enter-l .page-head,.page.enter-r .hero-in,.page.enter-l .hero-in{animation:none!important}
+.search-screen.on{animation:none!important}
+#backBtn.show{animation:none!important}
+.cta::after{display:none!important}
+*:focus{outline:none}
 </style>
 </head>
 <body>
