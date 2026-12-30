@@ -540,8 +540,29 @@ a,button,label,select,input,textarea,[role="button"],.pick-opt,.dest,.open-card,
 .cta::after{display:none!important}
 *:focus{outline:none}
 </style>
-</head>
-<body>
+<style id="results-page-compact-20261230">
+html.has-results #page-home{display:none!important}
+html.has-results #page-results{display:block!important}
+#page-results{min-height:100vh;background:radial-gradient(900px 420px at 50% -80px,rgba(212,175,55,.16),transparent 60%),var(--navy,#07162e);padding-bottom:118px}
+#page-results .wrap{max-width:760px;padding-top:16px}
+#results{padding-top:6px}
+#results .sec{font-size:20px;line-height:1.35;margin-bottom:4px}
+#results .lead{font-size:12.5px;line-height:1.65;margin-bottom:8px}
+#results .res-meta{font-size:12px;margin-bottom:8px}
+#partnerReal{padding:10px!important;border-radius:18px!important;margin-bottom:10px;overflow:visible;background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(212,175,55,.45)!important}
+#partnerReal h3{font-size:15px!important;margin-bottom:2px}
+#partnerReal .rp-note{font-size:11.5px;line-height:1.6}
+#tpwl-tickets{zoom:.72;margin:2px 0;overflow:visible;min-height:30px}
+#results .res-actions{gap:7px;margin:8px 0}
+#results .res-card{padding:10px 12px;gap:9px;border-radius:16px;margin-bottom:8px}
+#results .res-card .ic{font-size:22px}
+#results .res-card b{font-size:15px}
+#results .res-card p{font-size:12px;line-height:1.55}
+#rpCalendarWrap{margin:10px 0;zoom:.82}
+#results .disclose{font-size:11.5px;line-height:1.65;padding:9px 11px}
+@media(max-width:600px){#tpwl-tickets{zoom:.66}#page-results .wrap{padding-left:10px;padding-right:10px}}
+</style></head>
+<body><script>if(new URLSearchParams(location.search).get("flightSearch"))document.documentElement.classList.add("has-results");</script>
 <!-- HOME -->
 <div class="page on" id="page-home">
 <header class="hero">
@@ -669,14 +690,7 @@ a,button,label,select,input,textarea,[role="button"],.pick-opt,.dest,.open-card,
   </div>
 </div>
 <main class="wrap">
-  <section class="blk" id="results" aria-live="polite">
-    <h2 class="sec">✈️ <span data-i18n="resT">أسعار حقيقية من الشريك</span> <span class="tag" id="resRoute"></span></h2>
-    <p class="lead" data-i18n="resLead">بحثك في «رحلتي» فقط — اختر خدمتك وستفتح صفحة الشريك الحقيقية بالأسعار القابلة للحجز، وتكمل الحجز والدفع عنده.</p>
-    <div class="res-meta" id="resMeta"></div><div id="partnerReal"><h3>✈️ أسعار حقيقية من الشريك — أولًا</h3><p class="rp-note" id="partnerPrefillNote">بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.</p><p class="rp-note" id="currencyNote"></p><div id="tpwl-tickets"></div><p class="rp-note" id="tpwlTimeoutNote" style="display:none">تأخر ظهور أسعار الشريك هنا. استخدم زر الطيران أسفله لعرض الأسعار الحقيقية والحجز عند Aviasales.</p></div>
-    <div class="res-actions"><button type="button" class="mini" id="shareOfferBtn">مشاركة العرض</button><button type="button" class="mini" id="resAlertBtn">🔔 احفظ تنبيه سعر لهذا المسار</button></div>
-<div id="resCards"></div><div id="rpCalendarWrap"></div>
-    <div class="disclose" data-i18n="disclose">إفصاح العمولة: الروابط التالية روابط شركاء — إذا حجزت عبرها قد تكسب «رحلتي» عمولة صغيرة دون أي تكلفة إضافية عليك. الحجز والدفع الحقيقيان يتمّان عند الشريك.</div>
-  </section>
+  
   <section class="blk" style="padding-top:26px">
     <h2 class="sec">🌏 <span data-i18n="asiaT">وجهات آسيا</span> <span class="tag" data-i18n="realPrice">ابحث عن السعر الحقيقي</span></h2>
     <p class="lead" data-i18n="asiaLead">من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا، والقلب لحفظها في المفضلة.</p>
@@ -746,6 +760,17 @@ a,button,label,select,input,textarea,[role="button"],.pick-opt,.dest,.open-card,
 
 </main>
 </div>
+<!-- RESULTS (own page) -->
+<div class="page" id="page-results"><main class="wrap">
+<section class="blk" id="results" aria-live="polite">
+    <h2 class="sec">✈️ <span data-i18n="resT">أسعار حقيقية من الشريك</span> <span class="tag" id="resRoute"></span></h2>
+    <p class="lead" data-i18n="resLead">بحثك في «رحلتي» فقط — اختر خدمتك وستفتح صفحة الشريك الحقيقية بالأسعار القابلة للحجز، وتكمل الحجز والدفع عنده.</p>
+    <div class="res-meta" id="resMeta"></div><div id="partnerReal"><h3>✈️ أسعار حقيقية من الشريك — أولًا</h3><p class="rp-note" id="partnerPrefillNote">بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.</p><p class="rp-note" id="currencyNote"></p><div id="tpwl-tickets"></div><p class="rp-note" id="tpwlTimeoutNote" style="display:none">تأخر ظهور أسعار الشريك هنا. استخدم زر الطيران أسفله لعرض الأسعار الحقيقية والحجز عند Aviasales.</p></div>
+    <div class="res-actions"><button type="button" class="mini" id="shareOfferBtn">مشاركة العرض</button><button type="button" class="mini" id="resAlertBtn">🔔 احفظ تنبيه سعر لهذا المسار</button></div>
+<div id="resCards"></div><div id="rpCalendarWrap"></div>
+    <div class="disclose" data-i18n="disclose">إفصاح العمولة: الروابط التالية روابط شركاء — إذا حجزت عبرها قد تكسب «رحلتي» عمولة صغيرة دون أي تكلفة إضافية عليك. الحجز والدفع الحقيقيان يتمّان عند الشريك.</div>
+  </section>
+</main></div>
 <!-- EXPLORE -->
 <div class="page" id="page-explore"><main class="wrap">
   <div class="page-head">
@@ -1388,7 +1413,7 @@ function renderContinue(){
       $('fromSel').value=from;$('toSel').value=to;
       if(out)$('dateOut').value=out;if(ret)$('dateRet').value=ret;$('paxSel').value=pax;
       if(pair[1]){openSearch('hotels');return}
-      closeSearch();showPage('home');runSearch(true);
+      closeSearch();showPage('results');runSearch(true);
     });
   });
 }
@@ -1486,7 +1511,7 @@ var nights=(out&&ret)?Math.max(0,Math.round((new Date(ret)-new Date(out))/864000
   $('resAlert').addEventListener('click',function(){
     state.alerts.unshift({code:to,price:500});renderTrips();toast('أُضيف تنبيه سعر '+cityName(to)+' — عدّله في «رحلاتي»');
   });
-  if(scroll)$('results').scrollIntoView({behavior:'auto',block:'start'});
+  if(scroll){if(window.__showResultsPage)window.__showResultsPage();window.scrollTo(0,0);}
 }
 $('searchForm').addEventListener('submit',function(e){
   e.preventDefault();
@@ -1495,7 +1520,7 @@ $('searchForm').addEventListener('submit',function(e){
       if(state.legs[i].from===state.legs[i].to){toast(state.lang==='ar'?'اختر وجهة مختلفة في كل رحلة':'Pick a different destination on each flight');return}
     }
   }
-  closeSearch();showPage('home');runSearch(true);
+  closeSearch();showPage('results');runSearch(true);
 });
 $('swapBtn').addEventListener('click',function(){
   var f=$('fromSel').value;$('fromSel').value=$('toSel').value;$('toSel').value=f;
@@ -1589,7 +1614,7 @@ function showModal(kind){
       '<button type="button" class="portal" data-umrah-flight="JED" style="width:100%;text-align:start">طيران إلى جدة — الأسعار هنا<span>ابحث ✈</span></button>'+
       '<button type="button" class="portal" data-umrah-flight="MED" style="width:100%;text-align:start">طيران إلى المدينة المنورة — الأسعار هنا<span>ابحث ✈</span></button>');
     document.querySelectorAll('[data-umrah-flight]').forEach(function(b){b.addEventListener('click',function(){
-      $('toSel').value=b.getAttribute('data-umrah-flight');closeModal();showPage('home');runSearch(true);});});
+      $('toSel').value=b.getAttribute('data-umrah-flight');closeModal();showPage('results');runSearch(true);});});
   }else if(kind==='hotel'){
     var to=$('toSel').value;
     openModal('🏨 فنادق '+cityName(to),
@@ -1616,7 +1641,7 @@ function showModal(kind){
 $('plusBtn').addEventListener('click',function(){toast('⭐ سنعلن إطلاق رحلتي Plus هنا قريبًا')});
 
 /* ---------- nav & global clicks ---------- */
-var PAGE_ORDER=['home','explore','trips','offers','account'];
+var PAGE_ORDER=['home','results','explore','trips','offers','account'];
 var currentPage='home',navStack=[],pushedStates=0;
 function pushNavState(){try{history.pushState({rihlati:1},'');pushedStates++}catch(e){}}
 function moveIndicator(instant){
@@ -1656,13 +1681,14 @@ function showPage(name,opts){
     p.classList.toggle('on',on);
     if(on){p.classList.add(enter);setTimeout(function(){if(seq===navSeq)p.classList.remove(enter)},300)}
   });
-  document.querySelectorAll('nav.bottom button').forEach(function(b){var on=b.getAttribute('data-page')===name;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('nav.bottom button').forEach(function(b){var on=b.getAttribute('data-page')===name||(name==='results'&&b.getAttribute('data-page')==='home');b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   window.scrollTo(0,0);
   moveIndicator();
   if(!opts.fromBack&&!opts.noPush)pushNavState();
   updateBackBtn();
 }
-function stepBack(){
+window.__showResultsPage=function(){showPage('results')};
+ function stepBack(){
   if($('modal').classList.contains('on')){closeModal();updateBackBtn();return true}
   if($('searchScreen').classList.contains('on')){closeSearch();updateBackBtn();return true}
   if(navStack.length){showPage(navStack.pop(),{fromBack:true});return true}
@@ -1709,7 +1735,7 @@ document.addEventListener('click',function(e){
   var mo=e.target.closest('[data-modal]');
   if(mo){showModal(mo.getAttribute('data-modal'));return}
   var route=e.target.closest('[data-route]');
-  if(route){if(window.__closeSearch)window.__closeSearch();setMode('flights');$('fromSel').value='NKC';$('toSel').value=route.getAttribute('data-route');showPage('home');runSearch(true);return}
+  if(route){if(window.__closeSearch)window.__closeSearch();setMode('flights');$('fromSel').value='NKC';$('toSel').value=route.getAttribute('data-route');showPage('results');runSearch(true);return}
   var dest=e.target.closest('[data-dest]');
   if(dest){goDest(dest.getAttribute('data-dest'))}
 });
@@ -2125,7 +2151,7 @@ function openPartnerResults(){
   state.trip=q.ret?'round':'oneway';
   var pr=document.getElementById('partnerReal'); if(pr)pr.style.display='block';
   _runSearch(false); saveState(); showCalendar(q.from,q.to,q.ret);
-  var res=document.getElementById('results'); if(res){res.style.display='block';setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'})},500);}
+  var res=document.getElementById('results'); if(res){res.style.display='block';} if(window.__showResultsPage)window.__showResultsPage(); window.scrollTo(0,0);
   var tries=0;var iv=setInterval(function(){var w=document.getElementById('tpwl-tickets');var n=document.getElementById('tpwlTimeoutNote');tries++;
     var txt=(w&&w.shadowRoot)?w.shadowRoot.textContent:'';
     if(/\$|USD|€/.test(txt)&&/\d/.test(txt)){if(n)n.style.display='none';clearInterval(iv);return;}
