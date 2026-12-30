@@ -28,8 +28,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="audit4-v47-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=audit4-v47-20261230">
+<meta name="rihlati-version" content="lang-v48-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=lang-v48-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -602,7 +602,7 @@ body:has(#page-booking.on) header{display:none!important}
 nav.tabs{z-index:2147483646!important}
 body{padding-bottom:150px}
 @media(max-width:640px){header{gap:6px;padding:10px 10px}header select{max-width:104px!important;font-size:13px;padding:10px 6px}.logo{font-size:22px!important}.logo .mark{width:42px!important;height:42px!important}}
-/* audit4-v47: tap targets, focus, reduced motion, :has fallbacks — design unchanged */
+/* lang-v48: tap targets, focus, reduced motion, :has fallbacks — design unchanged */
 button,a,input,select{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn.small{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
@@ -760,7 +760,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="audit4-v47-20261230">
+<main id="page-results" class="tab-page" data-version="lang-v48-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -786,7 +786,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="audit4-v47-20261230">
+<main id="page-service" class="tab-page" data-version="lang-v48-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -798,7 +798,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="audit4-v47-20261230">
+<main id="page-explore" class="tab-page" data-version="lang-v48-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -923,7 +923,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="audit4-v47-20261230">
+<nav class="tabs" id="tabBar" data-version="lang-v48-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1097,7 +1097,34 @@ function fmt(mru){
 }
 function hash(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function cityLabel(c){return c.ar+" ("+c.city+")"}
+function cityLabel(c){return cityName(c)+" ("+c.city+")"}
+
+/* lang-v48: full EN/FR — every city/country/currency/panel in chosen language */
+const FR_CITY={"NKC": "Nouakchott", "DKR": "Dakar", "BKO": "Bamako", "ABJ": "Abidjan", "ACC": "Accra", "LOS": "Lagos", "CMN": "Casablanca", "RBA": "Rabat", "RAK": "Marrakech", "ALG": "Alger", "TUN": "Tunis", "CAI": "Le Caire", "HBE": "Alexandrie", "TIP": "Tripoli", "KRT": "Khartoum", "ADD": "Addis-Abeba", "NBO": "Nairobi", "DAR": "Dar es Salaam", "JNB": "Johannesbourg", "CPT": "Le Cap", "LAD": "Luanda", "FIH": "Kinshasa", "RUH": "Riyad", "JED": "Djeddah", "MED": "Médine", "DXB": "Dubaï", "AUH": "Abou Dabi", "DOH": "Doha", "KWI": "Koweït", "MCT": "Mascate", "BAH": "Manama", "AMM": "Amman", "BEY": "Beyrouth", "DAM": "Damas", "BGW": "Bagdad", "SAH": "Sanaa", "CDG": "Paris", "LHR": "Londres", "MAD": "Madrid", "BCN": "Barcelone", "FCO": "Rome", "MXP": "Milan", "AMS": "Amsterdam", "BRU": "Bruxelles", "BER": "Berlin", "FRA": "Francfort", "VIE": "Vienne", "ZRH": "Zurich", "LIS": "Lisbonne", "DUB": "Dublin", "ARN": "Stockholm", "CPH": "Copenhague", "WAW": "Varsovie", "PRG": "Prague", "BUD": "Budapest", "ATH": "Athènes", "IST": "Istanbul", "SVO": "Moscou", "KUL": "Kuala Lumpur", "MNL": "Manille", "BKK": "Bangkok", "DPS": "Bali", "HKT": "Phuket", "HAN": "Hanoï", "HKG": "Hong Kong", "TPE": "Taipei", "KIX": "Osaka", "HND": "Tokyo", "ICN": "Séoul", "SIN": "Singapour", "CGK": "Jakarta", "PEK": "Pékin", "DEL": "Delhi", "BOM": "Mumbai", "KHI": "Karachi", "DAC": "Dacca", "SGN": "Hô Chi Minh-Ville", "PVG": "Shanghai", "CAN": "Canton", "BLR": "Bangalore", "MAA": "Chennai", "CMB": "Colombo", "KTM": "Katmandou", "MLE": "Malé", "TAS": "Tachkent", "ALA": "Almaty", "GYD": "Bakou", "TBS": "Tbilissi", "JFK": "New York", "IAD": "Washington", "MIA": "Miami", "LAX": "Los Angeles", "SFO": "San Francisco", "ORD": "Chicago", "YYZ": "Toronto", "YUL": "Montréal", "MEX": "Mexico", "GRU": "São Paulo", "EZE": "Buenos Aires", "BJL": "Banjul", "CKY": "Conakry", "AGA": "Agadir", "MAK": "La Mecque"};
+const EXTRA_CITIES=[{city:"BJL",ar:"بانجول",en:"Banjul",country:"غامبيا"},{city:"CKY",ar:"كوناكري",en:"Conakry",country:"غينيا"},{city:"AGA",ar:"أكادير",en:"Agadir",country:"المغرب"},{city:"MAK",ar:"مكة المكرمة",en:"Makkah",country:"السعودية"}];
+const COUNTRY_FR={"موريتانيا":"Mauritanie","السنغال":"Sénégal","مالي":"Mali","ساحل العاج":"Côte d'Ivoire","غانا":"Ghana","نيجيريا":"Nigéria","المغرب":"Maroc","الجزائر":"Algérie","تونس":"Tunisie","مصر":"Égypte","ليبيا":"Libye","السودان":"Soudan","إثيوبيا":"Éthiopie","كينيا":"Kenya","تنزانيا":"Tanzanie","جنوب أفريقيا":"Afrique du Sud","أنغولا":"Angola","الكونغو الديمقراطية":"RD Congo","السعودية":"Arabie saoudite","الإمارات":"Émirats arabes unis","قطر":"Qatar","الكويت":"Koweït","عُمان":"Oman","البحرين":"Bahreïn","الأردن":"Jordanie","لبنان":"Liban","سوريا":"Syrie","العراق":"Irak","اليمن":"Yémen","فرنسا":"France","بريطانيا":"Royaume-Uni","إسبانيا":"Espagne","إيطاليا":"Italie","هولندا":"Pays-Bas","بلجيكا":"Belgique","ألمانيا":"Allemagne","النمسا":"Autriche","سويسرا":"Suisse","البرتغال":"Portugal","أيرلندا":"Irlande","السويد":"Suède","الدنمارك":"Danemark","بولندا":"Pologne","التشيك":"Tchéquie","المجر":"Hongrie","اليونان":"Grèce","تركيا":"Turquie","روسيا":"Russie","ماليزيا":"Malaisie","الفلبين":"Philippines","تايلاند":"Thaïlande","إندونيسيا":"Indonésie","فيتنام":"Vietnam","هونغ كونغ":"Hong Kong","تايوان":"Taïwan","اليابان":"Japon","كوريا الجنوبية":"Corée du Sud","سنغافورة":"Singapour","الصين":"Chine","الهند":"Inde","باكستان":"Pakistan","بنغلاديش":"Bangladesh","سريلانكا":"Sri Lanka","نيبال":"Népal","المالديف":"Maldives","أوزبكستان":"Ouzbékistan","كازاخستان":"Kazakhstan","أذربيجان":"Azerbaïdjan","جورجيا":"Géorgie","أمريكا":"États-Unis","كندا":"Canada","المكسيك":"Mexique","البرازيل":"Brésil","الأرجنتين":"Argentine","غامبيا":"Gambie","غينيا":"Guinée"};
+const COUNTRY_EN_EXTRA={"غامبيا":"The Gambia","غينيا":"Guinea"};
+function cityName(c){if(!c)return "";return curLang==="fr"?(FR_CITY[c.city]||c.en):curLang==="en"?c.en:c.ar}
+function countryName(c){if(!c||!c.country)return "";if(curLang==="ar")return c.country;if(curLang==="fr")return COUNTRY_FR[c.country]||c.country;return (typeof COUNTRY_EN!=="undefined"&&COUNTRY_EN[c.country])||COUNTRY_EN_EXTRA[c.country]||c.country}
+function allCities(){return CITIES.concat(EXTRA_CITIES)}
+function buildCityList(){const dl=$("cityList");if(dl)dl.innerHTML=allCities().map(c=>'<option value="'+esc(cityLabel(c))+'">'+esc(cityName(c))+" · "+esc(countryName(c))+"</option>").join("")}
+function relocalizeCityInputs(){
+  ["fromIn","toIn","alertDest"].forEach(id=>{const el=$(id);if(!el||!el.value)return;const c=findCity(el.value);if(c)el.value=cityLabel(c)});
+  document.querySelectorAll(".leg-from,.leg-to").forEach(el=>{const c=findCity(el.value);if(c)el.value=cityLabel(c)});
+  document.querySelectorAll(".cheap-card").forEach(b=>{const m=(b.getAttribute("onclick")||"").match(/'([A-Z]{3})'/);if(!m)return;const c=allCities().find(x=>x.city===m[1]);const bb=b.querySelector("b");if(c&&bb)bb.textContent=cityName(c);const pr=b.querySelector(".pr");if(pr)pr.textContent=curLang==="fr"?"Chercher ✈":curLang==="en"?"Search ✈":"ابحث الآن ✈"});
+  const bc=document.querySelector(".bali-card .bc-in");if(bc)bc.innerHTML=(curLang==="ar"?"بالي":"Bali")+"<small>"+(curLang==="fr"?"Prix réel":curLang==="en"?"Real price":"ابحث عن السعر الحقيقي")+"</small>";
+  const logo=document.querySelector(".logo .word");if(logo)logo.textContent=curLang==="ar"?"رحلتي":"Rihlati";
+  document.title=curLang==="fr"?"Rihlati — Comparez et réservez":curLang==="en"?"Rihlati — Compare and book":"رحلتي — قارن واحجز";
+  buildCityList();updateCurrencySelectors();
+}
+function curLabels(){return curLang==="ar"?{USD:"USD دولار $",EUR:"EUR يورو €",MRU:"MRU أوقية"}:curLang==="fr"?{USD:"USD $",EUR:"EUR €",MRU:"MRU ouguiya"}:{USD:"USD $",EUR:"EUR €",MRU:"MRU ouguiya"}}
+function updateCurrencySelectors(){
+  const L=curLabels();
+  ["curSel","curSel2"].forEach(id=>{const el=$(id);if(!el)return;const v=el.value||curCur;el.innerHTML=MAIN_CURRENCIES.map(c=>'<option value="'+c+'">'+L[c]+"</option>").join("");el.value=MAIN_CURRENCIES.includes(v)?v:curCur;
+    el.setAttribute("aria-label",curLang==="fr"?"Devise":curLang==="en"?"Currency":"اختر العملة");el.title=curLang==="fr"?"Devise":curLang==="en"?"Currency":"العملة"});
+  ["convFrom","convTo"].forEach(id=>{const el=$(id);if(!el)return;const v=el.value;el.innerHTML=CUR_ORDER.map(c=>'<option value="'+c+'">'+c+(c==="MRU"?(curLang==="ar"?" أوقية":" ouguiya"):"")+"</option>").join("");if(v)el.value=v});
+}
+
 function localISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function todayISO(){return localISO(new Date())}
 function normTxt(t){return String(t||"").toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").trim()}
@@ -1105,11 +1132,11 @@ function findCity(text){
   if(!text)return null; const raw=text.trim(),t=normTxt(raw);
   const code=(raw.match(/\(([A-Za-z]{3})\)/)||[])[1];
   if(code){const up=code.toUpperCase();const byCode=CITIES.find(c=>c.city===up);if(byCode)return byCode;
-    const extra={BJL:["بانجول","Banjul",""],CKY:["كوناكري","Conakry",""],AGA:["أكادير","Agadir","المغرب"],MAK:["مكة المكرمة","Makkah","السعودية"]}[up];
-    return extra?{city:up,ar:extra[0],en:extra[1],country:extra[2]}:null}
-  return CITIES.find(c=>t===c.city.toLowerCase()||t===normTxt(c.ar)||t===c.en.toLowerCase())
-      || CITIES.find(c=>t.startsWith(normTxt(c.ar))||t.startsWith(c.en.toLowerCase()))
-      || CITIES.find(c=>t.includes(normTxt(c.ar))||t.includes(c.en.toLowerCase()))||null;
+    return EXTRA_CITIES.find(c=>c.city===up)||null}
+  const ALL=allCities(),fr=c=>(FR_CITY[c.city]||"").toLowerCase();
+  return ALL.find(c=>t===c.city.toLowerCase()||t===normTxt(c.ar)||t===c.en.toLowerCase()||t===fr(c))
+      || ALL.find(c=>t.startsWith(normTxt(c.ar))||t.startsWith(c.en.toLowerCase())||(fr(c)&&t.startsWith(fr(c))))
+      || ALL.find(c=>t.includes(normTxt(c.ar))||t.includes(c.en.toLowerCase())||(fr(c)&&t.includes(fr(c))))||null;
 }
 
 /* ================= Language ================= */
@@ -1119,12 +1146,10 @@ function buildLangSelectors(){
   $("langSel").value=curLang; $("langSel2").value=curLang;
   $("langSel").onchange=e=>applyLang(e.target.value);
   $("langSel2").onchange=e=>applyLang(e.target.value);
-  const curOpts=CUR_ORDER.map(c=>'<option value="'+c+'">'+c+(c==="MRU"?" أوقية":"")+"</option>").join("");
-  $("curSel2").innerHTML=MAIN_CURRENCIES.map(c=>'<option value="'+c+'">'+CUR_LABELS[c]+"</option>").join("");
+  updateCurrencySelectors();
   $("curSel").value=curCur; $("curSel2").value=curCur;
   $("curSel").onchange=e=>applyCurrency(e.target.value);
   $("curSel2").onchange=e=>applyCurrency(e.target.value);
-  $("convFrom").innerHTML=curOpts; $("convTo").innerHTML=curOpts;
   $("convFrom").value="USD"; $("convTo").value="MRU";
 }
 
@@ -1132,7 +1157,7 @@ const FR_MAP={"وجهات آسيا المحبوبة":"Destinations d'Asie préf�
 
 const EN_MAP={"وجهات آسيا المحبوبة":"Favourite Asia destinations","خدمات رحلتك":"Trip services","محوّل العملات":"Currency converter","وجهات قريبة من نواكشوط":"Destinations near Nouakchott","احجز فعليًا عند شركائنا":"Book with our partners","رحلاتي":"My Trips","المفضلة":"Favourites","تنبيهات الأسعار":"Price alerts","بحثك الأخير":"Recent searches","خطط رحلتك يومًا بيوم":"Plan day by day","المقارنة (حتى ٣)":"Compare (max 3)","العروض":"Offers","حسابي":"My account","الدفع عند الحجز":"Pay when booking","الإعدادات":"Settings","اللغة":"Language","تثبيت التطبيق على الهاتف":"Install the app","المساعدة والتواصل":"Help & contact","الخصوصية":"Privacy","الشروط":"Terms","أنشطة وجولات":"Activities & tours","تذاكر المعالم":"Attraction tickets","العمرة":"Umrah","التأشيرة الإلكترونية eVisa":"eVisa","نقل وخدمات الوجهة":"Transfers & destination services","شريحة eSIM":"eSIM","احجز نشاطًا ←":"Book an activity ←","احجز تذكرة ←":"Book a ticket ←","كل شركاء العمرة ←":"All Umrah partners ←","اختر الدولة ←":"Choose country ←","ابحث عند Klook ←":"Search on Klook ←","اشترِ eSIM ←":"Buy eSIM ←","شريك حقيقي":"Real partner","بحث حقيقي":"Real search","بوابات رسمية":"Official portals","خدمات حقيقية عند شركائنا — احجز الآن.":"Real services with our partners — book now.","أسعار صرف حقيقية":"Real exchange rates","المبلغ":"Amount","من":"From","إلى":"To","اختر يوم السفر":"Choose travel day","← رجوع":"← Back","نتائج البحث":"Search results","أسعار حقيقية من الشريك — أولًا":"Real partner prices — first","الفنادق والنقل عند الشركاء":"Hotels & transfers with partners","ذهاب وعودة":"Round trip","ذهاب فقط":"One way","رحلات متعددة المدن":"Multi-city","الغرف":"Rooms","النجوم":"Stars","ابحث عن السعر الحقيقي":"Real price","من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا.":"From Kuala Lumpur to Tokyo — tap a destination to search.","جولات وأنشطة في آسيا والعالم عند شريكنا Klook.":"Tours and activities in Asia and worldwide with Klook.","تذاكر متاحف ومعالم عند شريكنا Tiqets.":"Museum and attraction tickets with Tiqets.","رحلات إلى جدة والمدينة المنورة للعمرة عند شركائنا.":"Flights to Jeddah and Madinah for Umrah with our partners.","بوابات حكومية رسمية لدول آسيا وأوروبا.":"Official government portals for Asia and Europe.","أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.":"Activities, transfers and destination services with Klook.","إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.":"Instant internet on arrival without swapping your SIM.","الدولار USD أولًا للعالم، والمعادل بالأوقية MRU ثانوي. أسعار صرف حقيقية تُحدَّث يوميًا.":"USD first for the world, MRU equivalent secondary. Real rates updated daily.","اضغط أي وجهة لبدء البحث الحقيقي إليها.":"Tap a destination to start a real search.","ابحث الآن ✈":"Search ✈","عروض شركائنا الحقيقية — احجز الآن.":"Real partner offers — book now.","قريبًا":"Coming soon","تنبيهات أسعار فورية غير محدودة":"Unlimited instant price alerts","دعم عربي أولوية":"Priority Arabic support","الحجز والدفع الحقيقيان عند شركائنا — ببطاقتك وبأمان.":"Real booking and payment with our partners, securely.","عند الشركاء":"With partners","تجريبي / قريبًا":"Beta / coming soon","للمسافرين من أوروبا والخليج والعالم.":"For travellers from Europe, the Gulf and worldwide.","حجز آمن":"Secure booking","الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.":"Payment on the partner's secure page; confirmation comes from them.","العملة — دولار / يورو / أوقية":"Currency — USD / EUR / MRU","بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي خادم.":"Favourites, alerts and plan stay on your device only.","رحلتي — قارن واحجز · أسعار حقيقية حية عند شركائنا":"Rihlati — Compare and book · Live real partner prices","روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD":"Partner links may earn us commission at no extra cost · Default currency: USD","استكشف":"Explore","ابحث عن مدينة":"Search a city","المفضلة والتنبيهات والبحث الأخير وخطة رحلتك — محفوظة على جهازك (localStorage).":"Favourites, alerts, recent searches and plan — on your device.","الوجهة":"Destination","＋ أنشئ تنبيه سعر":"＋ Create price alert","التنبيهات محفوظة على جهازك.":"Alerts are saved on your device.","أضف عنصرًا لخطتك":"Add to your plan","اليوم":"Day","＋ أضف إلى الخطة":"＋ Add to plan","ثبّت تطبيق «رحلتي» على هاتفك بضغطة واحدة — يفتح مثل تطبيق حقيقي، بلا متجر تطبيقات.":"Install Rihlati in one tap, like a real app.","📱 تثبيت التطبيق الآن":"📱 Install now","لم يظهر التثبيت؟":"Install not showing?","نسخ رابط التطبيق":"Copy app link","اضغط أي يوم لتثبيته، ثم ابحث لترى الأسعار هنا داخل «رحلتي» أولًا.":"Tap a day, then search to see prices here first.","روابط حقيقية":"Real links","افتح عند الشريك ↗":"Open at partner ↗"};
 
-/* audit4-v47: fuller FR/EN for static + dynamic text */
+/* lang-v48: fuller FR/EN for static + dynamic text */
 Object.assign(FR_MAP,{
 "رحلتي · العربية والفرنسية والإنجليزية":"Rihlati · Arabe, français, anglais","🛡 أسعار حقيقية عند الشركاء":"🛡 Prix réels chez les partenaires",
 "🕋 عمرة وeVisa رسمية":"🕋 Omra et eVisa officiel","🔔 تنبيهات على جهازك":"🔔 Alertes sur votre appareil","🌐 عربي · Français · English":"🌐 Arabe · Français · English",
@@ -1254,6 +1279,10 @@ Object.assign(EN_MAP,{
 "قد نحصل على عمولة من الشريك دون أي تكلفة إضافية عليك.":"We may earn commission from the partner at no extra cost to you.",
 "الكل":"All","٣+ نجوم":"3+ stars","٤+ نجوم":"4+ stars","٥ نجوم":"5 stars","حذف ✕":"Delete ✕","التاريخ":"Date"});
 
+Object.assign(EN_MAP,{"🕋 العمرة — كل شركائنا": "🕋 Umrah — all our partners", "طيران وفنادق وأنشطة وتذاكر وeSIM وتأشيرة نسك": "Flights, hotels, activities, tickets, eSIM and Nusuk visa", "🛂 التأشيرة الإلكترونية eVisa": "🛂 eVisa", "اختر أي دولة من آسيا أو أوروبا — بوابتها الحكومية الرسمية": "Choose any Asian or European country — its official government portal", "🎡 أنشطة وجولات": "🎡 Activities & tours", "جولات وأنشطة عند شركائنا": "Tours and activities with our partners", "🎟️ تذاكر المعالم": "🎟️ Attraction tickets", "تذاكر متاحف ومعالم عند شركائنا": "Museum and attraction tickets with our partners", "🚗 نقل وخدمات الوجهة": "🚗 Transfers & destination services", "لا شريك تأجير سيارات مقبول بعد — نقل Klook فقط": "No accepted car-rental partner yet — Klook transfers only", "📶 شريحة eSIM": "📶 eSIM", "إنترنت فوري عند الوصول دون تبديل شريحتك": "Instant internet on arrival without swapping your SIM", "🆘 المساعدة والتواصل": "🆘 Help & contact", "نحن هنا لمساعدتك": "We are here to help", "🔒 الخصوصية": "🔒 Privacy", "كيف نتعامل مع بياناتك": "How we handle your data", "📄 الشروط": "📄 Terms", "شروط استخدام رحلتي": "Rihlati terms of use", "طيران جدة — Aviasales": "Flights to Jeddah — Aviasales", "أسعار طيران حقيقية إلى جدة بمدينة مغادرتك وتواريخك وعدد المسافرين.": "Real flight prices to Jeddah with your departure city, dates and travellers.", "طيران المدينة — Aviasales": "Flights to Madinah — Aviasales", "أسعار طيران حقيقية إلى المدينة المنورة.": "Real flight prices to Madinah.", "فنادق مكة — Hotellook": "Hotels in Makkah — Hotellook", "أسعار فنادق حقيقية في مكة بتواريخك وعدد الضيوف.": "Real hotel prices in Makkah with your dates and guests.", "فنادق المدينة — Hotellook": "Hotels in Madinah — Hotellook", "أسعار فنادق حقيقية في المدينة المنورة.": "Real hotel prices in Madinah.", "أنشطة ونقل — Klook": "Activities & transfers — Klook", "يفتح صفحة Klook العامة — ابحث عن وجهتك هناك.": "Opens Klook's general page — search your destination there.", "تذاكر — Tiqets": "Tickets — Tiqets", "يفتح صفحة Tiqets العامة — اختر مدينتك هناك.": "Opens Tiqets' general page — choose your city there.", "eSIM السعودية — Airalo": "Saudi Arabia eSIM — Airalo", "يفتح صفحة Airalo العامة — اختر السعودية هناك، وتأكد أن هاتفك يدعم eSIM.": "Opens Airalo's general page — choose Saudi Arabia there and check your phone supports eSIM.", "تأشيرة العمرة — نسك الرسمية": "Umrah visa — official Nusuk", "منصة نسك الحكومية الرسمية لتأشيرة العمرة والباقات.": "Official Nusuk government platform for Umrah visa and packages.", "الأسعار": "Prices", "احجز": "Book", "اشترِ": "Buy", "افتح": "Open", "تحقق من أهليتك حسب جنسيتك — «رحلتي» لا تبيع التأشيرات، والضغط يفتح البوابة الحكومية الرسمية للدولة.": "Check eligibility by nationality — Rihlati does not sell visas; tapping opens the country's official government portal.", "🌏 آسيا": "🌏 Asia", "🇪🇺 أوروبا": "🇪🇺 Europe", "بوابة حكومية رسمية": "Official government portal", "Klook — أنشطة وجولات": "Klook — Activities & tours", "يفتح صفحة Klook العامة — ابحث عن وجهتك وتواريخك هناك.": "Opens Klook's general page — search your destination and dates there.", "Tiqets — تذاكر المعالم": "Tiqets — Attraction tickets", "يفتح صفحة Tiqets العامة — اختر مدينتك وتاريخك هناك.": "Opens Tiqets' general page — choose your city and date there.", "احجز نشاطًا": "Book an activity", "احجز تذكرة": "Book a ticket", "تذاكر متاحف ومعالم عند شريكنا Tiqets.": "Museum and attraction tickets with Tiqets.", "جولات وأنشطة وتذاكر في وجهتك.": "Tours, activities and tickets at your destination.", "Klook — نقل وخدمات الوجهة": "Klook — Transfers & destination services", "نقل وأنشطة وخدمات عند Klook — ليس تأجير سيارة، فلا شريك تأجير مقبول بعد.": "Transfers and services with Klook — not car rental; no accepted rental partner yet.", "ابحث": "Search", "Airalo — شريحة eSIM": "Airalo — eSIM", "يفتح صفحة Airalo العامة — اختر بلد وجهتك هناك، وتأكد أن هاتفك يدعم eSIM قبل الشراء.": "Opens Airalo's general page — choose your destination country there and check eSIM support before buying.", "اشترِ eSIM": "Buy eSIM", "✅ شركاء الحجز — احجز عندهم": "✅ Booking partners — book with them", "شريك مقبول: أسعار طيران حقيقية لمسارك وتواريخك وعدد مسافريك، والحجز والدفع عنده.": "Accepted partner: real flight prices for your route, dates and travellers; booking and payment with them.", "شريك مقبول: يفتح صفحة Klook العامة — ابحث عن وجهتك وتواريخك هناك، فالرابط لا يحملها.": "Accepted partner: opens Klook's general page — search your destination and dates there.", "شريك مقبول: يفتح صفحة Tiqets العامة — اختر مدينتك وتاريخك هناك، فالرابط لا يحملها.": "Accepted partner: opens Tiqets' general page — choose your city and date there.", "شريك مقبول: يفتح صفحة Airalo العامة — اختر بلد وجهتك هناك، فالرابط لا يحملها.": "Accepted partner: opens Airalo's general page — choose your destination country there.", "Hotellook — فنادق": "Hotellook — Hotels", "فنادق وجهتك بتواريخ رحلتك وعدد المسافرين، بأسعار حقيقية عند الشريك.": "Hotels at your destination with your dates and travellers, real partner prices.", "احجز طيرانك ↗": "Book your flight ↗", "احجز نشاطًا ↗": "Book an activity ↗", "احجز تذكرة ↗": "Book a ticket ↗", "اشترِ eSIM ↗": "Buy eSIM ↗", "احجز فندقًا ↗": "Book a hotel ↗", "Aviasales وKlook وTiqets وAiralo شركاء مقبولون، وHotellook شريك فنادق عبر Travelpayouts — الروابط بعلامة «رحلتي»، والأسعار الحقيقية والحجز والدفع عندها، وقد نحصل على عمولة دون تكلفة إضافية عليك.": "Aviasales, Klook, Tiqets and Airalo are accepted partners; Hotellook is a hotel partner via Travelpayouts. Links carry Rihlati's marker; real prices, booking and payment are with them, and we may earn commission at no extra cost to you.", "✈️ أسعار رحلتك الحقيقية عند Aviasales": "✈️ Your real flight prices at Aviasales", "عرض الأسعار الحقيقية والحجز ↗": "View real prices and book ↗", "عرض الفنادق والأسعار الحقيقية ↗": "View hotels and real prices ↗", "🧭 مقاطع رحلتك — احجز كل مقطع عند الشريك": "🧭 Your trip legs — book each with the partner", "نقل وخدمات وجهة": "Transfers & destination services", "عرض النقل والأسعار ↗": "View transfers and prices ↗", "عرض كل الفنادق والأسعار ↗": "View all hotels and prices ↗", "جارٍ البحث عن الأسعار الحقيقية عند الشريك…": "Searching real partner prices…", "ذهاب فقط": "One way"});
+Object.assign(FR_MAP,{"🕋 العمرة — كل شركائنا": "🕋 Omra — tous nos partenaires", "طيران وفنادق وأنشطة وتذاكر وeSIM وتأشيرة نسك": "Vols, hôtels, activités, billets, eSIM et visa Nusuk", "🛂 التأشيرة الإلكترونية eVisa": "🛂 eVisa", "اختر أي دولة من آسيا أو أوروبا — بوابتها الحكومية الرسمية": "Choisissez un pays d'Asie ou d'Europe — portail officiel", "🎡 أنشطة وجولات": "🎡 Activités et excursions", "جولات وأنشطة عند شركائنا": "Excursions et activités chez nos partenaires", "🎟️ تذاكر المعالم": "🎟️ Billets d'attractions", "تذاكر متاحف ومعالم عند شركائنا": "Billets de musées et attractions chez nos partenaires", "🚗 نقل وخدمات الوجهة": "🚗 Transferts et services", "لا شريك تأجير سيارات مقبول بعد — نقل Klook فقط": "Pas de partenaire location de voiture — transferts Klook uniquement", "📶 شريحة eSIM": "📶 Carte eSIM", "إنترنت فوري عند الوصول دون تبديل شريحتك": "Internet dès l'arrivée sans changer de SIM", "🆘 المساعدة والتواصل": "🆘 Aide et contact", "نحن هنا لمساعدتك": "Nous sommes là pour vous aider", "🔒 الخصوصية": "🔒 Confidentialité", "كيف نتعامل مع بياناتك": "Comment nous traitons vos données", "📄 الشروط": "📄 Conditions", "شروط استخدام رحلتي": "Conditions d'utilisation de Rihlati", "طيران جدة — Aviasales": "Vols vers Djeddah — Aviasales", "أسعار طيران حقيقية إلى جدة بمدينة مغادرتك وتواريخك وعدد المسافرين.": "Real flight prices to Jeddah with your departure city, dates and travellers.", "طيران المدينة — Aviasales": "Vols vers Médine — Aviasales", "أسعار طيران حقيقية إلى المدينة المنورة.": "Real flight prices to Madinah.", "فنادق مكة — Hotellook": "Hôtels à La Mecque — Hotellook", "أسعار فنادق حقيقية في مكة بتواريخك وعدد الضيوف.": "Real hotel prices in Makkah with your dates and guests.", "فنادق المدينة — Hotellook": "Hôtels à Médine — Hotellook", "أسعار فنادق حقيقية في المدينة المنورة.": "Real hotel prices in Madinah.", "أنشطة ونقل — Klook": "Activities & transfers — Klook", "يفتح صفحة Klook العامة — ابحث عن وجهتك هناك.": "Opens Klook's general page — search your destination there.", "تذاكر — Tiqets": "Tickets — Tiqets", "يفتح صفحة Tiqets العامة — اختر مدينتك هناك.": "Opens Tiqets' general page — choose your city there.", "eSIM السعودية — Airalo": "Saudi Arabia eSIM — Airalo", "يفتح صفحة Airalo العامة — اختر السعودية هناك، وتأكد أن هاتفك يدعم eSIM.": "Opens Airalo's general page — choose Saudi Arabia there and check your phone supports eSIM.", "تأشيرة العمرة — نسك الرسمية": "Umrah visa — official Nusuk", "منصة نسك الحكومية الرسمية لتأشيرة العمرة والباقات.": "Official Nusuk government platform for Umrah visa and packages.", "الأسعار": "Prix", "احجز": "Réserver", "اشترِ": "Acheter", "افتح": "Ouvrir", "تحقق من أهليتك حسب جنسيتك — «رحلتي» لا تبيع التأشيرات، والضغط يفتح البوابة الحكومية الرسمية للدولة.": "Check eligibility by nationality — Rihlati does not sell visas; tapping opens the country's official government portal.", "🌏 آسيا": "🌏 Asie", "🇪🇺 أوروبا": "🇪🇺 Europe", "بوابة حكومية رسمية": "Portail gouvernemental officiel", "Klook — أنشطة وجولات": "Klook — Activities & tours", "يفتح صفحة Klook العامة — ابحث عن وجهتك وتواريخك هناك.": "Opens Klook's general page — search your destination and dates there.", "Tiqets — تذاكر المعالم": "Tiqets — Attraction tickets", "يفتح صفحة Tiqets العامة — اختر مدينتك وتاريخك هناك.": "Opens Tiqets' general page — choose your city and date there.", "احجز نشاطًا": "Réserver une activité", "احجز تذكرة": "Réserver un billet", "تذاكر متاحف ومعالم عند شريكنا Tiqets.": "Museum and attraction tickets with Tiqets.", "جولات وأنشطة وتذاكر في وجهتك.": "Tours, activities and tickets at your destination.", "Klook — نقل وخدمات الوجهة": "Klook — Transfers & destination services", "نقل وأنشطة وخدمات عند Klook — ليس تأجير سيارة، فلا شريك تأجير مقبول بعد.": "Transfers and services with Klook — not car rental; no accepted rental partner yet.", "ابحث": "Chercher", "Airalo — شريحة eSIM": "Airalo — eSIM", "يفتح صفحة Airalo العامة — اختر بلد وجهتك هناك، وتأكد أن هاتفك يدعم eSIM قبل الشراء.": "Opens Airalo's general page — choose your destination country there and check eSIM support before buying.", "اشترِ eSIM": "Acheter une eSIM", "✅ شركاء الحجز — احجز عندهم": "✅ Partenaires de réservation", "شريك مقبول: أسعار طيران حقيقية لمسارك وتواريخك وعدد مسافريك، والحجز والدفع عنده.": "Accepted partner: real flight prices for your route, dates and travellers; booking and payment with them.", "شريك مقبول: يفتح صفحة Klook العامة — ابحث عن وجهتك وتواريخك هناك، فالرابط لا يحملها.": "Accepted partner: opens Klook's general page — search your destination and dates there.", "شريك مقبول: يفتح صفحة Tiqets العامة — اختر مدينتك وتاريخك هناك، فالرابط لا يحملها.": "Accepted partner: opens Tiqets' general page — choose your city and date there.", "شريك مقبول: يفتح صفحة Airalo العامة — اختر بلد وجهتك هناك، فالرابط لا يحملها.": "Accepted partner: opens Airalo's general page — choose your destination country there.", "Hotellook — فنادق": "Hotellook — Hôtels", "فنادق وجهتك بتواريخ رحلتك وعدد المسافرين، بأسعار حقيقية عند الشريك.": "Hotels at your destination with your dates and travellers, real partner prices.", "احجز طيرانك ↗": "Réserver votre vol ↗", "احجز نشاطًا ↗": "Book an activity ↗", "احجز تذكرة ↗": "Book a ticket ↗", "اشترِ eSIM ↗": "Buy eSIM ↗", "احجز فندقًا ↗": "Réserver un hôtel ↗", "Aviasales وKlook وTiqets وAiralo شركاء مقبولون، وHotellook شريك فنادق عبر Travelpayouts — الروابط بعلامة «رحلتي»، والأسعار الحقيقية والحجز والدفع عندها، وقد نحصل على عمولة دون تكلفة إضافية عليك.": "Aviasales, Klook, Tiqets and Airalo are accepted partners; Hotellook is a hotel partner via Travelpayouts. Links carry Rihlati's marker; real prices, booking and payment are with them, and we may earn commission at no extra cost to you.", "✈️ أسعار رحلتك الحقيقية عند Aviasales": "✈️ Vos prix réels chez Aviasales", "عرض الأسعار الحقيقية والحجز ↗": "Voir les prix réels et réserver ↗", "عرض الفنادق والأسعار الحقيقية ↗": "Voir les hôtels et prix réels ↗", "🧭 مقاطع رحلتك — احجز كل مقطع عند الشريك": "🧭 Your trip legs — book each with the partner", "نقل وخدمات وجهة": "Transfers & destination services", "عرض النقل والأسعار ↗": "View transfers and prices ↗", "عرض كل الفنادق والأسعار ↗": "View all hotels and prices ↗", "جارٍ البحث عن الأسعار الحقيقية عند الشريك…": "Recherche des prix réels…", "ذهاب فقط": "Aller simple"});
+Object.assign(EN_MAP,{"للمساعدة في بحثك أو حجزك: الحجز والدفع وتأكيدهما عند الشريك الذي حجزت عنده، فراجعه أولًا برقم حجزك. تواصل WhatsApp قريبًا — لم ننشر رقمًا بعد حتى لا نضلّلك.": "For help with your search or booking: booking, payment and confirmation are with the partner you booked with, so contact them first with your booking number. WhatsApp contact coming soon — we have not published a number yet so as not to mislead you.", "بيانات المفضلة والتنبيهات والخطة وبحثك الأخير محفوظة على جهازك فقط (localStorage) ولا تُرسل لخادم «رحلتي». لكن الصفحة تحمّل خدمات خارجية (شركاء الحجز Travelpayouts، صور Unsplash، أسعار صرف) قد تستلم عنوان IP وبيانات جهازك وزيارتك وفق سياساتها، وعند الضغط على رابط شريك تنتقل لموقعه وتسري سياسة خصوصيته، وقد نحصل على عمولة دون تكلفة إضافية عليك.": "Favourites, alerts, plan and recent searches stay on your device only (localStorage) and are not sent to a Rihlati server. The page loads external services (Travelpayouts booking partners, Unsplash images, exchange rates) that may receive your IP address and device/visit data under their policies; tapping a partner link takes you to their site under their privacy policy, and we may earn commission at no extra cost to you.", "«رحلتي» يقارن ويعرض أسعار الشركاء الحقيقية ويربطك بهم؛ الأسعار والتوفر قد يتغيران، والسعر النهائي والحجز والدفع والإلغاء والاسترداد عند الشريك وبشروطه. لا دفع داخل «رحلتي» حاليًا، وBankily تجريبي/قريبًا وليس وسيلة دفع مقبولة عند الشركاء بعد. التأشيرات: تحقق من أهليتك حسب جنسيتك في البوابة الرسمية. eSIM: تأكد من دعم هاتفك قبل الشراء.": "Rihlati compares and shows real partner prices and links you to them; prices and availability may change, and the final price, booking, payment, cancellation and refund are with the partner under their terms. No payment inside Rihlati yet; Bankily is beta/coming soon and is not yet accepted by partners. Visas: check eligibility by nationality on the official portal. eSIM: check your phone supports it before buying.", "ابحث ↗": "Search ↗", "بنكيلي": "Bankily"});
+Object.assign(FR_MAP,{"للمساعدة في بحثك أو حجزك: الحجز والدفع وتأكيدهما عند الشريك الذي حجزت عنده، فراجعه أولًا برقم حجزك. تواصل WhatsApp قريبًا — لم ننشر رقمًا بعد حتى لا نضلّلك.": "Pour l'aide sur votre recherche ou réservation : réservation, paiement et confirmation sont chez le partenaire choisi, contactez-le d'abord avec votre numéro de réservation. WhatsApp bientôt — aucun numéro publié pour l'instant.", "بيانات المفضلة والتنبيهات والخطة وبحثك الأخير محفوظة على جهازك فقط (localStorage) ولا تُرسل لخادم «رحلتي». لكن الصفحة تحمّل خدمات خارجية (شركاء الحجز Travelpayouts، صور Unsplash، أسعار صرف) قد تستلم عنوان IP وبيانات جهازك وزيارتك وفق سياساتها، وعند الضغط على رابط شريك تنتقل لموقعه وتسري سياسة خصوصيته، وقد نحصل على عمولة دون تكلفة إضافية عليك.": "Favoris, alertes, plan et recherches récentes restent sur votre appareil uniquement (localStorage), sans envoi à un serveur Rihlati. La page charge des services externes (partenaires Travelpayouts, images Unsplash, taux de change) pouvant recevoir votre IP et des données d'appareil selon leurs politiques ; un lien partenaire vous mène à leur site, et une commission est possible sans coût pour vous.", "«رحلتي» يقارن ويعرض أسعار الشركاء الحقيقية ويربطك بهم؛ الأسعار والتوفر قد يتغيران، والسعر النهائي والحجز والدفع والإلغاء والاسترداد عند الشريك وبشروطه. لا دفع داخل «رحلتي» حاليًا، وBankily تجريبي/قريبًا وليس وسيلة دفع مقبولة عند الشركاء بعد. التأشيرات: تحقق من أهليتك حسب جنسيتك في البوابة الرسمية. eSIM: تأكد من دعم هاتفك قبل الشراء.": "Rihlati compare et affiche les prix réels des partenaires ; prix et disponibilités peuvent changer, et prix final, réservation, paiement, annulation et remboursement sont chez le partenaire selon ses conditions. Aucun paiement dans Rihlati pour l'instant ; Bankily est en bêta et pas encore accepté par les partenaires. Visas : vérifiez votre éligibilité sur le portail officiel. eSIM : vérifiez la compatibilité de votre téléphone avant l'achat.", "ابحث ↗": "Chercher ↗", "بنكيلي": "Bankily"});
 function applyBodyLang(code){
   const map=code==="fr"?FR_MAP:code==="en"?EN_MAP:null;
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&!/SCRIPT|STYLE/.test(n.parentNode.tagName)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
@@ -1280,7 +1309,7 @@ function applyLang(code){
     en:{to:"Kuala Lumpur, Bangkok, Paris…",ex:"e.g. Kuala Lumpur / Bangkok / Paris",ad:"Bangkok",pt:"e.g. A day in Phuket islands"},
     fr:{to:"Kuala Lumpur, Bangkok, Paris…",ex:"ex. Kuala Lumpur / Bangkok / Paris",ad:"Bangkok",pt:"ex. Une journée à Phuket"}}[curLang];
   if(ph){$("toIn").placeholder=ph.to;$("exploreSearch").placeholder=ph.ex;$("alertDest").placeholder=ph.ad;$("planText").placeholder=ph.pt}
-  setMode(mode);
+  setMode(mode);relocalizeCityInputs();
   try{syncAlertCurrency(null);renderAsia();renderPartners();renderExplore();renderTrips();renderCal();convert();
     if(typeof rpQuery!=="undefined"&&rpQuery)rpRender();
     if(typeof svcKey!=="undefined"&&svcKey&&curTab==="service")openService(svcKey,true);
@@ -1345,7 +1374,7 @@ function setTripType(tt){
   $("multiSearch").style.display=tt==="multi"?"block":"none";
   $("simpleSearch").style.display=tt==="multi"?"none":"block";
   $("retWrap").style.display=tt==="oneway"?"none":"block";
-  if(tt==="multi"&&legCount===0){addLeg("نواكشوط (NKC)","الدار البيضاء (CMN)");addLeg("الدار البيضاء (CMN)","كوالالمبور (KUL)")}
+  if(tt==="multi"&&legCount===0){addLeg(cityLabel(findCity("NKC")),cityLabel(findCity("CMN")));addLeg(cityLabel(findCity("CMN")),cityLabel(findCity("KUL")))}
 }
 function swapCities(){const a=$("fromIn").value;$("fromIn").value=$("toIn").value;$("toIn").value=a;renderCal()}
 function addLeg(from,to){
@@ -1428,7 +1457,7 @@ function airlineName(code){return AIRLINE_NAMES[code]||code||"شركة طيرا�
 function fmtUM(mru){return curCur==="MRU"?Math.round(mru).toLocaleString("en-US")+" UM":fmt(mru)}
 function durTxt(min){if(!min)return "";return Math.floor(min/60)+"س "+String(min%60).padStart(2,"0")+"د"}
 function timeTxt(iso,addMin){if(!iso)return "";const d=new Date(iso);if(isNaN(d))return "";if(addMin)d.setMinutes(d.getMinutes()+addMin);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
-function dateTxt(iso){if(!iso)return "";const d=new Date(iso+"T12:00:00");if(isNaN(d))return iso;return d.toLocaleDateString("ar",{day:"numeric",month:"short"})}
+function dateTxt(iso){if(!iso)return "";const d=new Date(iso+"T12:00:00");if(isNaN(d))return iso;return d.toLocaleDateString(curLang==="fr"?"fr":curLang==="en"?"en":"ar",{day:"numeric",month:"short"})}
 function skeletonHTML(){let h="";for(let i=0;i<3;i++)h+='<div class="skel"><div class="row"><div class="box"></div><div style="flex:1"><div class="bar" style="width:55%"></div><div class="bar" style="width:80%"></div></div><div style="flex:.6"><div class="bar"></div><div class="bar" style="width:70%"></div></div></div><div class="row"><div class="box"></div><div style="flex:1"><div class="bar" style="width:65%"></div><div class="bar" style="width:45%"></div></div><div style="flex:.6"><div class="bar" style="width:60%"></div></div></div></div>';return h+'<h2 class="rp-sec">الفنادق</h2><div class="skel"><div class="bar" style="height:90px"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:40%"></div></div>'}
 function backToSearch(){tabStack.length=0;setTab("home",true);setTimeout(()=>$("searchCard").scrollIntoView({behavior:"smooth"}),80)}
 function toggleRpPanel(id){}
@@ -1494,7 +1523,7 @@ function showPricesInside(fromTxt,toTxt,dep,ret,trav,legs){
     :"بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.";
   setTab("results");
   $("rpTitle").textContent=mode==="hotel"?("فنادق "+toTxt):(fromTxt+" – "+toTxt);
-  $("rpSub").textContent=[dateTxt(dep),ret?dateTxt(ret):"",trav+" مسافر"].filter(Boolean).join(" · ");
+  $("rpSub").textContent=[dateTxt(dep),ret?dateTxt(ret):"",trav+(curLang==="fr"?" voyageur(s)":curLang==="en"?" traveller(s)":" مسافر")].filter(Boolean).join(" · ");
   $("rpProgress").classList.remove("done");$("rpLoading").style.display="block";$("rpLoading").textContent="جارٍ البحث عن الأسعار الحقيقية عند الشريك…";
   $("rpFallback").innerHTML="";$("rpPartners").innerHTML="";$("rpCalendarWrap").innerHTML="";
   renderRpHotelsCars();
@@ -1530,11 +1559,11 @@ function rpNoOffers(fromTxt,toTxt,dep,ret,trav){
   results=[];
   const fb=$("rpFallback");
   if(mode==="hotel"){
-    fb.innerHTML='<div class="rp-fallback"><h3>🏨 فنادق '+esc(toTxt)+' بأسعار حقيقية</h3><p>اعرض كل الفنادق والأسعار الحقيقية عند شريكنا بتواريخك وعدد مسافريك، واحجز وادفع عنده. '+hotelPartnerNote()+'</p><div class="route-line">'+esc(toTxt)+' · '+esc([dateTxt(dep),ret?dateTxt(ret):"",trav+" مسافر"].filter(Boolean).join(" · "))+'</div><a class="rp-big-book" target="_blank" rel="noopener" href="'+esc(realHotelURL(toTxt,dep,ret,trav))+'" data-href="'+esc(realHotelURL(toTxt,dep,ret,trav))+'">عرض الفنادق والأسعار الحقيقية ↗</a></div>';
+    fb.innerHTML='<div class="rp-fallback"><h3>🏨 فنادق '+esc(toTxt)+' بأسعار حقيقية</h3><p>اعرض كل الفنادق والأسعار الحقيقية عند شريكنا بتواريخك وعدد مسافريك، واحجز وادفع عنده. '+hotelPartnerNote()+'</p><div class="route-line">'+esc(toTxt)+' · '+esc([dateTxt(dep),ret?dateTxt(ret):"",trav+(curLang==="fr"?" voyageur(s)":curLang==="en"?" traveller(s)":" مسافر")].filter(Boolean).join(" · "))+'</div><a class="rp-big-book" target="_blank" rel="noopener" href="'+esc(realHotelURL(toTxt,dep,ret,trav))+'" data-href="'+esc(realHotelURL(toTxt,dep,ret,trav))+'">عرض الفنادق والأسعار الحقيقية ↗</a></div>';
   }else{
     const leg1=(rpQuery&&rpQuery.legs&&rpQuery.legs.length>1)?rpQuery.legs[0]:null;
     const fTxt=leg1?leg1.f:fromTxt,tTxt=leg1?leg1.t:toTxt,dTxt=leg1?leg1.d:dep,rTxt=leg1?"":ret;
-    fb.innerHTML='<div class="rp-fallback"><h3>✈️ أسعار رحلتك الحقيقية عند Aviasales</h3><p>إن لم تظهر بطاقات الأسعار أعلاه، اضغط الزر لترى الأسعار الحقيقية القابلة للحجز لمسارك نفسه عند شريكنا المقبول، واحجز وادفع عنده.'+(leg1?" هذا زر المقطع الأول، وبقية المقاطع أسفل النتائج.":"")+'</p><div class="route-line">'+esc(fTxt)+' ← '+esc(tTxt)+' · '+esc([dateTxt(dTxt),rTxt?dateTxt(rTxt):"ذهاب فقط",trav+" مسافر"].filter(Boolean).join(" · "))+'</div><a class="rp-big-book" target="_blank" rel="noopener" href="'+esc(realFlightURL(fTxt,tTxt,dTxt,rTxt,trav))+'" data-href="'+esc(realFlightURL(fTxt,tTxt,dTxt,rTxt,trav))+'">عرض الأسعار الحقيقية والحجز ↗</a></div>';
+    fb.innerHTML='<div class="rp-fallback"><h3>✈️ أسعار رحلتك الحقيقية عند Aviasales</h3><p>إن لم تظهر بطاقات الأسعار أعلاه، اضغط الزر لترى الأسعار الحقيقية القابلة للحجز لمسارك نفسه عند شريكنا المقبول، واحجز وادفع عنده.'+(leg1?" هذا زر المقطع الأول، وبقية المقاطع أسفل النتائج.":"")+'</p><div class="route-line">'+esc(fTxt)+' ← '+esc(tTxt)+' · '+esc([dateTxt(dTxt),rTxt?dateTxt(rTxt):"ذهاب فقط",trav+(curLang==="fr"?" voyageur(s)":curLang==="en"?" traveller(s)":" مسافر")].filter(Boolean).join(" · "))+'</div><a class="rp-big-book" target="_blank" rel="noopener" href="'+esc(realFlightURL(fTxt,tTxt,dTxt,rTxt,trav))+'" data-href="'+esc(realFlightURL(fTxt,tTxt,dTxt,rTxt,trav))+'">عرض الأسعار الحقيقية والحجز ↗</a></div>';
   }
   $("rpPartners").innerHTML=partnerCardsHTML(fromTxt,toTxt,dep,ret,trav);
   renderRpHotelsCars();
@@ -1726,9 +1755,8 @@ function priceMRU(mru){return fmt(mru)}
    Drive-emptied tpk.lu hrefs restored at tap time. */
 const DEST_EXTRA={BJL:["بانجول","Banjul"],CKY:["كوناكري","Conakry"],AGA:["أكادير","Agadir"],DPS:["بالي","Bali"],HKT:["بوكيت","Phuket"],JED:["جدة","Jeddah"],MAK:["مكة المكرمة","Makkah"]};
 function destLabel(code){
-  const c=CITIES.find(x=>x.city===code);if(c)return cityLabel(c);
-  const a=ASIA.find(x=>x[0]===code);if(a)return a[1]+" ("+code+")";
-  const e=DEST_EXTRA[code];return (e?e[0]:code)+" ("+code+")";
+  const c=allCities().find(x=>x.city===code);if(c)return cityLabel(c);
+  return code+" ("+code+")";
 }
 function destPriceURL(code,kind){
   const today=new Date();const plus=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return localISO(d)};
@@ -1738,7 +1766,7 @@ function destPriceURL(code,kind){
   const trav=parseInt(($("travIn")||{}).value||"2",10)||2;
   let from=(($("fromIn")||{}).value||"").trim();
   const fc=findCity(from);
-  if(!fc||fc.city===code)from=code==="NKC"?"الدار البيضاء (CMN)":"نواكشوط (NKC)";
+  if(!fc||fc.city===code)from=cityLabel(findCity(code==="NKC"?"CMN":"NKC"));
   if(kind==="hotel"){
     const c=CITIES.find(x=>x.city===code),a=ASIA.find(x=>x[0]===code),e=DEST_EXTRA[code];
     const hotelDest={BJL:"Banjul, The Gambia",CKY:"Conakry, Guinea",AGA:"Agadir, Morocco",MAK:"Makkah"}[code];
@@ -1765,6 +1793,8 @@ function svcRow(ic,title,desc,href,label,extra){
   return '<div class="airline-row"><div class="fc-logo">'+ic+'</div><div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div>'+
   '<a class="go" target="_blank" rel="noopener" href="'+esc(href)+'"'+dh+' '+(extra||"")+'>'+esc(label)+' ↗</a></div>';
 }
+const EVISA_EN={"ماليزيا": "Malaysia", "تايلاند": "Thailand", "إندونيسيا": "Indonesia", "فيتنام": "Vietnam", "الهند": "India", "سريلانكا": "Sri Lanka", "كمبوديا": "Cambodia", "سنغافورة — تحقق هل تحتاج تأشيرة": "Singapore — check if you need a visa", "اليابان": "Japan", "كوريا الجنوبية K-ETA": "South Korea K-ETA", "لاوس": "Laos", "ميانمار": "Myanmar", "الفلبين": "Philippines", "شنغن — إرشاد الاتحاد الأوروبي الرسمي": "Schengen — official EU guidance", "فرنسا / شنغن France-Visas": "France / Schengen France-Visas", "بريطانيا": "United Kingdom", "أيرلندا": "Ireland", "تركيا": "Turkey", "جورجيا": "Georgia", "أذربيجان": "Azerbaijan", "أرمينيا": "Armenia", "مولدوفا": "Moldova", "أوكرانيا": "Ukraine"};const EVISA_FR={"ماليزيا": "Malaisie", "تايلاند": "Thaïlande", "إندونيسيا": "Indonésie", "فيتنام": "Vietnam", "الهند": "Inde", "سريلانكا": "Sri Lanka", "كمبوديا": "Cambodge", "سنغافورة — تحقق هل تحتاج تأشيرة": "Singapour — vérifiez si un visa est requis", "اليابان": "Japon", "كوريا الجنوبية K-ETA": "Corée du Sud K-ETA", "لاوس": "Laos", "ميانمار": "Myanmar", "الفلبين": "Philippines", "شنغن — إرشاد الاتحاد الأوروبي الرسمي": "Schengen — guide officiel UE", "فرنسا / شنغن France-Visas": "France / Schengen France-Visas", "بريطانيا": "Royaume-Uni", "أيرلندا": "Irlande", "تركيا": "Turquie", "جورجيا": "Géorgie", "أذربيجان": "Azerbaïdjan", "أرمينيا": "Arménie", "مولدوفا": "Moldavie", "أوكرانيا": "Ukraine"};
+function evisaName(n){return curLang==="fr"?(EVISA_FR[n]||n):curLang==="en"?(EVISA_EN[n]||n):n}
 let svcKey="";
 function openService(key,keep){svcKey=key;
   const T={umrah:["🕋 العمرة — كل شركائنا","طيران وفنادق وأنشطة وتذاكر وeSIM وتأشيرة نسك"],
@@ -1788,8 +1818,8 @@ function openService(key,keep){svcKey=key;
     h+=svcRow("🛂","تأشيرة العمرة — نسك الرسمية","منصة نسك الحكومية الرسمية لتأشيرة العمرة والباقات.","https://www.nusuk.sa","افتح");
   }else if(key==="evisa"){
     h+='<p class="rp-note">تحقق من أهليتك حسب جنسيتك — «رحلتي» لا تبيع التأشيرات، والضغط يفتح البوابة الحكومية الرسمية للدولة.</p>';
-    h+='<h2 class="rp-sec">🌏 آسيا</h2>'+EVISA_ASIA.map(c=>svcRow("🛂",c[0],"بوابة حكومية رسمية",c[1],"افتح")).join("");
-    h+='<h2 class="rp-sec">🇪🇺 أوروبا</h2>'+EVISA_EUROPE.map(c=>svcRow("🛂",c[0],"بوابة حكومية رسمية",c[1],"افتح")).join("");
+    h+='<h2 class="rp-sec">🌏 آسيا</h2>'+EVISA_ASIA.map(c=>svcRow("🛂",evisaName(c[0]),"بوابة حكومية رسمية",c[1],"افتح")).join("");
+    h+='<h2 class="rp-sec">🇪🇺 أوروبا</h2>'+EVISA_EUROPE.map(c=>svcRow("🛂",evisaName(c[0]),"بوابة حكومية رسمية",c[1],"افتح")).join("");
   }else if(key==="activities"){
     h+=svcRow("🎡","Klook — أنشطة وجولات","يفتح صفحة Klook العامة — ابحث عن وجهتك وتواريخك هناك.","https://klook.tpk.lu/BnBIwosk","احجز نشاطًا");
     h+=svcRow("🎟️","Tiqets — تذاكر المعالم","يفتح صفحة Tiqets العامة — اختر مدينتك وتاريخك هناك.","https://tiqets.tpk.lu/yimiQMmU","احجز تذكرة");
@@ -1874,8 +1904,8 @@ function asiaCardHTML(a,i){
   return '<article class="dest2'+(i===0?" featured":"")+'" onclick="destGo(\''+a[0]+'\',\'flight\')">'+
     '<div class="ph"><img loading="lazy" alt="'+esc(a[2])+'" src="https://images.unsplash.com/'+a[5]+'?q=80&w=800&auto=format&fit=crop" decoding="async" onerror="this.onerror=null;this.src=\''+HERO_IMG+'\'">'+
     '<button class="fav'+(fav?" on":"")+'" onclick="event.stopPropagation();toggleDestFav(\''+a[0]+'\',\''+a[1]+'\')" aria-label="مفضلة">'+(fav?"❤️":"🤍")+"</button>"+
-    '<span class="nm">'+a[1]+'</span><span class="sample">السعر الحقيقي عند البحث</span></div>'+
-    '<div class="info"><div class="ct">'+a[3]+" · "+a[0]+'</div>'+
+    '<span class="nm">'+esc(cityName(findCity(a[0])||{city:a[0],ar:a[1],en:a[2]}))+'</span><span class="sample">'+(curLang==="fr"?"Prix réel à la recherche":curLang==="en"?"Real price on search":"السعر الحقيقي عند البحث")+'</span></div>'+
+    '<div class="info"><div class="ct">'+esc(countryName(findCity(a[0])||{country:a[3]}))+" · "+a[0]+'</div>'+
     '<div class="line"><span class="ic">✈</span>طيران: ابحث عن السعر الحقيقي</div>'+
     '<div class="line"><span class="ic">▦</span>فنادق: ابحث عن السعر الحقيقي</div>'+
     '<div class="btns"><a class="fl" data-dest="'+a[0]+'" data-kind="flight" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"flight"))+'">الطيران</a><a class="ht" data-dest="'+a[0]+'" data-kind="hotel" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="'+esc(destPriceURL(a[0],"hotel"))+'">الفنادق</a></div></div></article>';
@@ -1888,21 +1918,18 @@ function renderAsia(){
   try{applyBodyLang(curLang)}catch(e){}
 }
 function pickDest(code){
-  const c=CITIES.find(x=>x.city===code);
-  if(!c){const names={BJL:"بانجول (BJL)",CKY:"كوناكري (CKY)",AGA:"أكادير (AGA)"};
-    $("toIn").value=names[code]||code;setTab("home");renderCal();
-    setTimeout(()=>$("searchCard").scrollIntoView({behavior:"smooth"}),80);
-    toast("الوجهة: "+(names[code]||code)+" — اضغط «ابحث وقارن»");return}
+  const c=allCities().find(x=>x.city===code);
+  if(!c){$("toIn").value=code;setTab("home");renderCal();return}
   $("toIn").value=cityLabel(c);setTab("home");renderCal();
   setTimeout(()=>$("searchCard").scrollIntoView({behavior:"smooth"}),80);
-  toast("الوجهة: "+c.ar+" — اضغط «ابحث وقارن»");
+  toast((curLang==="fr"?"Destination : ":curLang==="en"?"Destination: ":"الوجهة: ")+cityName(c));
 }
 function renderExplore(){
   const q=normTxt($("exploreSearch").value||"");
-  const list=CITIES.filter(c=>!q||normTxt(c.ar).includes(q)||c.en.toLowerCase().includes(q)||normTxt(c.country).includes(q)||c.city.toLowerCase().includes(q));
+  const list=allCities().filter(c=>!q||normTxt(c.ar).includes(q)||c.en.toLowerCase().includes(q)||(FR_CITY[c.city]||"").toLowerCase().includes(q)||normTxt(c.country).includes(q)||countryName(c).toLowerCase().includes(q)||c.city.toLowerCase().includes(q));
   $("exploreGrid").innerHTML=list.length?list.map(c=>
-    '<button class="city-card" onclick="destGo(\''+c.city+'\',\'flight\')"><span class="code">'+c.city+"</span><b>"+c.ar+"</b><span>"+c.en+" · "+c.country+"</span></button>"
-  ).join(""):'<div class="empty">لا مدينة مطابقة — جرّب اسمًا آخر.</div>';
+    '<button class="city-card" onclick="destGo(\''+c.city+'\',\'flight\')"><span class="code">'+c.city+"</span><b>"+esc(cityName(c))+"</b><span>"+esc(countryName(c))+"</span></button>"
+  ).join(""):'<div class="empty">'+(curLang==="fr"?"Aucune ville — essayez un autre nom.":curLang==="en"?"No matching city — try another name.":"لا مدينة مطابقة — جرّب اسمًا آخر.")+"</div>";
   try{applyBodyLang(curLang)}catch(e){}
 }
 function renderPartners(){
@@ -1945,7 +1972,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — audit4-v47-20261230 =================
+/* ================= Install (PWA) — lang-v48-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2021,11 +2048,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit4-v47-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit4-v47-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_lang-v48-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_lang-v48-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=audit4-v47-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=lang-v48-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
