@@ -1,5 +1,5 @@
-// Rihlati service worker — full-fix-20261230 (network-first, purge old)
-const CACHE = "rihlati-shell-results-page-20261230e";
+// Rihlati service worker — back-fix-20261230 (network-first, purge old)
+const CACHE = "rihlati-shell-back-fix-20261230f";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 const ICONS = ["./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", (event) => {

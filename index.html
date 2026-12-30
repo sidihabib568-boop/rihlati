@@ -561,6 +561,8 @@ html.has-results #page-results{display:block!important}
 #rpCalendarWrap{margin:10px 0;zoom:.82}
 #results .disclose{font-size:11.5px;line-height:1.65;padding:9px 11px}
 @media(max-width:600px){#tpwl-tickets{zoom:.66}#page-results .wrap{padding-left:10px;padding-right:10px}}
+/* back-fix-20261230: back pill sticks to the top while scrolling, always reachable */
+#backBtn.show{position:sticky;top:10px;z-index:65;box-shadow:0 10px 24px rgba(0,0,0,.42)}
 </style></head>
 <body><script>if(new URLSearchParams(location.search).get("flightSearch"))document.documentElement.classList.add("has-results");</script>
 <!-- HOME -->
@@ -1661,9 +1663,19 @@ function updateBackBtn(){
   btn.classList.toggle('show',show);
 }
 var navSeq=0;
+function syncResultsLock(name){
+  document.documentElement.classList.toggle('has-results',name==='results');
+  if(name!=='results'&&/[?&]flightSearch=/.test(location.search)){
+    try{history.replaceState(history.state,'',location.pathname)}catch(e){}
+  }
+}
 function showPage(name,opts){
   opts=opts||{};
-  if(name===currentPage&&!opts.force){window.scrollTo(0,0);moveIndicator(true);return}
+  if(name===currentPage&&!opts.force){
+    syncResultsLock(name);
+    document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='page-'+name)});
+    updateBackBtn();window.scrollTo(0,0);moveIndicator(true);return;
+  }
   var from=PAGE_ORDER.indexOf(currentPage),to=PAGE_ORDER.indexOf(name);
   var rtl=document.documentElement.dir!=='ltr';
   var enter=(to>from)===rtl?'enter-l':'enter-r';
@@ -1672,6 +1684,7 @@ function showPage(name,opts){
     if(navStack.length>10)navStack.shift();
   }
   currentPage=name;
+  syncResultsLock(name);
   var seq=++navSeq;
   /* One synchronous swap: old page off, new page on, scroll reset, back pill
      placed — the browser paints once, so nothing overlaps or flickers. */
@@ -1687,7 +1700,7 @@ function showPage(name,opts){
   if(!opts.fromBack&&!opts.noPush)pushNavState();
   updateBackBtn();
 }
-window.__showResultsPage=function(){showPage('results')};
+window.__showResultsPage=function(opts){showPage('results',opts)};
  function stepBack(){
   if($('modal').classList.contains('on')){closeModal();updateBackBtn();return true}
   if($('searchScreen').classList.contains('on')){closeSearch();updateBackBtn();return true}
@@ -1696,7 +1709,7 @@ window.__showResultsPage=function(){showPage('results')};
   updateBackBtn();return false;
 }
 function goBack(){
-  if(pushedStates>0){try{history.back();return}catch(e){}}
+  if(pushedStates>0)pushedStates--;
   stepBack();
 }
 window.addEventListener('popstate',function(){
@@ -1839,7 +1852,7 @@ if(isStandalone())hideInstallBar();
    page works unchanged wherever sw.js is not served alongside it. */
 if('serviceWorker' in navigator&&/^https:$/.test(window.location.protocol)){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js?v=prices-complete-20261230',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});
+    navigator.serviceWorker.register('sw.js?v=back-fix-20261230',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});
   var _swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swReloaded)return;_swReloaded=true;try{if(sessionStorage.getItem('rihlati_sw_reloaded'))return;sessionStorage.setItem('rihlati_sw_reloaded','1');}catch(e){}location.reload();});
   });
 }
@@ -1970,6 +1983,7 @@ function openPicker(sel){
   $('pickerSearchWrap').hidden=!many;
   var inp=$('pickerSearch');inp.value='';inp.placeholder=t.search;inp.setAttribute('aria-label',t.search);
   renderPickerList('');
+  if(!$('picker').classList.contains('on'))pushNavState();
   $('picker').classList.add('on');
   document.body.style.overflow='hidden';
   if(sel._pickBtn)sel._pickBtn.setAttribute('aria-expanded','true');
@@ -1982,11 +1996,11 @@ function closePicker(){
   if(pickerSel&&pickerSel._pickBtn){pickerSel._pickBtn.setAttribute('aria-expanded','false');pickerSel._pickBtn.focus()}
   pickerSel=null;
 }
-$('pickerX').addEventListener('click',closePicker);
-$('picker').addEventListener('click',function(e){if(e.target===$('picker'))closePicker()});
+$('pickerX').addEventListener('click',goBack);
+$('picker').addEventListener('click',function(e){if(e.target===$('picker'))goBack()});
 $('pickerSearch').addEventListener('input',function(){renderPickerList(this.value)});
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&$('picker').classList.contains('on'))closePicker();
+  if(e.key==='Escape'&&$('picker').classList.contains('on'))goBack();
 });
 /* Back button / phone back closes the picker first, like the modal. */
 var _stepBack=stepBack;
@@ -2140,9 +2154,9 @@ function openPartnerResults(){
   if(!q||q.code!==code){
     var m=code.match(/^([A-Z]{3})(\d{2})(\d{2})([A-Z]{3})(?:(\d{2})(\d{2}))?([wcf])?(\d)$/);
     if(m){var now=new Date(),y=now.getFullYear();var iso=function(dd,mm,yy){return yy+'-'+mm+'-'+dd};var outIso=iso(m[2],m[3],y);if(outIso<fmtDate(now))outIso=iso(m[2],m[3],y+1);var retIso='';if(m[5]){retIso=iso(m[5],m[6],parseInt(outIso.slice(0,4),10));if(retIso<=outIso)retIso=iso(m[5],m[6],parseInt(outIso.slice(0,4),10)+1);}
-      q={from:m[1],to:m[4],out:outIso,ret:retIso,pax:m[8]};}
+      q={from:m[1],to:m[4],out:outIso,ret:retIso,pax:m[8]};}else q=null;
   }
-  if(!q||!CITY[q.from]||!CITY[q.to])return;
+  if(!q||!CITY[q.from]||!CITY[q.to]){document.documentElement.classList.remove('has-results');try{history.replaceState(history.state,'',location.pathname)}catch(e){}showPage('home',{force:true,noPush:true});return;}
   if(q.lang&&q.lang!==state.lang)setLang(q.lang);
   if(q.cur&&q.cur!==state.cur)setCur(q.cur);
   fillCitySelects(); $('fromSel').value=q.from; $('toSel').value=q.to;
@@ -2151,7 +2165,7 @@ function openPartnerResults(){
   state.trip=q.ret?'round':'oneway';
   var pr=document.getElementById('partnerReal'); if(pr)pr.style.display='block';
   _runSearch(false); saveState(); showCalendar(q.from,q.to,q.ret);
-  var res=document.getElementById('results'); if(res){res.style.display='block';} if(window.__showResultsPage)window.__showResultsPage(); window.scrollTo(0,0);
+  var res=document.getElementById('results'); if(res){res.style.display='block';} if(window.__showResultsPage)window.__showResultsPage({noPush:true}); window.scrollTo(0,0);
   var tries=0;var iv=setInterval(function(){var w=document.getElementById('tpwl-tickets');var n=document.getElementById('tpwlTimeoutNote');tries++;
     var txt=(w&&w.shadowRoot)?w.shadowRoot.textContent:'';
     if(/\$|USD|€/.test(txt)&&/\d/.test(txt)){if(n)n.style.display='none';clearInterval(iv);return;}
@@ -2189,7 +2203,7 @@ showModal=function(k){_showModal(k);
 };
 
 /* version mark */
-var vm=document.createElement('div');vm.className='version-mark';vm.textContent='Rihlati full-fix-20261230 · '+new Set(CITIES.map(function(c){return c[1]})).size+' مدينة';document.body.appendChild(vm);
+var vm=document.createElement('div');vm.className='version-mark';vm.textContent='Rihlati back-fix-20261230 · '+new Set(CITIES.map(function(c){return c[1]})).size+' مدينة';document.body.appendChild(vm);
 
 /* init restore */
 fillCitySelects(); renderAll(); renderTrips();
