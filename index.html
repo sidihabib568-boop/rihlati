@@ -30,8 +30,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="audit58-v58-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=audit58-v58-20261230">
+<meta name="rihlati-version" content="audit59-v59-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=audit59-v59-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -737,6 +737,30 @@ html[lang="ar"] body{direction:rtl;text-align:right}
 .city-ac-top h2{flex:1}
 body.wg-open nav.tabs{display:none!important}
 .rp-note,.svc-note,.note,footer p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important;line-height:1.9;word-spacing:.06em}h1,h2,h3{word-spacing:.04em}.wg-page{padding-bottom:96px}
+
+/* audit59: overlap, spacing, empty-space fixes */
+:root{--hdr-h:68px;--tabs-h:76px}
+html{scroll-padding-top:calc(var(--hdr-h) + 12px);scroll-padding-bottom:calc(var(--tabs-h) + 24px)}
+body{padding-bottom:calc(var(--tabs-h) + 28px + env(safe-area-inset-bottom))}
+header{position:sticky!important;top:0;z-index:70;background:linear-gradient(180deg,#071633,#0a1f44)!important;color:#fff!important;box-shadow:0 8px 24px rgba(4,18,46,.28)}
+.hero{min-height:auto!important}
+.hero-in{padding-top:190px!important}
+footer{margin-bottom:calc(var(--tabs-h) + 18px)}
+#installBox,.card,.plus,.wg-card{scroll-margin-top:calc(var(--hdr-h) + 12px);scroll-margin-bottom:calc(var(--tabs-h) + 24px)}
+h1,h2,h3,h4,.badge,.eyebrow,.hero-stats span,.wg-head h2,.svc h3,.partner h3{word-spacing:.14em!important;letter-spacing:0!important}
+.badge{margin-inline-start:.45em;padding-inline:12px}
+h2 .badge,h3 .badge{white-space:normal}
+.wg-page{padding-bottom:28px!important}
+.wg-in{min-height:calc(100dvh - 28px);display:flex;flex-direction:column}
+.wg-in>.wg-card:last-child{margin-bottom:0}
+.wg-fill{flex:1 1 auto;min-height:18px}
+.wg-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.wg-tip{background:linear-gradient(160deg,#0d2a5c,#081c40);border:1px solid rgba(243,210,122,.3);border-radius:16px;padding:14px;color:#dbe6ff;line-height:1.75;font-size:14px}
+.wg-tip b{color:#f3d27a;display:block;margin-bottom:4px}
+@media(max-width:640px){.wg-tips{grid-template-columns:1fr}.hero-in{padding-top:235px!important}}
+.version-mark{display:inline-block;margin-top:10px;padding:4px 12px;border:1px solid rgba(243,210,122,.55);border-radius:999px;color:#f3d27a;font-size:12px;font-weight:800;direction:ltr}
+.partner-lang-note{border:1px solid rgba(243,210,122,.45);background:rgba(212,175,55,.12);border-radius:14px;padding:12px 14px;line-height:1.85;color:#ffe9a8}
+
 </style>
 
 </head>
@@ -878,7 +902,7 @@ body.wg-open nav.tabs{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="audit58-v58-20261230">
+<main id="page-results" class="tab-page" data-version="audit59-v59-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -904,7 +928,7 @@ body.wg-open nav.tabs{display:none!important}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="audit58-v58-20261230">
+<main id="page-service" class="tab-page" data-version="audit59-v59-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -916,7 +940,7 @@ body.wg-open nav.tabs{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="audit58-v58-20261230">
+<main id="page-explore" class="tab-page" data-version="audit59-v59-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -964,7 +988,7 @@ body.wg-open nav.tabs{display:none!important}
     <p class="sub">روابط شركائنا الحقيقية — الأسعار والعروض الفعلية عند الشريك.</p>
     <div id="partnersOffers"></div>
     <div class="plus">
-      <h3>⭐ رحلتي Plus <span class="badge">قريبًا</span></h3>
+      <h3>⭐ رحلتي Plus&nbsp;<span class="badge">قريبًا</span></h3>
       <div class="amt"><span class="plusAmt">$5</span> <small style="font-size:16px">/ شهر — قريبًا (≈ <span class="plusMruNum">205</span> أوقية)</small></div>
       <ul><li>تنبيهات أسعار فورية غير محدودة</li><li>أرخص ١٤ يومًا لكل وجهاتك المفضلة</li><li>دعم عربي أولوية</li></ul>
       <button class="btn" onclick="demoMsg('اشتراك رحلتي Plus ($5)')">Plus قريبًا</button>
@@ -984,13 +1008,13 @@ body.wg-open nav.tabs{display:none!important}
 
     <section class="card">
       <h2 style="margin-top:0">💳 الدفع عند الحجز <span class="badge real">عند الشركاء</span></h2>
-      <div class="pay first"><div class="ic">📲</div><div><h3>Bankily — بنكيلي <span class="badge">تجريبي / قريبًا</span></h3><p>قريبًا لأهلنا في موريتانيا — شركاؤنا لا يقبلون Bankily بعد، والدفع حاليًا بالوسيلة المتاحة في صفحة حجز الشريك.</p></div><a class="btn small" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">احجز عند الشريك ↗</a></div>
-      <div class="pay"><div class="ic">💳</div><div><h3>بطاقة دفع <span class="badge real">عند الشريك</span></h3><p>حسب وسائل الدفع المتاحة في صفحة حجز الشريك — للمسافرين من أوروبا والخليج والعالم.</p></div><a class="btn small ghost" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">احجز بالبطاقة ↗</a></div>
-      <div class="pay"><div class="ic">🏦</div><div><h3>حجز آمن <span class="badge real">عند الشريك</span></h3><p>الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.</p></div><a class="btn small ghost" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">احجز نشاطًا ↗</a></div>
+      <div class="pay first"><div class="ic">📲</div><div><h3>Bankily — بنكيلي&nbsp;<span class="badge">تجريبي / قريبًا</span></h3><p>قريبًا لأهلنا في موريتانيا — شركاؤنا لا يقبلون Bankily بعد، والدفع حاليًا بالوسيلة المتاحة في صفحة حجز الشريك.</p></div><a class="btn small" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">احجز عند الشريك ↗</a></div>
+      <div class="pay"><div class="ic">💳</div><div><h3>بطاقة دفع&nbsp;<span class="badge real">عند الشريك</span></h3><p>حسب وسائل الدفع المتاحة في صفحة حجز الشريك — للمسافرين من أوروبا والخليج والعالم.</p></div><a class="btn small ghost" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://aviasales.tpk.lu/edDYY5Yb" data-href="https://aviasales.tpk.lu/edDYY5Yb">احجز بالبطاقة ↗</a></div>
+      <div class="pay"><div class="ic">🏦</div><div><h3>حجز آمن&nbsp;<span class="badge real">عند الشريك</span></h3><p>الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.</p></div><a class="btn small ghost" style="margin-inline-start:auto" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">احجز نشاطًا ↗</a></div>
     </section>
 
     <div class="plus">
-      <h3>⭐ رحلتي Plus <span class="badge">قريبًا</span></h3>
+      <h3>⭐ رحلتي Plus&nbsp;<span class="badge">قريبًا</span></h3>
       <div class="amt"><span class="plusAmt">$5</span> <small style="font-size:16px">/ شهر — قريبًا (≈ <span class="plusMruNum">205</span> أوقية)</small></div>
       <ul><li>تنبيهات أسعار فورية</li><li>مقارنات موسّعة وخطة رحلة ذكية</li><li>دعم عربي أولوية</li></ul>
       <button class="btn" onclick="demoMsg('اشتراك رحلتي Plus ($5)')">Plus قريبًا</button>
@@ -1022,7 +1046,7 @@ body.wg-open nav.tabs{display:none!important}
     </div>
     <span class="pt-partner" id="ptPartner">شريك الحجز</span>
     <h2 id="ptTitle">ننقلك الآن إلى شريكنا</h2>
-    <p id="ptText">لإتمام الحجز، السعر النهائي والدفع عند الشريك.</p>
+    <p id="ptText">لإتمام الحجز، السعر النهائي والدفع عند الشريك. تنبيه: قد تفتح صفحة الشريك بالإنجليزية أو الفرنسية حتى لو كانت واجهة «رحلتي» بالعربية.</p>
     <div class="pt-progress" aria-hidden="true"><i id="ptProgress"></i></div>
     <div class="pt-status" id="ptStatus" aria-live="polite">جارٍ تجهيز صفحة الحجز الآمنة…</div>
     <div class="pt-actions">
@@ -1037,11 +1061,11 @@ body.wg-open nav.tabs{display:none!important}
 <footer>
   <div class="logo">✈ رحلتي</div>
   رحلتي — قارن واحجز · أسعار حقيقية عند شركائنا<br>
-  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD
+  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD<br><span class="version-mark" id="versionMark">Rihlati audit59-v59-20261230</span>
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="audit58-v58-20261230">
+<nav class="tabs" id="tabBar" data-version="audit59-v59-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1185,7 +1209,7 @@ const PARTNERS=[
 {ic:"📶",name:"Airalo — شريحة eSIM",desc:"يفتح صفحة Airalo العامة — اختر بلد وجهتك هناك.",url:"https://airalo.tpk.lu/cme7J7KJ"}
 ];
 /* Exchange rates: 1 unit = X MRU, refreshed live */
-const RATES={MRU:1,USD:40,EUR:43,GBP:51,SAR:10.7,AED:10.9,MAD:4,TRY:1.2,CNY:5.5,JPY:0.26};
+const RATES={MRU:1,USD:41,EUR:43.9,GBP:51,SAR:10.7,AED:10.9,MAD:4,TRY:1.2,CNY:5.5,JPY:0.26};
 const CUR_ORDER=["USD","EUR","MRU","GBP","SAR","AED","MAD","TRY","CNY","JPY"];
 const MAIN_CURRENCIES=["USD","EUR","MRU"];
 const CUR_LABELS={USD:"USD دولار $",EUR:"EUR يورو €",MRU:"MRU أوقية"};
@@ -2085,7 +2109,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — audit58-v58-20261230 =================
+/* ================= Install (PWA) — audit59-v59-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2161,11 +2185,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit58-v58-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit58-v58-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit59-v59-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit59-v59-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=audit58-v58-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=audit59-v59-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -2206,7 +2230,7 @@ if("serviceWorker" in navigator){
     const name=partnerName(url,anchor);
     partnerEl.textContent=name;
     titleEl.textContent="ننقلك الآن إلى شريكنا "+name;
-    textEl.textContent="لإتمام الحجز، السعر النهائي والدفع عند الشريك.";
+    textEl.textContent="لإتمام الحجز، السعر النهائي والدفع عند الشريك. تنبيه: قد تفتح صفحة الشريك بالإنجليزية أو الفرنسية حتى لو كانت واجهة «رحلتي» بالعربية، لأن الشريك يتحكم بلغة صفحته.";
     statusEl.textContent="جارٍ تجهيز صفحة الحجز الآمنة…";
     continueEl.href=currentURL;
     progressEl.style.animation="none";void progressEl.offsetWidth;progressEl.style.animation="";
@@ -2449,7 +2473,7 @@ function renderFlights(){
   }
   body+='<div class="wg-card" style="margin-top:12px">'+row(L.pass,trav+" "+(trav>1?L.adults:L.adult)+" · "+L.cabin[cabin],"pass")+"</div>";
   body+='<button type="button" class="wg-search" data-act="search">'+esc(L.searchF)+"</button>";
-  body+=recentHTML("flight");
+  body+=recentHTML("flight");body+='<div class="wg-fill"></div>';
   p.innerHTML='<div class="wg-in">'+head(L.flights)+body+"</div>";
   wire(p,"flight");
 }
@@ -2462,7 +2486,8 @@ function renderHotels(){
     '<div class="wg-split" style="border-top:1px solid rgba(255,255,255,.09)">'+row(L.cin,fmtDate($("depIn").value),"dep")+row(L.cout,fmtDate($("retIn").value),"ret")+"</div>"+
     row(L.guests,(curLang==="ar"?(guests===1?"ضيف واحد":guests===2?"ضيفان":guests+" ضيوف")+" في "+(rooms===1?"غرفة واحدة":rooms===2?"غرفتين":rooms+" غرف"):guests+" "+(guests>1?L.guestsN:L.guest)+" "+L.inRoom+" "+rooms+" "+(rooms>1?L.rooms:L.room)),"guests")+"</div>";
   body+='<button type="button" class="wg-search" data-act="search">'+esc(L.searchH)+"</button>";
-  body+=recentHTML("hotel");body+='<div class="wg-card" style="margin-top:12px;padding:16px;line-height:1.8"><b>🏨 فنادق حقيقية عند الشريك</b><br><span style="color:#c7d2ea">الأسعار والحجز والدفع عند Hotellook/شريك الحجز. قد لا تُحترم العربية أو عملتك دائمًا ولا تُدعم الأوقية؛ السعر النهائي بعملة صفحة الشريك. قد نحصل على عمولة دون تكلفة إضافية عليك.</span></div>';
+  body+=recentHTML("hotel");body+='<div class="wg-card" style="margin-top:12px;padding:16px;line-height:1.8"><b>🏨 فنادق حقيقية عند الشريك</b><br><span style="color:#c7d2ea">الأسعار والحجز والدفع عند Hotellook/شريك الحجز. قد لا تُحترم العربية أو عملتك دائمًا ولا تُدعم الأوقية؛ السعر النهائي بعملة صفحة الشريك. قد نحصل على عمولة دون تكلفة إضافية عليك.</span><div class="partner-lang-note" style="margin-top:10px">🌐 تنبيه لغة: قد تفتح صفحة الشريك بالإنجليزية أو الفرنسية حتى لو كانت واجهة «رحلتي» بالعربية.</div></div>';
+  body+='<div class="wg-tips"><div class="wg-tip"><b>📍 الوجهة والتواريخ</b>تُمرَّر مدينتك وتاريخا الدخول والخروج وعدد الضيوف إلى الشريك كما اخترتها هنا.</div><div class="wg-tip"><b>💱 العملة</b>الدولار أولًا للعالم، واليورو متاح؛ الأوقية معادل تقريبي فقط لأن الشريك لا يدعمها.</div><div class="wg-tip"><b>✅ قبل الدفع</b>راجع اسم الفندق والتواريخ وسياسة الإلغاء في صفحة الشريك، فالسعر النهائي والتأكيد عنده.</div></div><div class="wg-fill"></div>';
   p.innerHTML='<div class="wg-in">'+head(L.hotels)+body+"</div>";
   wire(p,"hotel");
 }
