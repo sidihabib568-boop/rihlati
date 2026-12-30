@@ -1,5 +1,5 @@
-// Rihlati service worker — audit65-v65-20261230 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-audit65-v65-20261230";
+// Rihlati service worker — audit66-v66-20261230 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-audit66-v66-20261230";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 const ICONS = ["./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", (event) => {
