@@ -659,7 +659,7 @@ button,a{touch-action:manipulation}
   <section class="blk" id="results" aria-live="polite">
     <h2 class="sec">✈️ <span data-i18n="resT">أسعار حقيقية من الشريك</span> <span class="tag" id="resRoute"></span></h2>
     <p class="lead" data-i18n="resLead">بحثك في «رحلتي» فقط — اختر خدمتك وستفتح صفحة الشريك الحقيقية بالأسعار القابلة للحجز، وتكمل الحجز والدفع عنده.</p>
-    <div class="res-meta" id="resMeta"></div><div id="partnerReal" style="display:none"><h3>✈️ أسعار حقيقية من الشريك — أولًا</h3><p class="rp-note" id="partnerPrefillNote">بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.</p><p class="rp-note" id="currencyNote"></p><div id="tpwl-tickets"></div><p class="rp-note" id="tpwlTimeoutNote" style="display:none">تأخر ظهور أسعار الشريك هنا. استخدم زر الطيران أسفله لعرض الأسعار الحقيقية والحجز عند Aviasales.</p></div>
+    <div class="res-meta" id="resMeta"></div><div id="partnerReal"><h3>✈️ أسعار حقيقية من الشريك — أولًا</h3><p class="rp-note" id="partnerPrefillNote">بحثك في «رحلتي» فقط — الأسعار الحقيقية القابلة للحجز تظهر هنا أولًا مباشرة أسفله، دون أي نموذج آخر.</p><p class="rp-note" id="currencyNote"></p><div id="tpwl-tickets"></div><p class="rp-note" id="tpwlTimeoutNote" style="display:none">تأخر ظهور أسعار الشريك هنا. استخدم زر الطيران أسفله لعرض الأسعار الحقيقية والحجز عند Aviasales.</p></div>
     <div class="res-actions"><button type="button" class="mini" id="shareOfferBtn">مشاركة العرض</button><button type="button" class="mini" id="resAlertBtn">🔔 احفظ تنبيه سعر لهذا المسار</button></div>
 <div id="resCards"></div><div id="rpCalendarWrap"></div>
     <div class="disclose" data-i18n="disclose">إفصاح العمولة: الروابط التالية روابط شركاء — إذا حجزت عبرها قد تكسب «رحلتي» عمولة صغيرة دون أي تكلفة إضافية عليك. الحجز والدفع الحقيقيان يتمّان عند الشريك.</div>
@@ -1418,6 +1418,9 @@ $('hotelForm').addEventListener('submit',function(e){
     toast(state.lang==='ar'?'تسجيل الخروج بعد الدخول — عدّلناه لك':'Check-out adjusted after check-in');
   }
   $('toSel').value=dest;if(hin)$('dateOut').value=hin;if(hout)$('dateRet').value=hout;$('paxSel').value=guests;
+  if(window.__closeSearch)window.__closeSearch();showPage('home');
+  var pr=document.getElementById('partnerReal');if(pr)pr.style.display='none';
+  (window.__runSearchPlain||runSearch)(true);saveState();
   window.open(bookingURL(CITY[dest].en,hin,hout,guests,rooms),'_blank','noopener');
 });
 
@@ -1570,7 +1573,10 @@ function showModal(kind){
       '<a class="portal" href="'+PARTNERS.nusuk+'" target="_blank" rel="noopener">منصة نسك الرسمية<span>افتح ↗</span></a>'+
       '<a class="portal" href="'+bookingURL('Makkah, Saudi Arabia',out,ret,2)+'" target="_blank" rel="noopener">فنادق مكة المكرمة<span>Booking.com ↗</span></a>'+
       '<a class="portal" href="'+bookingURL('Madinah, Saudi Arabia',out,ret,2)+'" target="_blank" rel="noopener">فنادق المدينة المنورة<span>Booking.com ↗</span></a>'+
-      '<a class="portal" href="'+aviasalesURL($('fromSel').value,'JED',out,ret,$('paxSel').value,$('cabinSel')?$('cabinSel').value:'economy')+'" target="_blank" rel="noopener">طيران إلى جدة والمدينة<span>Aviasales ↗</span></a>');
+      '<button type="button" class="portal" data-umrah-flight="JED" style="width:100%;text-align:start">طيران إلى جدة — الأسعار هنا<span>ابحث ✈</span></button>'+
+      '<button type="button" class="portal" data-umrah-flight="MED" style="width:100%;text-align:start">طيران إلى المدينة المنورة — الأسعار هنا<span>ابحث ✈</span></button>');
+    document.querySelectorAll('[data-umrah-flight]').forEach(function(b){b.addEventListener('click',function(){
+      $('toSel').value=b.getAttribute('data-umrah-flight');closeModal();showPage('home');runSearch(true);});});
   }else if(kind==='hotel'){
     var to=$('toSel').value;
     openModal('🏨 فنادق '+cityName(to),
@@ -1794,7 +1800,8 @@ if(isStandalone())hideInstallBar();
    page works unchanged wherever sw.js is not served alongside it. */
 if('serviceWorker' in navigator&&/^https:$/.test(window.location.protocol)){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    navigator.serviceWorker.register('sw.js?v=prices-complete-20261230',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});
+  var _swReloaded=false;serviceWorker.addEventListener('controllerchange',function(){if(_swReloaded)return;_swReloaded=true;try{if(sessionStorage.getItem('rihlati_sw_reloaded'))return;sessionStorage.setItem('rihlati_sw_reloaded','1');}catch(e){}location.reload();});
   });
 }
 
@@ -2065,8 +2072,8 @@ renderCities=function(q){
 
 /* partner prices inside: flightSearch reload like original */
 function ddmm2(iso){return iso?iso.slice(8,10)+iso.slice(5,7):''}
-function flightSearchCode(from,to,out,ret,pax){return from+ddmm2(out)+to+(ret?ddmm2(ret):'')+Math.min(9,Math.max(1,parseInt(pax,10)||1));}
-var _runSearch=runSearch;
+function flightSearchCode(from,to,out,ret,pax){var cab={economy:'',premium:'w',business:'c',first:'f'}[($('cabinSel')||{}).value]||'';return from+ddmm2(out)+to+(ret?ddmm2(ret):'')+cab+Math.min(9,Math.max(1,parseInt(pax,10)||1));}
+var _runSearch=runSearch;window.__runSearchPlain=_runSearch;
 runSearch=function(scroll){
   var from=$('fromSel').value,to=$('toSel').value,out=$('dateOut').value,ret=state.trip==='round'?$('dateRet').value:'',pax=$('paxSel').value;
   /* only intercept plain flight search, not multi/hotel, and not when already on flightSearch */
@@ -2079,6 +2086,7 @@ runSearch=function(scroll){
     location.search='?flightSearch='+encodeURIComponent(code);
     return;
   }
+  var pr=document.getElementById('partnerReal');if(pr)pr.style.display='block';
   _runSearch(scroll); saveState(); showCalendar(from,to,ret);
 };
 function showCalendar(from,to,ret){
@@ -2091,9 +2099,9 @@ function openPartnerResults(){
   var code=new URLSearchParams(location.search).get('flightSearch'); if(!code)return;
   var q=null; try{q=JSON.parse(sessionStorage.getItem('rihlati_pending_search')||'null')}catch(e){}
   if(!q||q.code!==code){
-    var m=code.match(/^([A-Z]{3})(\d{2})(\d{2})([A-Z]{3})(?:(\d{2})(\d{2}))?(\d)$/);
-    if(m){var y=new Date().getFullYear();var iso=function(dd,mm){return y+'-'+mm+'-'+dd};
-      q={from:m[1],to:m[4],out:iso(m[2],m[3]),ret:m[5]?iso(m[5],m[6]):'',pax:m[7]};}
+    var m=code.match(/^([A-Z]{3})(\d{2})(\d{2})([A-Z]{3})(?:(\d{2})(\d{2}))?([wcf])?(\d)$/);
+    if(m){var now=new Date(),y=now.getFullYear();var iso=function(dd,mm,yy){return yy+'-'+mm+'-'+dd};var outIso=iso(m[2],m[3],y);if(outIso<fmtDate(now))outIso=iso(m[2],m[3],y+1);var retIso='';if(m[5]){retIso=iso(m[5],m[6],parseInt(outIso.slice(0,4),10));if(retIso<=outIso)retIso=iso(m[5],m[6],parseInt(outIso.slice(0,4),10)+1);}
+      q={from:m[1],to:m[4],out:outIso,ret:retIso,pax:m[8]};}
   }
   if(!q||!CITY[q.from]||!CITY[q.to])return;
   if(q.lang&&q.lang!==state.lang)setLang(q.lang);
@@ -2105,8 +2113,10 @@ function openPartnerResults(){
   var pr=document.getElementById('partnerReal'); if(pr)pr.style.display='block';
   _runSearch(false); saveState(); showCalendar(q.from,q.to,q.ret);
   var res=document.getElementById('results'); if(res){res.style.display='block';setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'})},500);}
-  setTimeout(function(){var w=document.getElementById('tpwl-tickets');var n=document.getElementById('tpwlTimeoutNote');
-    if(w&&n&&!w.querySelector('a')&&w.textContent.trim().length<20)n.style.display='block';},12000);
+  var tries=0;var iv=setInterval(function(){var w=document.getElementById('tpwl-tickets');var n=document.getElementById('tpwlTimeoutNote');tries++;
+    var txt=(w&&w.shadowRoot)?w.shadowRoot.textContent:'';
+    if(/\$|USD|€/.test(txt)&&/\d/.test(txt)){if(n)n.style.display='none';clearInterval(iv);return;}
+    if(tries>=18){if(n)n.style.display='block';clearInterval(iv);}},5000);
 }
 
 /* share + alert from results (original) */
