@@ -27,8 +27,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="audit67-v67-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=audit67-v67-20261230">
+<meta name="rihlati-version" content="audit68-v68-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=audit68-v68-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -786,6 +786,17 @@ body{padding-bottom:110px!important}
 @media(min-width:900px){h1{font-size:64px!important}.hero-in{max-width:980px!important}.hero{overflow:hidden}}
 h1{word-spacing:normal!important}.hero-in{width:auto!important;overflow:hidden}
 .city-ac:not(.open){display:none!important}.city-ac.open{display:block!important}
+
+/* audit68: central nav overlap + bottom padding so nav never covers CTAs */
+:root{--tabs-h:86px}
+nav.tabs{z-index:60!important;padding-top:16px!important}
+nav.tabs button[data-tab="trips"] .ic{width:60px!important;height:60px!important;margin:-30px auto 1px!important;border-width:5px!important}
+nav.tabs button[data-tab="trips"] .ic svg{width:30px;height:30px}
+body{padding-bottom:calc(var(--tabs-h) + 64px + env(safe-area-inset-bottom))!important}
+.tab-page{padding-bottom:calc(var(--tabs-h) + 56px)!important;scroll-padding-bottom:calc(var(--tabs-h) + 56px)}
+footer{margin-bottom:calc(var(--tabs-h) + 40px)!important}
+h1,h2,h3,h4,p,button,a,span,div,small,b{word-spacing:.1em}
+.hero-stats span,.badge,.eyebrow{margin-inline:.15em}
 </style>
 
 </head>
@@ -927,7 +938,7 @@ h1{word-spacing:normal!important}.hero-in{width:auto!important;overflow:hidden}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="audit67-v67-20261230">
+<main id="page-results" class="tab-page" data-version="audit68-v68-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -953,7 +964,7 @@ h1{word-spacing:normal!important}.hero-in{width:auto!important;overflow:hidden}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="audit67-v67-20261230">
+<main id="page-service" class="tab-page" data-version="audit68-v68-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -965,7 +976,7 @@ h1{word-spacing:normal!important}.hero-in{width:auto!important;overflow:hidden}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="audit67-v67-20261230">
+<main id="page-explore" class="tab-page" data-version="audit68-v68-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -1086,11 +1097,11 @@ h1{word-spacing:normal!important}.hero-in{width:auto!important;overflow:hidden}
 <footer>
   <div class="logo">✈ رحلتي</div>
   رحلتي — قارن واحجز · أسعار حقيقية عند شركائنا<br>
-  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD<br><span class="version-mark" id="versionMark">Rihlati audit67-v67-20261230</span>
+  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD<br><span class="version-mark" id="versionMark">Rihlati audit68-v68-20261230</span>
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="audit67-v67-20261230">
+<nav class="tabs" id="tabBar" data-version="audit68-v68-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1707,16 +1718,7 @@ function tpFrame(src,height,title){
   const frame=document.createElement("iframe");
   frame.title=title;frame.loading="eager";
   frame.style.cssText="width:100%;height:"+height+"px;border:0;display:block;background:#fff;border-radius:16px";
-  frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:system-ui,sans-serif;background:#fff}/* audit67: central nav overlap + spacing */
-nav.tabs{z-index:60!important;padding-top:16px!important}
-nav.tabs button[data-tab="trips"] .ic{width:60px!important;height:60px!important;margin:-30px auto 1px!important;border-width:5px!important}
-nav.tabs button[data-tab="trips"] .ic svg{width:30px;height:30px}
-body{padding-bottom:calc(var(--tabs-h) + 64px + env(safe-area-inset-bottom))!important}
-.tab-page{padding-bottom:calc(var(--tabs-h) + 56px)!important}
-footer{margin-bottom:calc(var(--tabs-h) + 40px)!important}
-h1,h2,h3,h4,p,button,a,span,div,small,b{word-spacing:.1em}
-.hero-stats span,.badge,.eyebrow{margin-inline:.15em}
-</style></head><body><script async charset="utf-8" src="'+src+'"><\/script></body></html>';
+  frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:system-ui,sans-serif;background:#fff}</style></head><body><script async charset="utf-8" src="'+src+'"><\/script></body></html>';
   return frame;
 }
 const HUBS={L6:["LPA","لاس بالماس"],EK:["DXB","دبي"],QR:["DOH","الدوحة"],TK:["IST","إسطنبول"],AT:["CMN","الدار البيضاء"],AF:["CDG","باريس"],SV:["JED","جدة"],MS:["CAI","القاهرة"],ET:["ADD","أديس أبابا"],EY:["AUH","أبوظبي"],RJ:["AMM","عمّان"],TU:["TUN","تونس"],AH:["ALG","الجزائر"],MH:["KUL","كوالالمبور"],TG:["BKK","بانكوك"],SQ:["SIN","سنغافورة"],FZ:["DXB","دبي"],G9:["SHJ","الشارقة"],XY:["RUH","الرياض"],J9:["KWI","الكويت"]};
@@ -2147,7 +2149,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — audit67-v67-20261230 =================
+/* ================= Install (PWA) — audit68-v68-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2223,11 +2225,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit67-v67-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit67-v67-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit68-v68-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit68-v68-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=audit67-v67-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=audit68-v68-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
