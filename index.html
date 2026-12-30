@@ -2071,8 +2071,8 @@ runSearch=function(scroll){
   var from=$('fromSel').value,to=$('toSel').value,out=$('dateOut').value,ret=state.trip==='round'?$('dateRet').value:'',pax=$('paxSel').value;
   /* only intercept plain flight search, not multi/hotel, and not when already on flightSearch */
   var params=new URLSearchParams(location.search);
-  if(state.trip!=='multi'&&from&&to&&from!==to&&out&&!params.get('flightSearch')&&/^https?:$/.test(location.protocol)){
-    var code=flightSearchCode(from,to,out,ret,pax);
+  var code=flightSearchCode(from,to,out,ret,pax);
+  if(state.trip!=='multi'&&from&&to&&from!==to&&out&&params.get('flightSearch')!==code&&/^https?:$/.test(location.protocol)){
     try{sessionStorage.setItem('rihlati_pending_search',JSON.stringify({code:code,from:from,to:to,out:out,ret:ret,pax:pax,lang:state.lang,cur:state.cur}));}catch(e){}
     /* persist recent before reload */
     state.recent.unshift({from:from,to:to,out:out,ret:ret,pax:pax}); state.recent=state.recent.slice(0,10); saveState();
