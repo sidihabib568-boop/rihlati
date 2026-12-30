@@ -30,8 +30,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="wego-v56-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=wego-v56-20261230">
+<meta name="rihlati-version" content="fix-v57-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=fix-v57-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -877,7 +877,7 @@ body.wg-open nav.tabs{display:none!important}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="wego-v56-20261230">
+<main id="page-results" class="tab-page" data-version="fix-v57-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -903,7 +903,7 @@ body.wg-open nav.tabs{display:none!important}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="wego-v56-20261230">
+<main id="page-service" class="tab-page" data-version="fix-v57-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -915,7 +915,7 @@ body.wg-open nav.tabs{display:none!important}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="wego-v56-20261230">
+<main id="page-explore" class="tab-page" data-version="fix-v57-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -1040,7 +1040,7 @@ body.wg-open nav.tabs{display:none!important}
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="wego-v56-20261230">
+<nav class="tabs" id="tabBar" data-version="fix-v57-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -2089,7 +2089,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — wego-v56-20261230 =================
+/* ================= Install (PWA) — fix-v57-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2165,11 +2165,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_wego-v56-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_wego-v56-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_fix-v57-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_fix-v57-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=wego-v56-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=fix-v57-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -2556,11 +2556,15 @@ function rowCity(c){return '<button type="button" role="option" data-code="'+c.c
 const _pickCity=pickCity;
 window.pickCity=function(input,c){
   if(!input||!c)return;
+  /* fix-v57: capture callback BEFORE _pickCity, whose hideCityAC() clears
+     wgPickCb — otherwise the flights/hotels page never re-rendered and kept
+     showing the old route (e.g. NKC-KUL after picking ABJ-DKR). */
+  const cb=wgPickCb;wgPickCb=null;
   let rec=store.get("rihlati_recent_cities",[])||[];
   rec=[c.city].concat(rec.filter(x=>x!==c.city)).slice(0,6);store.set("rihlati_recent_cities",rec);
   _pickCity(input,c);
   if(!document.querySelector(".wg-page.open"))document.body.style.overflow="";
-  if(wgPickCb){const cb=wgPickCb;wgPickCb=null;cb()}
+  if(cb)cb();
 };
 const _hideCityAC=hideCityAC;
 window.hideCityAC=function(){_hideCityAC();wgPickCb=null;if(!document.querySelector(".wg-page.open,.wg-sheet.open"))document.body.style.overflow=""};
