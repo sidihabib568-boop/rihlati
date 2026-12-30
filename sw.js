@@ -1,5 +1,5 @@
-// Rihlati service worker — restore-v55-20261230 (cache-bust: network-first, purge old)
-const CACHE = "rihlati-shell-restore-v55-20261230";
+// Rihlati service worker — wego-v56-20261230 (cache-bust: network-first, purge old)
+const CACHE = "rihlati-shell-wego-v56-20261230";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 const ICONS = ["./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", (event) => {

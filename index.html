@@ -30,8 +30,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="restore-v55-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=restore-v55-20261230">
+<meta name="rihlati-version" content="wego-v56-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=wego-v56-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -650,7 +650,94 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 .city-ac .ac-country{display:block;color:#a9bce0;font-weight:700;font-size:14px;margin-top:2px}
 .city-ac .ac-code{color:var(--navy2);background:linear-gradient(135deg,var(--gold2),var(--gold));font-weight:950;letter-spacing:1px;border-radius:10px;padding:7px 11px;font-size:15px;flex:0 0 auto}
 .city-ac .ac-empty{padding:26px 18px;color:#dbe6ff;font-weight:800;font-size:17px;text-align:center;line-height:1.7}
+
+/* ===== wego-v56: Wego flow, Rihlati navy/gold, elegant medium ===== */
+#searchCard{display:none!important}
+.wg-home{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.wg-home button{border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:18px 14px;text-align:start;cursor:pointer;color:#fff;background:linear-gradient(150deg,#123a7a,#0a1f44);box-shadow:0 12px 28px rgba(10,31,68,.22);font:inherit}
+.wg-home .ic{font-size:26px;display:block;margin-bottom:8px}
+.wg-home b{font-size:17px;display:block;color:#f3d27a}
+.wg-home small{color:#c9d8f5;font-size:12.5px;line-height:1.5;display:block;margin-top:3px}
+.wg-page{position:fixed;inset:0;z-index:900;background:#071633;color:#fff;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.wg-page.open{display:block}
+.wg-in{max-width:560px;margin:0 auto;padding:0 16px 110px}
+.wg-head{display:flex;align-items:center;gap:12px;padding:18px 2px 14px}
+.wg-back{width:38px;height:38px;border-radius:50%;border:1px solid rgba(243,210,122,.5);background:rgba(255,255,255,.06);color:#f3d27a;font-size:19px;flex:0 0 auto;cursor:pointer}
+[dir="rtl"] .wg-back{transform:scaleX(-1)}
+.wg-head h2{margin:0;color:#fff;font-size:20px;font-weight:800}
+.wg-pills{display:flex;gap:8px;margin:2px 0 14px}
+.wg-pills button{flex:1;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#c9d8f5;border-radius:999px;padding:10px 4px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.wg-pills button.on{background:linear-gradient(135deg,#f3d27a,#d4af37);color:#071633;border-color:transparent}
+.wg-card{background:#0d2a5c;border:1px solid rgba(243,210,122,.28);border-radius:18px;overflow:hidden;position:relative}
+.wg-row{display:block;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.09);color:#fff;font:inherit;text-align:start;padding:12px 16px;cursor:pointer}
+.wg-row:last-child{border-bottom:0}
+.wg-row .lb{display:block;font-size:11.5px;color:#93a9d4;font-weight:700;margin-bottom:2px}
+.wg-row .vl{display:block;font-size:16.5px;font-weight:800;line-height:1.35}
+.wg-split{display:grid;grid-template-columns:1fr 1fr}
+.wg-split .wg-row:first-child{border-inline-end:1px solid rgba(255,255,255,.09)}
+.wg-swap{position:absolute;inset-inline-end:14px;top:52px;width:38px;height:38px;border-radius:50%;border:1.5px solid #d4af37;background:#071633;color:#f3d27a;font-size:16px;cursor:pointer;z-index:2}
+.wg-search{display:block;width:100%;height:48px;margin:16px 0 6px;border:0;border-radius:24px;background:linear-gradient(135deg,#f3d27a,#d4af37);color:#071633;font:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(212,175,55,.3)}
+.wg-banner{display:flex;align-items:center;gap:10px;width:100%;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.14);color:#f3d27a;border-radius:14px;padding:13px 16px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin-bottom:14px;text-align:start}
+.wg-banner .arr{margin-inline-start:auto}
+[dir="rtl"] .wg-banner .arr{transform:scaleX(-1)}
+.wg-cont{margin-top:22px}
+.wg-cont-head{display:flex;align-items:center;justify-content:space-between}
+.wg-cont-head h3{margin:0;font-size:16px;color:#fff}
+.wg-cont-head button{background:none;border:0;color:#f3d27a;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.wg-recent{display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;color:#fff;font:inherit;text-align:start;padding:12px 14px;margin-top:9px;cursor:pointer;font-size:14px;font-weight:700}
+.wg-recent .pl{color:#f3d27a}
+.wg-more{display:block;margin:12px auto 0;background:none;border:0;color:#f3d27a;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.wg-leg{margin-bottom:12px}
+.wg-leg h4{margin:0 2px 8px;font-size:13px;color:#93a9d4;display:flex;justify-content:space-between}
+.wg-leg h4 button{background:none;border:0;color:#f3d27a;font:inherit;font-weight:800;cursor:pointer}
+.wg-add{display:block;width:100%;border:1.5px dashed rgba(212,175,55,.6);background:none;color:#f3d27a;border-radius:14px;padding:13px;font:inherit;font-weight:800;cursor:pointer;margin-top:4px}
+/* city full page */
+.city-ac{background:#071633}
+.city-ac-panel{top:0;inset-inline:0;max-width:560px;height:100dvh;max-height:100dvh;background:#071633;border:0;border-radius:0;box-shadow:none}
+.city-ac-top{display:flex;align-items:center;gap:12px;padding:16px 16px 10px}
+.city-ac-top h2{margin:0;color:#fff;font-size:19px}
+.city-ac-head{padding:4px 16px 12px}
+.city-ac-head input{background:#0d2a5c;border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:13px 15px;font-size:16px;font-weight:700}
+.city-ac-close{display:none}
+.city-ac-title{padding:10px 18px 6px;color:#f3d27a;font-size:13px}
+.city-ac-list{padding:0 12px calc(20px + env(safe-area-inset-bottom))}
+.city-ac button{min-height:56px;padding:9px 12px;border-radius:12px;border-bottom:1px solid rgba(255,255,255,.07);gap:13px}
+.city-ac .ac-plane{font-size:17px}
+.city-ac .ac-city{font-size:15.5px;font-weight:800}
+.city-ac .ac-country{font-size:12.5px}
+.city-ac .ac-code{background:none;color:#f3d27a;font-size:14px;padding:0;letter-spacing:.5px}
+/* sheets: calendar / passengers */
+.wg-sheet{position:fixed;inset:0;z-index:950;background:#071633;color:#fff;overflow-y:auto;display:none}
+.wg-sheet.open{display:block}
+.wg-cal-tabs{display:flex;gap:8px;margin-bottom:14px}
+.wg-cal-tabs button{flex:1;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#c9d8f5;border-radius:12px;padding:11px 6px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.wg-cal-tabs button.on{border-color:#d4af37;color:#f3d27a;background:rgba(212,175,55,.12)}
+.wg-cal-tabs small{display:block;font-weight:700;color:#93a9d4;margin-top:2px}
+.wg-month h3{margin:18px 2px 10px;font-size:15px;color:#f3d27a}
+.wg-dow,.wg-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.wg-dow span{font-size:11px;color:#93a9d4;font-weight:800;padding:4px 0}
+.wg-days button{border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;height:42px;border-radius:50%;cursor:pointer}
+.wg-days button:disabled{color:#43577e;cursor:default}
+.wg-days button.inrange{background:rgba(212,175,55,.22);border-radius:8px}
+.wg-days button.sel{background:linear-gradient(135deg,#f3d27a,#d4af37);color:#071633}
+.wg-step{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.09)}
+.wg-step .tx{flex:1}.wg-step b{display:block;font-size:15px}.wg-step small{color:#93a9d4}
+.wg-step .ctl{display:flex;align-items:center;gap:12px}
+.wg-step .ctl button{width:36px;height:36px;border-radius:50%;border:1.5px solid #d4af37;background:none;color:#f3d27a;font-size:18px;cursor:pointer}
+.wg-step .ctl button:disabled{opacity:.3}
+.wg-step .n{font-size:16px;font-weight:900;min-width:20px;text-align:center}
+.wg-cabin{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.wg-cabin button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#c9d8f5;border-radius:999px;padding:9px 15px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.wg-cabin button.on{background:linear-gradient(135deg,#f3d27a,#d4af37);color:#071633;border-color:transparent}
+html[lang="en"] body,html[lang="fr"] body{direction:ltr;text-align:left}
+html[lang="ar"] body{direction:rtl;text-align:right}
+
+.city-ac-top .wg-back{border-radius:50%!important;width:38px!important;flex:0 0 38px;justify-content:center;padding:0;min-height:38px}
+.city-ac .city-ac-close{display:none!important}
+.city-ac-top h2{flex:1}
+body.wg-open nav.tabs{display:none!important}
 </style>
+
 </head>
 <body>
 
@@ -790,7 +877,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="restore-v55-20261230">
+<main id="page-results" class="tab-page" data-version="wego-v56-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -816,7 +903,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="restore-v55-20261230">
+<main id="page-service" class="tab-page" data-version="wego-v56-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -828,7 +915,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="restore-v55-20261230">
+<main id="page-explore" class="tab-page" data-version="wego-v56-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -953,7 +1040,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="restore-v55-20261230">
+<nav class="tabs" id="tabBar" data-version="wego-v56-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -2002,7 +2089,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — restore-v55-20261230 =================
+/* ================= Install (PWA) — wego-v56-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2078,11 +2165,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_restore-v55-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_restore-v55-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_wego-v56-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_wego-v56-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=restore-v55-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=wego-v56-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -2304,5 +2391,257 @@ document.addEventListener("click",e=>{
   openPartnerResults();
 })();
 </script>
+<script>/* wego-v56 extra world cities */
+EXTRA_CITIES.push(...[{"city": "OSL", "ar": "أوسلو", "en": "Oslo", "country": "النرويج"}, {"city": "HEL", "ar": "هلسنكي", "en": "Helsinki", "country": "فنلندا"}, {"city": "KEF", "ar": "ريكيافيك", "en": "Reykjavik", "country": "آيسلندا"}, {"city": "MAN", "ar": "مانشستر", "en": "Manchester", "country": "بريطانيا"}, {"city": "EDI", "ar": "إدنبرة", "en": "Edinburgh", "country": "بريطانيا"}, {"city": "GLA", "ar": "غلاسكو", "en": "Glasgow", "country": "بريطانيا"}, {"city": "BHX", "ar": "برمنغهام", "en": "Birmingham", "country": "بريطانيا"}, {"city": "NCE", "ar": "نيس", "en": "Nice", "country": "فرنسا"}, {"city": "MRS", "ar": "مرسيليا", "en": "Marseille", "country": "فرنسا"}, {"city": "LYS", "ar": "ليون", "en": "Lyon", "country": "فرنسا"}, {"city": "TLS", "ar": "تولوز", "en": "Toulouse", "country": "فرنسا"}, {"city": "GVA", "ar": "جنيف", "en": "Geneva", "country": "سويسرا"}, {"city": "MUC", "ar": "ميونيخ", "en": "Munich", "country": "ألمانيا"}, {"city": "HAM", "ar": "هامبورغ", "en": "Hamburg", "country": "ألمانيا"}, {"city": "VCE", "ar": "البندقية", "en": "Venice", "country": "إيطاليا"}, {"city": "NAP", "ar": "نابولي", "en": "Naples", "country": "إيطاليا"}, {"city": "OPO", "ar": "بورتو", "en": "Porto", "country": "البرتغال"}, {"city": "SVQ", "ar": "إشبيلية", "en": "Seville", "country": "إسبانيا"}, {"city": "VLC", "ar": "فالنسيا", "en": "Valencia", "country": "إسبانيا"}, {"city": "PMI", "ar": "بالما", "en": "Palma", "country": "إسبانيا"}, {"city": "LPA", "ar": "لاس بالماس", "en": "Las Palmas", "country": "إسبانيا"}, {"city": "TFS", "ar": "تينيريفي", "en": "Tenerife", "country": "إسبانيا"}, {"city": "FNC", "ar": "فونشال", "en": "Funchal", "country": "البرتغال"}, {"city": "MLA", "ar": "مالطا", "en": "Malta", "country": "مالطا"}, {"city": "LCA", "ar": "لارنكا", "en": "Larnaca", "country": "قبرص"}, {"city": "SKG", "ar": "سالونيك", "en": "Thessaloniki", "country": "اليونان"}, {"city": "OTP", "ar": "بوخارست", "en": "Bucharest", "country": "رومانيا"}, {"city": "SOF", "ar": "صوفيا", "en": "Sofia", "country": "بلغاريا"}, {"city": "ZAG", "ar": "زغرب", "en": "Zagreb", "country": "كرواتيا"}, {"city": "BEG", "ar": "بلغراد", "en": "Belgrade", "country": "صربيا"}, {"city": "LJU", "ar": "ليوبليانا", "en": "Ljubljana", "country": "سلوفينيا"}, {"city": "BTS", "ar": "براتيسلافا", "en": "Bratislava", "country": "سلوفاكيا"}, {"city": "TLL", "ar": "تالين", "en": "Tallinn", "country": "إستونيا"}, {"city": "RIX", "ar": "ريغا", "en": "Riga", "country": "لاتفيا"}, {"city": "VNO", "ar": "فيلنيوس", "en": "Vilnius", "country": "ليتوانيا"}, {"city": "KBP", "ar": "كييف", "en": "Kyiv", "country": "أوكرانيا"}, {"city": "MSQ", "ar": "مينسك", "en": "Minsk", "country": "بيلاروس"}, {"city": "LUX", "ar": "لوكسمبورغ", "en": "Luxembourg", "country": "لوكسمبورغ"}, {"city": "GOT", "ar": "غوتنبرغ", "en": "Gothenburg", "country": "السويد"}, {"city": "BGO", "ar": "بيرغن", "en": "Bergen", "country": "النرويج"}, {"city": "MBA", "ar": "مومباسا", "en": "Mombasa", "country": "كينيا"}, {"city": "ZNZ", "ar": "زنجبار", "en": "Zanzibar", "country": "تنزانيا"}, {"city": "JRO", "ar": "كليمنجارو", "en": "Kilimanjaro", "country": "تنزانيا"}, {"city": "MRU", "ar": "موريشيوس", "en": "Mauritius", "country": "موريشيوس"}, {"city": "SEZ", "ar": "سيشل", "en": "Seychelles", "country": "سيشل"}, {"city": "TNR", "ar": "أنتاناناريفو", "en": "Antananarivo", "country": "مدغشقر"}, {"city": "MPM", "ar": "مابوتو", "en": "Maputo", "country": "موزمبيق"}, {"city": "HRE", "ar": "هراري", "en": "Harare", "country": "زيمبابوي"}, {"city": "LUN", "ar": "لوساكا", "en": "Lusaka", "country": "زامبيا"}, {"city": "GBE", "ar": "غابورون", "en": "Gaborone", "country": "بوتسوانا"}, {"city": "WDH", "ar": "ويندهوك", "en": "Windhoek", "country": "ناميبيا"}, {"city": "DUR", "ar": "ديربان", "en": "Durban", "country": "جنوب أفريقيا"}, {"city": "ABV", "ar": "أبوجا", "en": "Abuja", "country": "نيجيريا"}, {"city": "KAN", "ar": "كانو", "en": "Kano", "country": "نيجيريا"}, {"city": "COO", "ar": "كوتونو", "en": "Cotonou", "country": "بنين"}, {"city": "LFW", "ar": "لومي", "en": "Lome", "country": "توغو"}, {"city": "OUA", "ar": "واغادوغو", "en": "Ouagadougou", "country": "بوركينا فاسو"}, {"city": "NIM", "ar": "نيامي", "en": "Niamey", "country": "النيجر"}, {"city": "NDJ", "ar": "نجامينا", "en": "N'Djamena", "country": "تشاد"}, {"city": "LBV", "ar": "ليبرفيل", "en": "Libreville", "country": "الغابون"}, {"city": "BZV", "ar": "برازافيل", "en": "Brazzaville", "country": "الكونغو"}, {"city": "DLA", "ar": "دوالا", "en": "Douala", "country": "الكاميرون"}, {"city": "NSI", "ar": "ياوندي", "en": "Yaounde", "country": "الكاميرون"}, {"city": "KGL", "ar": "كيغالي", "en": "Kigali", "country": "رواندا"}, {"city": "EBB", "ar": "عنتيبي", "en": "Entebbe", "country": "أوغندا"}, {"city": "MGQ", "ar": "مقديشو", "en": "Mogadishu", "country": "الصومال"}, {"city": "JIB", "ar": "جيبوتي", "en": "Djibouti", "country": "جيبوتي"}, {"city": "ASM", "ar": "أسمرة", "en": "Asmara", "country": "إريتريا"}, {"city": "SSG", "ar": "مالابو", "en": "Malabo", "country": "غينيا الاستوائية"}, {"city": "TMS", "ar": "ساو تومي", "en": "Sao Tome", "country": "ساو تومي"}, {"city": "RAI", "ar": "برايا", "en": "Praia", "country": "الرأس الأخضر"}, {"city": "SID", "ar": "سال", "en": "Sal", "country": "الرأس الأخضر"}, {"city": "FNA", "ar": "فريتاون", "en": "Freetown", "country": "سيراليون"}, {"city": "ROB", "ar": "مونروفيا", "en": "Monrovia", "country": "ليبيريا"}, {"city": "OXB", "ar": "بيساو", "en": "Bissau", "country": "غينيا بيساو"}, {"city": "NDB", "ar": "نواذيبو", "en": "Nouadhibou", "country": "موريتانيا"}, {"city": "SSH", "ar": "شرم الشيخ", "en": "Sharm El Sheikh", "country": "مصر"}, {"city": "HRG", "ar": "الغردقة", "en": "Hurghada", "country": "مصر"}, {"city": "LXR", "ar": "الأقصر", "en": "Luxor", "country": "مصر"}, {"city": "ASW", "ar": "أسوان", "en": "Aswan", "country": "مصر"}, {"city": "DJE", "ar": "جربة", "en": "Djerba", "country": "تونس"}, {"city": "MIR", "ar": "المنستير", "en": "Monastir", "country": "تونس"}, {"city": "ORN", "ar": "وهران", "en": "Oran", "country": "الجزائر"}, {"city": "CZL", "ar": "قسنطينة", "en": "Constantine", "country": "الجزائر"}, {"city": "TNG", "ar": "طنجة", "en": "Tangier", "country": "المغرب"}, {"city": "FEZ", "ar": "فاس", "en": "Fes", "country": "المغرب"}, {"city": "OUD", "ar": "وجدة", "en": "Oujda", "country": "المغرب"}, {"city": "SHJ", "ar": "الشارقة", "en": "Sharjah", "country": "الإمارات"}, {"city": "SLL", "ar": "صلالة", "en": "Salalah", "country": "عُمان"}, {"city": "DMM", "ar": "الدمام", "en": "Dammam", "country": "السعودية"}, {"city": "TIF", "ar": "الطائف", "en": "Taif", "country": "السعودية"}, {"city": "AHB", "ar": "أبها", "en": "Abha", "country": "السعودية"}, {"city": "ELQ", "ar": "القصيم", "en": "Qassim", "country": "السعودية"}, {"city": "HAS", "ar": "حائل", "en": "Hail", "country": "السعودية"}, {"city": "TUU", "ar": "تبوك", "en": "Tabuk", "country": "السعودية"}, {"city": "AQJ", "ar": "العقبة", "en": "Aqaba", "country": "الأردن"}, {"city": "EBL", "ar": "أربيل", "en": "Erbil", "country": "العراق"}, {"city": "BSR", "ar": "البصرة", "en": "Basra", "country": "العراق"}, {"city": "NJF", "ar": "النجف", "en": "Najaf", "country": "العراق"}, {"city": "MHD", "ar": "مشهد", "en": "Mashhad", "country": "إيران"}, {"city": "SYZ", "ar": "شيراز", "en": "Shiraz", "country": "إيران"}, {"city": "ISF", "ar": "أصفهان", "en": "Isfahan", "country": "إيران"}, {"city": "TBZ", "ar": "تبريز", "en": "Tabriz", "country": "إيران"}, {"city": "IKA", "ar": "طهران", "en": "Tehran", "country": "إيران"}, {"city": "EVN", "ar": "يريفان", "en": "Yerevan", "country": "أرمينيا"}, {"city": "FRU", "ar": "بيشكيك", "en": "Bishkek", "country": "قيرغيزستان"}, {"city": "DYU", "ar": "دوشنبه", "en": "Dushanbe", "country": "طاجيكستان"}, {"city": "ASB", "ar": "عشق آباد", "en": "Ashgabat", "country": "تركمانستان"}, {"city": "KBL", "ar": "كابول", "en": "Kabul", "country": "أفغانستان"}, {"city": "ISB", "ar": "إسلام آباد", "en": "Islamabad", "country": "باكستان"}, {"city": "LHE", "ar": "لاهور", "en": "Lahore", "country": "باكستان"}, {"city": "HYD", "ar": "حيدر آباد", "en": "Hyderabad", "country": "الهند"}, {"city": "CCU", "ar": "كولكاتا", "en": "Kolkata", "country": "الهند"}, {"city": "AMD", "ar": "أحمد آباد", "en": "Ahmedabad", "country": "الهند"}, {"city": "PNQ", "ar": "بوني", "en": "Pune", "country": "الهند"}, {"city": "GOI", "ar": "غوا", "en": "Goa", "country": "الهند"}, {"city": "COK", "ar": "كوتشي", "en": "Kochi", "country": "الهند"}, {"city": "TRV", "ar": "تريفاندروم", "en": "Thiruvananthapuram", "country": "الهند"}, {"city": "CGP", "ar": "شيتاغونغ", "en": "Chattogram", "country": "بنغلاديش"}, {"city": "RGN", "ar": "يانغون", "en": "Yangon", "country": "ميانمار"}, {"city": "MDL", "ar": "ماندالاي", "en": "Mandalay", "country": "ميانمار"}, {"city": "PNH", "ar": "بنوم بنه", "en": "Phnom Penh", "country": "كمبوديا"}, {"city": "REP", "ar": "سيام ريب", "en": "Siem Reap", "country": "كمبوديا"}, {"city": "VTE", "ar": "فيينتيان", "en": "Vientiane", "country": "لاوس"}, {"city": "BWN", "ar": "بروناي", "en": "Brunei", "country": "بروناي"}, {"city": "KCH", "ar": "كوتشينغ", "en": "Kuching", "country": "ماليزيا"}, {"city": "BKI", "ar": "كوتا كينابالو", "en": "Kota Kinabalu", "country": "ماليزيا"}, {"city": "PEN", "ar": "بينانغ", "en": "Penang", "country": "ماليزيا"}, {"city": "LGK", "ar": "لانكاوي", "en": "Langkawi", "country": "ماليزيا"}, {"city": "SUB", "ar": "سورابايا", "en": "Surabaya", "country": "إندونيسيا"}, {"city": "UPG", "ar": "ماكاسار", "en": "Makassar", "country": "إندونيسيا"}, {"city": "KNO", "ar": "ميدان", "en": "Medan", "country": "إندونيسيا"}, {"city": "CNX", "ar": "تشيانغ ماي", "en": "Chiang Mai", "country": "تايلاند"}, {"city": "KBV", "ar": "كرابي", "en": "Krabi", "country": "تايلاند"}, {"city": "USM", "ar": "كوه ساموي", "en": "Koh Samui", "country": "تايلاند"}, {"city": "DAD", "ar": "دا نانغ", "en": "Da Nang", "country": "فيتنام"}, {"city": "CXR", "ar": "نها ترانغ", "en": "Nha Trang", "country": "فيتنام"}, {"city": "PQC", "ar": "فو كوك", "en": "Phu Quoc", "country": "فيتنام"}, {"city": "MFM", "ar": "ماكاو", "en": "Macau", "country": "ماكاو"}, {"city": "SZX", "ar": "شنتشن", "en": "Shenzhen", "country": "الصين"}, {"city": "KMG", "ar": "كونمينغ", "en": "Kunming", "country": "الصين"}, {"city": "XIY", "ar": "شيان", "en": "Xi'an", "country": "الصين"}, {"city": "CKG", "ar": "تشونغتشينغ", "en": "Chongqing", "country": "الصين"}, {"city": "WUH", "ar": "ووهان", "en": "Wuhan", "country": "الصين"}, {"city": "NKG", "ar": "نانجينغ", "en": "Nanjing", "country": "الصين"}, {"city": "HGH", "ar": "هانغتشو", "en": "Hangzhou", "country": "الصين"}, {"city": "XMN", "ar": "شيامن", "en": "Xiamen", "country": "الصين"}, {"city": "TAO", "ar": "تشينغداو", "en": "Qingdao", "country": "الصين"}, {"city": "DLC", "ar": "داليان", "en": "Dalian", "country": "الصين"}, {"city": "SHE", "ar": "شنيانغ", "en": "Shenyang", "country": "الصين"}, {"city": "HRB", "ar": "هاربين", "en": "Harbin", "country": "الصين"}, {"city": "URC", "ar": "أورومتشي", "en": "Urumqi", "country": "الصين"}, {"city": "LXA", "ar": "لاسا", "en": "Lhasa", "country": "الصين"}, {"city": "PUS", "ar": "بوسان", "en": "Busan", "country": "كوريا الجنوبية"}, {"city": "CJU", "ar": "جيجو", "en": "Jeju", "country": "كوريا الجنوبية"}, {"city": "NGO", "ar": "ناغويا", "en": "Nagoya", "country": "اليابان"}, {"city": "FUK", "ar": "فوكوكا", "en": "Fukuoka", "country": "اليابان"}, {"city": "CTS", "ar": "سابورو", "en": "Sapporo", "country": "اليابان"}, {"city": "OKA", "ar": "أوكيناوا", "en": "Okinawa", "country": "اليابان"}, {"city": "KHH", "ar": "كاوشيونغ", "en": "Kaohsiung", "country": "تايوان"}, {"city": "CEB", "ar": "سيبو", "en": "Cebu", "country": "الفلبين"}, {"city": "DVO", "ar": "دافاو", "en": "Davao", "country": "الفلبين"}, {"city": "SYD", "ar": "سيدني", "en": "Sydney", "country": "أستراليا"}, {"city": "MEL", "ar": "ملبورن", "en": "Melbourne", "country": "أستراليا"}, {"city": "BNE", "ar": "بريزبن", "en": "Brisbane", "country": "أستراليا"}, {"city": "PER", "ar": "بيرث", "en": "Perth", "country": "أستراليا"}, {"city": "ADL", "ar": "أديلايد", "en": "Adelaide", "country": "أستراليا"}, {"city": "AKL", "ar": "أوكلاند", "en": "Auckland", "country": "نيوزيلندا"}, {"city": "WLG", "ar": "ويلينغتون", "en": "Wellington", "country": "نيوزيلندا"}, {"city": "CHC", "ar": "كرايستشيرش", "en": "Christchurch", "country": "نيوزيلندا"}, {"city": "NAN", "ar": "نادي", "en": "Nadi", "country": "فيجي"}, {"city": "PPT", "ar": "تاهيتي", "en": "Tahiti", "country": "بولينيزيا الفرنسية"}, {"city": "ATL", "ar": "أتلانتا", "en": "Atlanta", "country": "أمريكا"}, {"city": "DFW", "ar": "دالاس", "en": "Dallas", "country": "أمريكا"}, {"city": "DEN", "ar": "دنفر", "en": "Denver", "country": "أمريكا"}, {"city": "PHX", "ar": "فينيكس", "en": "Phoenix", "country": "أمريكا"}, {"city": "LAS", "ar": "لاس فيغاس", "en": "Las Vegas", "country": "أمريكا"}, {"city": "SEA", "ar": "سياتل", "en": "Seattle", "country": "أمريكا"}, {"city": "BOS", "ar": "بوسطن", "en": "Boston", "country": "أمريكا"}, {"city": "EWR", "ar": "نيوارك", "en": "Newark", "country": "أمريكا"}, {"city": "IAH", "ar": "هيوستن", "en": "Houston", "country": "أمريكا"}, {"city": "MCO", "ar": "أورلاندو", "en": "Orlando", "country": "أمريكا"}, {"city": "CLT", "ar": "شارلوت", "en": "Charlotte", "country": "أمريكا"}, {"city": "DTW", "ar": "ديترويت", "en": "Detroit", "country": "أمريكا"}, {"city": "MSP", "ar": "مينيابوليس", "en": "Minneapolis", "country": "أمريكا"}, {"city": "SLC", "ar": "سولت ليك", "en": "Salt Lake City", "country": "أمريكا"}, {"city": "SAN", "ar": "سان دييغو", "en": "San Diego", "country": "أمريكا"}, {"city": "AUS", "ar": "أوستن", "en": "Austin", "country": "أمريكا"}, {"city": "BNA", "ar": "ناشفيل", "en": "Nashville", "country": "أمريكا"}, {"city": "PDX", "ar": "بورتلاند", "en": "Portland", "country": "أمريكا"}, {"city": "YVR", "ar": "فانكوفر", "en": "Vancouver", "country": "كندا"}, {"city": "YYC", "ar": "كالغاري", "en": "Calgary", "country": "كندا"}, {"city": "YOW", "ar": "أوتاوا", "en": "Ottawa", "country": "كندا"}, {"city": "YHZ", "ar": "هاليفاكس", "en": "Halifax", "country": "كندا"}, {"city": "CUN", "ar": "كانكون", "en": "Cancun", "country": "المكسيك"}, {"city": "GDL", "ar": "غوادالاخارا", "en": "Guadalajara", "country": "المكسيك"}, {"city": "MTY", "ar": "مونتيري", "en": "Monterrey", "country": "المكسيك"}, {"city": "PTY", "ar": "بنما", "en": "Panama City", "country": "بنما"}, {"city": "SJO", "ar": "سان خوسيه", "en": "San Jose", "country": "كوستاريكا"}, {"city": "GUA", "ar": "غواتيمالا", "en": "Guatemala City", "country": "غواتيمالا"}, {"city": "SAL", "ar": "سان سلفادور", "en": "San Salvador", "country": "السلفادور"}, {"city": "MGA", "ar": "ماناغوا", "en": "Managua", "country": "نيكاراغوا"}, {"city": "TGU", "ar": "تيغوسيغالبا", "en": "Tegucigalpa", "country": "هندوراس"}, {"city": "HAV", "ar": "هافانا", "en": "Havana", "country": "كوبا"}, {"city": "SDQ", "ar": "سانتو دومينغو", "en": "Santo Domingo", "country": "الدومينيكان"}, {"city": "PUJ", "ar": "بونتا كانا", "en": "Punta Cana", "country": "الدومينيكان"}, {"city": "SJU", "ar": "سان خوان", "en": "San Juan", "country": "بورتوريكو"}, {"city": "NAS", "ar": "ناساو", "en": "Nassau", "country": "الباهاما"}, {"city": "KIN", "ar": "كينغستون", "en": "Kingston", "country": "جامايكا"}, {"city": "BOG", "ar": "بوغوتا", "en": "Bogota", "country": "كولومبيا"}, {"city": "MDE", "ar": "ميديلين", "en": "Medellin", "country": "كولومبيا"}, {"city": "UIO", "ar": "كيتو", "en": "Quito", "country": "الإكوادور"}, {"city": "GYE", "ar": "غواياكيل", "en": "Guayaquil", "country": "الإكوادور"}, {"city": "LIM", "ar": "ليما", "en": "Lima", "country": "بيرو"}, {"city": "SCL", "ar": "سانتياغو", "en": "Santiago", "country": "تشيلي"}, {"city": "LPB", "ar": "لاباز", "en": "La Paz", "country": "بوليفيا"}, {"city": "ASU", "ar": "أسونسيون", "en": "Asuncion", "country": "باراغواي"}, {"city": "MVD", "ar": "مونتيفيديو", "en": "Montevideo", "country": "أوروغواي"}, {"city": "GIG", "ar": "ريو دي جانيرو", "en": "Rio de Janeiro", "country": "البرازيل"}, {"city": "BSB", "ar": "برازيليا", "en": "Brasilia", "country": "البرازيل"}, {"city": "SSA", "ar": "سلفادور", "en": "Salvador", "country": "البرازيل"}, {"city": "FOR", "ar": "فورتاليزا", "en": "Fortaleza", "country": "البرازيل"}, {"city": "MAO", "ar": "ماناوس", "en": "Manaus", "country": "البرازيل"}, {"city": "POA", "ar": "بورتو أليغري", "en": "Porto Alegre", "country": "البرازيل"}]);
+Object.assign(FR_CITY,{"OSL": "Oslo", "HEL": "Helsinki", "KEF": "Reykjavik", "MAN": "Manchester", "EDI": "Édimbourg", "GLA": "Glasgow", "BHX": "Birmingham", "NCE": "Nice", "MRS": "Marseille", "LYS": "Lyon", "TLS": "Toulouse", "GVA": "Genève", "MUC": "Munich", "HAM": "Hambourg", "VCE": "Venise", "NAP": "Naples", "OPO": "Porto", "SVQ": "Séville", "VLC": "Valence", "PMI": "Palma", "LPA": "Las Palmas", "TFS": "Ténérife", "FNC": "Funchal", "MLA": "Malte", "LCA": "Larnaca", "SKG": "Thessalonique", "OTP": "Bucarest", "SOF": "Sofia", "ZAG": "Zagreb", "BEG": "Belgrade", "LJU": "Ljubljana", "BTS": "Bratislava", "TLL": "Tallinn", "RIX": "Riga", "VNO": "Vilnius", "KBP": "Kiev", "MSQ": "Minsk", "LUX": "Luxembourg", "GOT": "Göteborg", "BGO": "Bergen", "MBA": "Mombasa", "ZNZ": "Zanzibar", "JRO": "Kilimandjaro", "MRU": "Maurice", "SEZ": "Seychelles", "TNR": "Antananarivo", "MPM": "Maputo", "HRE": "Harare", "LUN": "Lusaka", "GBE": "Gaborone", "WDH": "Windhoek", "DUR": "Durban", "ABV": "Abuja", "KAN": "Kano", "COO": "Cotonou", "LFW": "Lomé", "OUA": "Ouagadougou", "NIM": "Niamey", "NDJ": "N'Djamena", "LBV": "Libreville", "BZV": "Brazzaville", "DLA": "Douala", "NSI": "Yaoundé", "KGL": "Kigali", "EBB": "Entebbe", "MGQ": "Mogadiscio", "JIB": "Djibouti", "ASM": "Asmara", "SSG": "Malabo", "TMS": "Sao Tomé", "RAI": "Praia", "SID": "Sal", "FNA": "Freetown", "ROB": "Monrovia", "OXB": "Bissau", "NDB": "Nouadhibou", "SSH": "Charm el-Cheikh", "HRG": "Hurghada", "LXR": "Louxor", "ASW": "Assouan", "DJE": "Djerba", "MIR": "Monastir", "ORN": "Oran", "CZL": "Constantine", "TNG": "Tanger", "FEZ": "Fès", "OUD": "Oujda", "SHJ": "Charjah", "SLL": "Salalah", "DMM": "Dammam", "TIF": "Taïf", "AHB": "Abha", "ELQ": "Qassim", "HAS": "Haïl", "TUU": "Tabouk", "AQJ": "Aqaba", "EBL": "Erbil", "BSR": "Bassora", "NJF": "Najaf", "MHD": "Machhad", "SYZ": "Chiraz", "ISF": "Ispahan", "TBZ": "Tabriz", "IKA": "Téhéran", "EVN": "Erevan", "FRU": "Bichkek", "DYU": "Douchanbé", "ASB": "Achgabat", "KBL": "Kaboul", "ISB": "Islamabad", "LHE": "Lahore", "HYD": "Hyderabad", "CCU": "Calcutta", "AMD": "Ahmedabad", "PNQ": "Pune", "GOI": "Goa", "COK": "Kochi", "TRV": "Thiruvananthapuram", "CGP": "Chattogram", "RGN": "Yangon", "MDL": "Mandalay", "PNH": "Phnom Penh", "REP": "Siem Reap", "VTE": "Vientiane", "BWN": "Brunei", "KCH": "Kuching", "BKI": "Kota Kinabalu", "PEN": "Penang", "LGK": "Langkawi", "SUB": "Surabaya", "UPG": "Makassar", "KNO": "Medan", "CNX": "Chiang Mai", "KBV": "Krabi", "USM": "Koh Samui", "DAD": "Da Nang", "CXR": "Nha Trang", "PQC": "Phu Quoc", "MFM": "Macao", "SZX": "Shenzhen", "KMG": "Kunming", "XIY": "Xi'an", "CKG": "Chongqing", "WUH": "Wuhan", "NKG": "Nankin", "HGH": "Hangzhou", "XMN": "Xiamen", "TAO": "Qingdao", "DLC": "Dalian", "SHE": "Shenyang", "HRB": "Harbin", "URC": "Urumqi", "LXA": "Lhassa", "PUS": "Busan", "CJU": "Jeju", "NGO": "Nagoya", "FUK": "Fukuoka", "CTS": "Sapporo", "OKA": "Okinawa", "KHH": "Kaohsiung", "CEB": "Cebu", "DVO": "Davao", "SYD": "Sydney", "MEL": "Melbourne", "BNE": "Brisbane", "PER": "Perth", "ADL": "Adélaïde", "AKL": "Auckland", "WLG": "Wellington", "CHC": "Christchurch", "NAN": "Nadi", "PPT": "Tahiti", "ATL": "Atlanta", "DFW": "Dallas", "DEN": "Denver", "PHX": "Phoenix", "LAS": "Las Vegas", "SEA": "Seattle", "BOS": "Boston", "EWR": "Newark", "IAH": "Houston", "MCO": "Orlando", "CLT": "Charlotte", "DTW": "Detroit", "MSP": "Minneapolis", "SLC": "Salt Lake City", "SAN": "San Diego", "AUS": "Austin", "BNA": "Nashville", "PDX": "Portland", "YVR": "Vancouver", "YYC": "Calgary", "YOW": "Ottawa", "YHZ": "Halifax", "CUN": "Cancún", "GDL": "Guadalajara", "MTY": "Monterrey", "PTY": "Panama", "SJO": "San José", "GUA": "Guatemala", "SAL": "San Salvador", "MGA": "Managua", "TGU": "Tegucigalpa", "HAV": "La Havane", "SDQ": "Saint-Domingue", "PUJ": "Punta Cana", "SJU": "San Juan", "NAS": "Nassau", "KIN": "Kingston", "BOG": "Bogota", "MDE": "Medellín", "UIO": "Quito", "GYE": "Guayaquil", "LIM": "Lima", "SCL": "Santiago", "LPB": "La Paz", "ASU": "Asunción", "MVD": "Montevideo", "GIG": "Rio de Janeiro", "BSB": "Brasilia", "SSA": "Salvador", "FOR": "Fortaleza", "MAO": "Manaus", "POA": "Porto Alegre"});
+Object.assign(COUNTRY_FR,{"النرويج": "Norvège", "فنلندا": "Finlande", "آيسلندا": "Islande", "بريطانيا": "Royaume-Uni", "فرنسا": "France", "سويسرا": "Suisse", "ألمانيا": "Allemagne", "إيطاليا": "Italie", "البرتغال": "Portugal", "إسبانيا": "Espagne", "مالطا": "Malte", "قبرص": "Chypre", "اليونان": "Grèce", "رومانيا": "Roumanie", "بلغاريا": "Bulgarie", "كرواتيا": "Croatie", "صربيا": "Serbie", "سلوفينيا": "Slovénie", "سلوفاكيا": "Slovaquie", "إستونيا": "Estonie", "لاتفيا": "Lettonie", "ليتوانيا": "Lituanie", "أوكرانيا": "Ukraine", "بيلاروس": "Biélorussie", "لوكسمبورغ": "Luxembourg", "السويد": "Suède", "كينيا": "Kenya", "تنزانيا": "Tanzanie", "موريشيوس": "Maurice", "سيشل": "Seychelles", "مدغشقر": "Madagascar", "موزمبيق": "Mozambique", "زيمبابوي": "Zimbabwe", "زامبيا": "Zambie", "بوتسوانا": "Botswana", "ناميبيا": "Namibie", "جنوب أفريقيا": "Afrique du Sud", "نيجيريا": "Nigéria", "بنين": "Bénin", "توغو": "Togo", "بوركينا فاسو": "Burkina Faso", "النيجر": "Niger", "تشاد": "Tchad", "الغابون": "Gabon", "الكونغو": "Congo", "الكاميرون": "Cameroun", "رواندا": "Rwanda", "أوغندا": "Ouganda", "الصومال": "Somalie", "جيبوتي": "Djibouti", "إريتريا": "Érythrée", "غينيا الاستوائية": "Guinée équatoriale", "ساو تومي": "Sao Tomé", "الرأس الأخضر": "Cap-Vert", "سيراليون": "Sierra Leone", "ليبيريا": "Libéria", "غينيا بيساو": "Guinée-Bissau", "موريتانيا": "Mauritanie", "مصر": "Égypte", "تونس": "Tunisie", "الجزائر": "Algérie", "المغرب": "Maroc", "الإمارات": "Émirats arabes unis", "عُمان": "Oman", "السعودية": "Arabie saoudite", "الأردن": "Jordanie", "العراق": "Irak", "إيران": "Iran", "أرمينيا": "Arménie", "قيرغيزستان": "Kirghizistan", "طاجيكستان": "Tadjikistan", "تركمانستان": "Turkménistan", "أفغانستان": "Afghanistan", "باكستان": "Pakistan", "الهند": "Inde", "بنغلاديش": "Bangladesh", "ميانمار": "Myanmar", "كمبوديا": "Cambodge", "لاوس": "Laos", "بروناي": "Brunei", "ماليزيا": "Malaisie", "إندونيسيا": "Indonésie", "تايلاند": "Thaïlande", "فيتنام": "Vietnam", "ماكاو": "Macao", "الصين": "Chine", "كوريا الجنوبية": "Corée du Sud", "اليابان": "Japon", "تايوان": "Taïwan", "الفلبين": "Philippines", "أستراليا": "Australie", "نيوزيلندا": "Nouvelle-Zélande", "فيجي": "Fidji", "بولينيزيا الفرنسية": "Polynésie française", "أمريكا": "États-Unis", "كندا": "Canada", "المكسيك": "Mexique", "بنما": "Panama", "كوستاريكا": "Costa Rica", "غواتيمالا": "Guatemala", "السلفادور": "Salvador", "نيكاراغوا": "Nicaragua", "هندوراس": "Honduras", "كوبا": "Cuba", "الدومينيكان": "République dominicaine", "بورتوريكو": "Porto Rico", "الباهاما": "Bahamas", "جامايكا": "Jamaïque", "كولومبيا": "Colombie", "الإكوادور": "Équateur", "بيرو": "Pérou", "تشيلي": "Chili", "بوليفيا": "Bolivie", "باراغواي": "Paraguay", "أوروغواي": "Uruguay", "البرازيل": "Brésil"});
+Object.assign(COUNTRY_EN,{"النرويج": "Norway", "فنلندا": "Finland", "آيسلندا": "Iceland", "بريطانيا": "United Kingdom", "فرنسا": "France", "سويسرا": "Switzerland", "ألمانيا": "Germany", "إيطاليا": "Italy", "البرتغال": "Portugal", "إسبانيا": "Spain", "مالطا": "Malta", "قبرص": "Cyprus", "اليونان": "Greece", "رومانيا": "Romania", "بلغاريا": "Bulgaria", "كرواتيا": "Croatia", "صربيا": "Serbia", "سلوفينيا": "Slovenia", "سلوفاكيا": "Slovakia", "إستونيا": "Estonia", "لاتفيا": "Latvia", "ليتوانيا": "Lithuania", "أوكرانيا": "Ukraine", "بيلاروس": "Belarus", "لوكسمبورغ": "Luxembourg", "السويد": "Sweden", "كينيا": "Kenya", "تنزانيا": "Tanzania", "موريشيوس": "Mauritius", "سيشل": "Seychelles", "مدغشقر": "Madagascar", "موزمبيق": "Mozambique", "زيمبابوي": "Zimbabwe", "زامبيا": "Zambia", "بوتسوانا": "Botswana", "ناميبيا": "Namibia", "جنوب أفريقيا": "South Africa", "نيجيريا": "Nigeria", "بنين": "Benin", "توغو": "Togo", "بوركينا فاسو": "Burkina Faso", "النيجر": "Niger", "تشاد": "Chad", "الغابون": "Gabon", "الكونغو": "Congo", "الكاميرون": "Cameroon", "رواندا": "Rwanda", "أوغندا": "Uganda", "الصومال": "Somalia", "جيبوتي": "Djibouti", "إريتريا": "Eritrea", "غينيا الاستوائية": "Equatorial Guinea", "ساو تومي": "Sao Tome", "الرأس الأخضر": "Cape Verde", "سيراليون": "Sierra Leone", "ليبيريا": "Liberia", "غينيا بيساو": "Guinea-Bissau", "موريتانيا": "Mauritania", "مصر": "Egypt", "تونس": "Tunisia", "الجزائر": "Algeria", "المغرب": "Morocco", "الإمارات": "United Arab Emirates", "عُمان": "Oman", "السعودية": "Saudi Arabia", "الأردن": "Jordan", "العراق": "Iraq", "إيران": "Iran", "أرمينيا": "Armenia", "قيرغيزستان": "Kyrgyzstan", "طاجيكستان": "Tajikistan", "تركمانستان": "Turkmenistan", "أفغانستان": "Afghanistan", "باكستان": "Pakistan", "الهند": "India", "بنغلاديش": "Bangladesh", "ميانمار": "Myanmar", "كمبوديا": "Cambodia", "لاوس": "Laos", "بروناي": "Brunei", "ماليزيا": "Malaysia", "إندونيسيا": "Indonesia", "تايلاند": "Thailand", "فيتنام": "Vietnam", "ماكاو": "Macau", "الصين": "China", "كوريا الجنوبية": "South Korea", "اليابان": "Japan", "تايوان": "Taiwan", "الفلبين": "Philippines", "أستراليا": "Australia", "نيوزيلندا": "New Zealand", "فيجي": "Fiji", "بولينيزيا الفرنسية": "French Polynesia", "أمريكا": "United States", "كندا": "Canada", "المكسيك": "Mexico", "بنما": "Panama", "كوستاريكا": "Costa Rica", "غواتيمالا": "Guatemala", "السلفادور": "El Salvador", "نيكاراغوا": "Nicaragua", "هندوراس": "Honduras", "كوبا": "Cuba", "الدومينيكان": "Dominican Republic", "بورتوريكو": "Puerto Rico", "الباهاما": "Bahamas", "جامايكا": "Jamaica", "كولومبيا": "Colombia", "الإكوادور": "Ecuador", "بيرو": "Peru", "تشيلي": "Chile", "بوليفيا": "Bolivia", "باراغواي": "Paraguay", "أوروغواي": "Uruguay", "البرازيل": "Brazil"});
+</script>
+<script>
+/* ===== wego-v56: Wego working method, Rihlati navy/gold ===== */
+(function(){
+"use strict";
+const T={
+ ar:{flights:"بحث الطيران",hotels:"بحث الفنادق",flightsSub:"قارن شركات الطيران واحجز عند الشريك",hotelsSub:"فنادق حقيقية عند شريكنا، بالمدينة والتواريخ",oneway:"ذهاب فقط",round:"ذهاب وعودة",multi:"مدن متعددة",from:"من",to:"إلى",dep:"الذهاب",ret:"العودة",pass:"المسافرون والدرجة",adult:"بالغ",adults:"بالغون",searchF:"ابحث عن الطيران",searchH:"ابحث عن الفنادق",cont:"تابع بحثك",clear:"مسح الكل",more:"عرض المزيد",less:"عرض أقل",dest:"الوجهة",cin:"الوصول",cout:"المغادرة",guests:"الضيوف والغرف",guest:"ضيف",guestsN:"ضيوف",room:"غرفة",rooms:"غرف",inRoom:"في",tonight:"أحتاج مكانًا الليلة!",selDep:"اختر مدينة المغادرة",where:"إلى أين؟",selDest:"اختر الوجهة",selDate:"اختر التاريخ",recent:"بحثت مؤخرًا",popular:"مدن مشهورة",searchCity:"ابحث عن مدينة أو دولة…",noCity:"لا توجد مدينة مطابقة — جرّب اسمًا آخر",addFlight:"＋ أضف رحلة أخرى",leg:"الرحلة",del:"حذف",cabin:["الاقتصادية","المميزة","الأعمال","الأولى"],done:"تم",passengers:"المسافرون"},
+ en:{flights:"Flights Search",hotels:"Hotels Search",flightsSub:"Compare airlines, book with our partner",hotelsSub:"Real hotels with our partner, by city and dates",oneway:"One-way",round:"Round-trip",multi:"Multi-city",from:"From",to:"To",dep:"Departure",ret:"Return",pass:"Passengers & Cabin Class",adult:"Adult",adults:"Adults",searchF:"Search Flights",searchH:"Search Hotels",cont:"Continue your search",clear:"Clear all",more:"Show more",less:"Show less",dest:"Destination",cin:"Check in",cout:"Check out",guests:"Guests & Rooms",guest:"Guest",guestsN:"Guests",room:"Room",rooms:"Rooms",inRoom:"in",tonight:"I need a place tonight!",selDep:"Select Departure",where:"Where to?",selDest:"Select Destination",selDate:"Select Date",recent:"Recently searched",popular:"Popular cities",searchCity:"Search a city or country…",noCity:"No city found — try another name",addFlight:"＋ Add one more flight",leg:"Flight",del:"Delete",cabin:["Economy","Premium","Business","First"],done:"Done",passengers:"Passengers"},
+ fr:{flights:"Recherche de vols",hotels:"Recherche d'hôtels",flightsSub:"Comparez les compagnies, réservez chez le partenaire",hotelsSub:"Hôtels réels chez notre partenaire, par ville et dates",oneway:"Aller simple",round:"Aller-retour",multi:"Multi-villes",from:"De",to:"À",dep:"Départ",ret:"Retour",pass:"Voyageurs et classe",adult:"Adulte",adults:"Adultes",searchF:"Rechercher des vols",searchH:"Rechercher des hôtels",cont:"Continuez votre recherche",clear:"Tout effacer",more:"Afficher plus",less:"Afficher moins",dest:"Destination",cin:"Arrivée",cout:"Départ",guests:"Voyageurs et chambres",guest:"Voyageur",guestsN:"Voyageurs",room:"Chambre",rooms:"Chambres",inRoom:"dans",tonight:"Il me faut un endroit ce soir !",selDep:"Choisir le départ",where:"Où allez-vous ?",selDest:"Choisir la destination",selDate:"Choisir la date",recent:"Recherches récentes",popular:"Villes populaires",searchCity:"Rechercher une ville ou un pays…",noCity:"Aucune ville trouvée — essayez un autre nom",addFlight:"＋ Ajouter un vol",leg:"Vol",del:"Supprimer",cabin:["Économique","Premium","Affaires","Première"],done:"Terminé",passengers:"Voyageurs"}
+};
+const t=()=>T[curLang]||T.ar;
+let cabin=0, showAllRecent=false;
+let wgLegs=[{f:"NKC",t:"CMN",d:""},{f:"CMN",t:"KUL",d:""}];
+function fmtDate(iso){if(!iso)return "—";const d=new Date(iso+"T12:00:00");return d.toLocaleDateString(curLang==="fr"?"fr-FR":curLang==="en"?"en-GB":"ar",{weekday:"short",day:"2-digit",month:"short"})}
+function cityTxt(code){const c=allCities().find(x=>x.city===code);return c?cityName(c)+" ("+code+")":code}
+function destTxt(code){const c=allCities().find(x=>x.city===code);return c?cityName(c)+", "+countryName(c):code}
+function codeOf(txt){const c=findCity(txt);return c?c.city:"NKC"}
+/* ---- home cards ---- */
+function buildHome(){
+  if(document.getElementById("wgHome"))return;
+  const d=document.createElement("div");d.className="wg-home";d.id="wgHome";
+  d.innerHTML='<button type="button" id="wgOpenFlights"><span class="ic">✈️</span><b></b><small></small></button>'+
+              '<button type="button" id="wgOpenHotels"><span class="ic">🏨</span><b></b><small></small></button>';
+  const card=document.getElementById("searchCard");card.parentNode.insertBefore(d,card);
+  d.querySelector("#wgOpenFlights").onclick=()=>openWg("flight");
+  d.querySelector("#wgOpenHotels").onclick=()=>openWg("hotel");
+}
+/* ---- pages ---- */
+function page(id){let p=document.getElementById(id);if(!p){p=document.createElement("div");p.className="wg-page";p.id=id;document.body.appendChild(p)}return p}
+function head(title,closeFn){return '<div class="wg-head"><button type="button" class="wg-back" data-close aria-label="Back">←</button><h2>'+esc(title)+'</h2></div>'}
+function row(lb,vl,act){return '<button type="button" class="wg-row" data-act="'+act+'"><span class="lb">'+esc(lb)+'</span><span class="vl">'+esc(vl)+'</span></button>'}
+function recentHTML(kind){
+  const items=(recent||[]).slice(0,showAllRecent?10:3);
+  if(!items.length)return "";
+  let h='<div class="wg-cont"><div class="wg-cont-head"><h3>'+esc(t().cont)+'</h3><button type="button" data-act="clearRecent">'+esc(t().clear)+'</button></div>';
+  h+=items.map(r=>'<button type="button" class="wg-recent" data-recent="'+esc(r)+'"><span class="pl">'+(kind==="hotel"?"🏨":"✈")+'</span><span>'+esc(r)+'</span></button>').join("");
+  if(recent.length>3)h+='<button type="button" class="wg-more" data-act="moreRecent">'+esc(showAllRecent?t().less:t().more)+'</button>';
+  return h+"</div>";
+}
+function renderFlights(){
+  const p=page("wgFlights"),L=t();
+  const from=codeOf($("fromIn").value),to=codeOf($("toIn").value);
+  const trav=parseInt($("travIn").value||"1",10);
+  let body="";
+  body+='<div class="wg-pills">'+[["oneway",L.oneway],["round",L.round],["multi",L.multi]].map(x=>'<button type="button" data-tt="'+x[0]+'" class="'+(tripType===x[0]?"on":"")+'">'+esc(x[1])+'</button>').join("")+"</div>";
+  if(tripType==="multi"){
+    body+=wgLegs.map((l,i)=>'<div class="wg-leg"><h4><span>'+esc(L.leg)+" "+(i+1)+'</span>'+(wgLegs.length>2?'<button type="button" data-delleg="'+i+'">'+esc(L.del)+" ✕</button>":"")+'</h4><div class="wg-card">'+
+      row(L.from,cityTxt(l.f),"legFrom"+i)+row(L.to,cityTxt(l.t),"legTo"+i)+row(L.dep,fmtDate(l.d||$("depIn").value),"legDate"+i)+"</div></div>").join("");
+    if(wgLegs.length<5)body+='<button type="button" class="wg-add" data-act="addLeg">'+esc(L.addFlight)+"</button>";
+  }else{
+    body+='<div class="wg-card">'+row(L.from,cityTxt(from),"from")+row(L.to,cityTxt(to),"to")+
+      '<button type="button" class="wg-swap" data-act="swap" aria-label="Swap">⇅</button></div>';
+    body+='<div class="wg-card" style="margin-top:12px"><div class="wg-split">'+row(L.dep,fmtDate($("depIn").value),"dep")+
+      (tripType==="round"?row(L.ret,fmtDate($("retIn").value),"ret"):row(L.ret,"—","dep"))+"</div></div>";
+  }
+  body+='<div class="wg-card" style="margin-top:12px">'+row(L.pass,trav+" "+(trav>1?L.adults:L.adult)+" · "+L.cabin[cabin],"pass")+"</div>";
+  body+='<button type="button" class="wg-search" data-act="search">'+esc(L.searchF)+"</button>";
+  body+=recentHTML("flight");
+  p.innerHTML='<div class="wg-in">'+head(L.flights)+body+"</div>";
+  wire(p,"flight");
+}
+function renderHotels(){
+  const p=page("wgHotels"),L=t();
+  const to=codeOf($("toIn").value);
+  const guests=parseInt($("travIn").value||"2",10),rooms=parseInt(($("roomsIn")||{}).value||"1",10);
+  let body='<button type="button" class="wg-banner" data-act="tonight"><span>🌙</span><span>'+esc(L.tonight)+'</span><span class="arr">›</span></button>';
+  body+='<div class="wg-card">'+row(L.dest,destTxt(to),"dest")+
+    '<div class="wg-split" style="border-top:1px solid rgba(255,255,255,.09)">'+row(L.cin,fmtDate($("depIn").value),"dep")+row(L.cout,fmtDate($("retIn").value),"ret")+"</div>"+
+    row(L.guests,guests+" "+(guests>1?L.guestsN:L.guest)+" "+L.inRoom+" "+rooms+" "+(rooms>1?L.rooms:L.room),"guests")+"</div>";
+  body+='<button type="button" class="wg-search" data-act="search">'+esc(L.searchH)+"</button>";
+  body+=recentHTML("hotel");
+  p.innerHTML='<div class="wg-in">'+head(L.hotels)+body+"</div>";
+  wire(p,"hotel");
+}
+function openWg(kind){
+  setMode(kind);
+  if(kind==="hotel"&&parseInt($("travIn").value||"1",10)<2)$("travIn").value="2";
+  buildHome();
+  (kind==="flight"?renderFlights:renderHotels)();
+  page(kind==="flight"?"wgFlights":"wgHotels").classList.add("open");
+  document.body.style.overflow="hidden";document.body.classList.add("wg-open");
+}
+function closeWg(){document.querySelectorAll(".wg-page").forEach(p=>p.classList.remove("open"));document.body.style.overflow="";document.body.classList.remove("wg-open")}
+function wire(p,kind){
+  p.querySelector("[data-close]").onclick=closeWg;
+  p.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{setTripType(b.dataset.tt);renderFlights()});
+  p.querySelectorAll("[data-delleg]").forEach(b=>b.onclick=()=>{wgLegs.splice(+b.dataset.delleg,1);renderFlights()});
+  p.querySelectorAll("[data-recent]").forEach(b=>b.onclick=()=>{closeWg();setTab("trips")});
+  p.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,kind));
+}
+function act(a,kind){
+  const L=t();
+  if(a==="swap"){swapCities();renderFlights();return}
+  if(a==="from")return pickCityFor($("fromIn"),L.selDep,()=>renderFlights());
+  if(a==="to")return pickCityFor($("toIn"),L.where,()=>renderFlights());
+  if(a==="dest")return pickCityFor($("toIn"),L.selDest,()=>renderHotels());
+  if(a.startsWith("legFrom")||a.startsWith("legTo")){
+    const i=+a.slice(-1),isFrom=a.startsWith("legFrom");
+    const tmp=document.createElement("input");tmp.value=cityTxt(isFrom?wgLegs[i].f:wgLegs[i].t);
+    return pickCityFor(tmp,isFrom?L.selDep:L.where,()=>{const c=findCity(tmp.value);if(c){if(isFrom)wgLegs[i].f=c.city;else wgLegs[i].t=c.city}renderFlights()});
+  }
+  if(a.startsWith("legDate")){const i=+a.slice(-1);return openCal("dep",(iso)=>{wgLegs[i].d=iso;renderFlights()},wgLegs[i].d||$("depIn").value,"")}
+  if(a==="addLeg"){const last=wgLegs[wgLegs.length-1];wgLegs.push({f:last.t,t:"KUL",d:""});renderFlights();return}
+  if(a==="dep")return openCal("dep",(iso,retIso)=>{$("depIn").value=iso;if(retIso)$("retIn").value=retIso;if(kind==="flight")renderFlights();else renderHotels()},$("depIn").value,$("retIn").value);
+  if(a==="ret")return openCal("ret",(depIso,iso)=>{if(depIso)$("depIn").value=depIso;$("retIn").value=iso;if(kind==="flight")renderFlights();else renderHotels()},$("depIn").value,$("retIn").value);
+  if(a==="pass")return openPass();
+  if(a==="guests")return openGuests();
+  if(a==="tonight"){const td=new Date(),tm=new Date();tm.setDate(tm.getDate()+1);$("depIn").value=localISO(td);$("retIn").value=localISO(tm);renderHotels();return}
+  if(a==="clearRecent"){recent=[];store.set("rihlati_recent",recent);kind==="flight"?renderFlights():renderHotels();return}
+  if(a==="moreRecent"){showAllRecent=!showAllRecent;kind==="flight"?renderFlights():renderHotels();return}
+  if(a==="search"){
+    if(kind==="flight"&&tripType==="multi"){
+      setMode("flight");setTripType("multi");
+      document.getElementById("legs").innerHTML="";legCount=0;
+      wgLegs.forEach((l,i)=>{addLeg(cityTxt(l.f),cityTxt(l.t));const legs=document.querySelectorAll(".leg");const el=legs[legs.length-1];if(el)el.querySelector(".leg-date").value=l.d||$("depIn").value});
+    }
+    closeWg();doSearch();return;
+  }
+}
+/* ---- city full-page picker (override) ---- */
+let wgPickCb=null,wgPickTitle="";
+function pickCityFor(input,title,cb){wgPickCb=cb;wgPickTitle=title;showCityAC(input)}
+window.showCityAC=function(input){
+  acEnsurePanel();acInput=input;
+  let top=acPanel.querySelector(".city-ac-top");
+  if(!top){top=document.createElement("div");top.className="city-ac-top";
+    top.innerHTML='<button type="button" class="wg-back" aria-label="Back">←</button><h2></h2>';
+    const panel=acPanel.querySelector(".city-ac-panel");panel.insertBefore(top,panel.firstChild);
+    top.querySelector(".wg-back").onclick=hideCityAC;}
+  top.querySelector("h2").textContent=wgPickTitle||(input.id==="fromIn"?t().selDep:input.id==="toIn"?(mode==="hotel"?t().selDest:t().where):t().selDest);
+  acSearch.placeholder=t().searchCity;
+  const exact=findCity(input.value);
+  acSearch.value=exact?"":input.value.trim();
+  acPanel.classList.add("open");document.body.style.overflow="hidden";
+  renderCityAC(acSearch.value);
+  setTimeout(()=>acSearch.focus(),40);
+};
+window.renderCityAC=function(q){
+  const L=t(),query=(q||"").trim();
+  let html="";
+  if(!query){
+    const rec=(store.get("rihlati_recent_cities",[])||[]).map(code=>allCities().find(c=>c.city===code)).filter(Boolean);
+    const pop=["NKC","DKR","CMN","CDG","DXB","JED","MED","IST","KUL","BKK","DPS","LHR","MAD","CAI","DOH","SIN"].map(code=>allCities().find(c=>c.city===code)).filter(Boolean);
+    acItems=rec.concat(pop.filter(c=>!rec.includes(c)));
+    if(rec.length)html+='<div class="city-ac-title">🕘 '+esc(L.recent)+"</div>"+rec.map(c=>rowCity(c)).join("");
+    html+='<div class="city-ac-title">⭐ '+esc(L.popular)+"</div>"+pop.filter(c=>!rec.includes(c)).map(c=>rowCity(c)).join("");
+  }else{
+    acItems=cityMatches(query);
+    html=acItems.length?acItems.map(c=>rowCity(c)).join(""):'<div class="ac-empty">'+esc(L.noCity)+"</div>";
+  }
+  acIndex=acItems.length?0:-1;
+  acPanel.querySelector(".city-ac-title").style.display="none";
+  acList.innerHTML=html;
+  acList.querySelectorAll("button[data-code]").forEach(b=>b.onclick=()=>{
+    const c=allCities().find(x=>x.city===b.dataset.code);if(c)pickCity(acInput,c)});
+};
+function rowCity(c){return '<button type="button" role="option" data-code="'+c.city+'"><span class="ac-plane">✈</span><span class="ac-main"><span class="ac-city">'+esc(cityName(c))+'</span><span class="ac-country">'+esc(countryName(c))+'</span></span><span class="ac-code">'+c.city+"</span></button>"}
+const _pickCity=pickCity;
+window.pickCity=function(input,c){
+  if(!input||!c)return;
+  let rec=store.get("rihlati_recent_cities",[])||[];
+  rec=[c.city].concat(rec.filter(x=>x!==c.city)).slice(0,6);store.set("rihlati_recent_cities",rec);
+  _pickCity(input,c);
+  if(!document.querySelector(".wg-page.open"))document.body.style.overflow="";
+  if(wgPickCb){const cb=wgPickCb;wgPickCb=null;cb()}
+};
+const _hideCityAC=hideCityAC;
+window.hideCityAC=function(){_hideCityAC();wgPickCb=null;if(!document.querySelector(".wg-page.open,.wg-sheet.open"))document.body.style.overflow=""};
+/* ---- calendar ---- */
+let calMode="dep",calCb=null,calDep="",calRet="";
+function sheet(id){let s=document.getElementById(id);if(!s){s=document.createElement("div");s.className="wg-sheet";s.id=id;document.body.appendChild(s)}return s}
+function openCal(which,cb,dep,ret){calMode=which;calCb=cb;calDep=dep||todayISO();calRet=ret||"";renderCalSheet();sheet("wgCal").classList.add("open")}
+function renderCalSheet(){
+  const L=t(),s=sheet("wgCal");
+  const loc=curLang==="fr"?"fr-FR":curLang==="en"?"en-GB":"ar";
+  const dow=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(loc,{weekday:"narrow"}));
+  let h='<div class="wg-in">'+head(L.selDate);
+  h+='<div class="wg-cal-tabs"><button type="button" data-cm="dep" class="'+(calMode==="dep"?"on":"")+'">'+esc(L.dep)+"<small>"+esc(fmtDate(calDep))+'</small></button>'+
+     '<button type="button" data-cm="ret" class="'+(calMode==="ret"?"on":"")+'">'+esc(mode==="hotel"?L.cout:L.ret)+"<small>"+esc(calRet?fmtDate(calRet):"—")+"</small></button></div>";
+  const now=new Date();now.setDate(1);
+  for(let m=0;m<6;m++){
+    const base=new Date(now.getFullYear(),now.getMonth()+m,1);
+    h+='<div class="wg-month"><h3>'+esc(base.toLocaleDateString(loc,{month:"long",year:"numeric"}))+'</h3><div class="wg-dow">'+dow.map(d=>"<span>"+esc(d)+"</span>").join("")+'</div><div class="wg-days">';
+    const first=(base.getDay()+6)%7,days=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();
+    for(let i=0;i<first;i++)h+="<span></span>";
+    for(let d=1;d<=days;d++){
+      const iso=localISO(new Date(base.getFullYear(),base.getMonth(),d));
+      const dis=iso<todayISO()||(calMode==="ret"&&iso<=calDep);
+      const sel=iso===calDep||iso===calRet;
+      const inr=calRet&&iso>calDep&&iso<calRet;
+      h+='<button type="button" data-day="'+iso+'" '+(dis?"disabled":"")+' class="'+(sel?"sel":inr?"inrange":"")+'">'+d+"</button>";
+    }
+    h+="</div></div>";
+  }
+  s.innerHTML=h+"</div>";
+  s.querySelector("[data-close]").onclick=()=>s.classList.remove("open");
+  s.querySelectorAll("[data-cm]").forEach(b=>b.onclick=()=>{calMode=b.dataset.cm;renderCalSheet()});
+  s.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{
+    const iso=b.dataset.day;
+    if(calMode==="dep"){calDep=iso;if(calRet&&calRet<=iso)calRet="";calMode="ret";renderCalSheet();
+      if(tripType==="oneway"&&mode==="flight"){s.classList.remove("open");if(calCb)calCb(calDep,calRet)}}
+    else{calRet=iso;s.classList.remove("open");if(calCb)calCb(calDep,calRet)}
+  });
+}
+/* ---- passengers / guests ---- */
+function openPass(){
+  const L=t(),s=sheet("wgPass");let n=parseInt($("travIn").value||"1",10);
+  const draw=()=>{s.innerHTML='<div class="wg-in">'+head(L.pass)+
+    '<div class="wg-step"><div class="tx"><b>'+esc(L.adults)+'</b><small>12+</small></div><div class="ctl"><button type="button" data-d="-1" '+(n<=1?"disabled":"")+'>−</button><span class="n">'+n+'</span><button type="button" data-d="1" '+(n>=6?"disabled":"")+'>+</button></div></div>'+
+    '<div class="wg-cabin">'+L.cabin.map((c,i)=>'<button type="button" data-cabin="'+i+'" class="'+(cabin===i?"on":"")+'">'+esc(c)+"</button>").join("")+"</div>"+
+    '<button type="button" class="wg-search" data-done>'+esc(L.done)+"</button></div>";
+    s.querySelector("[data-close]").onclick=()=>s.classList.remove("open");
+    s.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{n=Math.min(6,Math.max(1,n+ +b.dataset.d));draw()});
+    s.querySelectorAll("[data-cabin]").forEach(b=>b.onclick=()=>{cabin=+b.dataset.cabin;draw()});
+    s.querySelector("[data-done]").onclick=()=>{$("travIn").value=String(n);s.classList.remove("open");renderFlights()};
+  };
+  draw();s.classList.add("open");
+}
+function openGuests(){
+  const L=t(),s=sheet("wgPass");
+  let g=parseInt($("travIn").value||"2",10),r=parseInt(($("roomsIn")||{}).value||"1",10);
+  const draw=()=>{s.innerHTML='<div class="wg-in">'+head(L.guests)+
+    '<div class="wg-step"><div class="tx"><b>'+esc(L.guestsN)+'</b></div><div class="ctl"><button type="button" data-g="-1" '+(g<=1?"disabled":"")+'>−</button><span class="n">'+g+'</span><button type="button" data-g="1" '+(g>=6?"disabled":"")+'>+</button></div></div>'+
+    '<div class="wg-step"><div class="tx"><b>'+esc(L.rooms)+'</b></div><div class="ctl"><button type="button" data-r="-1" '+(r<=1?"disabled":"")+'>−</button><span class="n">'+r+'</span><button type="button" data-r="1" '+(r>=3?"disabled":"")+'>+</button></div></div>'+
+    '<button type="button" class="wg-search" data-done>'+esc(L.done)+"</button></div>";
+    s.querySelector("[data-close]").onclick=()=>s.classList.remove("open");
+    s.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{g=Math.min(6,Math.max(1,g+ +b.dataset.g));draw()});
+    s.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{r=Math.min(3,Math.max(1,r+ +b.dataset.r));draw()});
+    s.querySelector("[data-done]").onclick=()=>{$("travIn").value=String(g);if($("roomsIn"))$("roomsIn").value=String(r);s.classList.remove("open");renderHotels()};
+  };
+  draw();s.classList.add("open");
+}
+/* ---- language + init ---- */
+function wgRenderAll(){
+  buildHome();const L=t();
+  const f=document.querySelector("#wgOpenFlights"),h=document.querySelector("#wgOpenHotels");
+  if(f){f.querySelector("b").textContent=L.flights;f.querySelector("small").textContent=L.flightsSub}
+  if(h){h.querySelector("b").textContent=L.hotels;h.querySelector("small").textContent=L.hotelsSub}
+  if(document.getElementById("wgFlights")&&document.getElementById("wgFlights").classList.contains("open"))renderFlights();
+  if(document.getElementById("wgHotels")&&document.getElementById("wgHotels").classList.contains("open"))renderHotels();
+}
+const _applyLang=applyLang;
+window.applyLang=function(code){_applyLang(code);wgRenderAll()};
+buildHome();wgRenderAll();
+})();
+</script>
 </body>
 </html>
+
