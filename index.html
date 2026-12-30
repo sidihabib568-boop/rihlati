@@ -13,16 +13,16 @@ window.addEventListener("appinstalled",function(){window.__rihlatiInstallPrompt=
 </script>
 <!-- Travelpayouts White Label widget 26579 — official main code (module) -->
 <script data-noptimize="1" data-cfasync="false" data-wpfc-render="false">
-(function(){var script=document.createElement("script");script.async=1;script.type="module";script.src="https://tpwgts.com/wl_web/main.js?wl_id=26579";document.head.appendChild(script);var _c="MRU",_l="ar";try{_c=JSON.parse(localStorage.getItem("rihlati_currency_v45")||'"MRU"');_l=JSON.parse(localStorage.getItem("rihlati_lang")||'"ar"')}catch(e){}
+(function(){var script=document.createElement("script");script.async=1;script.type="module";script.src="https://tpwgts.com/wl_web/main.js?wl_id=26579";document.head.appendChild(script);var _c="USD",_l="ar";try{_c=JSON.parse(localStorage.getItem("rihlati_currency_v46")||'"USD"');_l=JSON.parse(localStorage.getItem("rihlati_lang")||'"ar"')}catch(e){}
 window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidihabib568-boop.github.io/rihlati/",currency:(_c==="EUR"?"eur":"usd") /* MRU not in White Label currency list: widget falls back to USD, honest MRU note shown */,language:(_l==="fr"?"fr":_l==="en"?"en":"ar")};})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رحلتي — قارن واحجز | Rihlati</title>
-<meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالأوقية MRU أولًا، مع روابط حجز حقيقية عند شركائنا.">
+<meta name="description" content="رحلتي — قارن الطيران والفنادق بالعربية، بالدولار USD أولًا للعالم، ومعادل تقريبي بالأوقية، مع روابط حجز حقيقية عند شركائنا.">
 <meta name="theme-color" content="#0a1f44">
-<meta name="rihlati-version" content="audit3-v45-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=audit3-v45-20261230">
+<meta name="rihlati-version" content="audit3-v46-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=audit3-v46-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -603,10 +603,10 @@ body{padding-bottom:150px}
   <div class="logo"><span class="mark">✈</span><span class="word">رحلتي</span></div>
   <div class="hsp"></div>
   <select id="langSel" aria-label="Language / اللغة"></select>
-  <select id="curSel" aria-label="اختر العملة: أوقية أو دولار أو يورو" title="العملة">
-    <option value="MRU" selected>MRU أوقية</option>
-    <option value="USD">USD دولار $</option>
+  <select id="curSel" aria-label="اختر العملة: دولار أو يورو أو أوقية" title="العملة">
+    <option value="USD" selected>USD دولار $</option>
     <option value="EUR">EUR يورو €</option>
+    <option value="MRU">MRU أوقية</option>
   </select>
 </header>
 
@@ -675,7 +675,7 @@ body{padding-bottom:150px}
 
       <datalist id="cityList"></datalist>
       <button class="btn" id="searchBtn" onclick="doSearch()">🔍 <span data-i18n="search">ابحث وقارن</span></button>
-      <small class="note">الأسعار تظهر هنا داخل «رحلتي» أولًا، ثم تختار الشركة وتكمل الحجز عندها. العملة الافتراضية الأولى: <b>الأوقية MRU</b>، ويمكنك التبديل من الأعلى إلى <b>الدولار USD $</b> أو <b>اليورو EUR €</b> فتتحول أسعار «رحلتي» فورًا؛ أسعار الشريك قد تظهر بالدولار مع معادل تقريبي بالأوقية.</small>
+      <small class="note">الأسعار تظهر هنا داخل «رحلتي» أولًا، ثم تختار الشركة وتكمل الحجز عندها. العملة الافتراضية الأولى للعالم: <b>الدولار USD $</b>، ويمكنك التبديل من الأعلى إلى <b>اليورو EUR €</b> أو <b>الأوقية MRU</b> (معادل تقريبي ثانوي) فتتحول أسعار «رحلتي» فورًا.</small>
     </section>
 
     <!-- cheapest 14 days -->
@@ -698,16 +698,16 @@ body{padding-bottom:150px}
       <div class="svc" onclick="openService('tickets')" style="cursor:pointer"><div class="ic">🎟️</div><h3>تذاكر المعالم</h3><p>تذاكر متاحف ومعالم عند شريكنا Tiqets.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('tickets')">احجز تذكرة ←</button></div>
       <div class="svc" onclick="openService('umrah')" style="cursor:pointer"><div class="ic">🕋</div><h3>العمرة</h3><p>رحلات إلى جدة والمدينة المنورة للعمرة عند شركائنا.</p><span class="badge real">بحث حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('umrah')">كل شركاء العمرة ←</button></div>
       <div class="svc" onclick="openService('evisa')" style="cursor:pointer"><div class="ic">🛂</div><h3>التأشيرة الإلكترونية eVisa</h3><p>بوابات حكومية رسمية لدول آسيا وأوروبا.</p><span class="badge real">بوابات رسمية</span><button class="btn small" onclick="event.stopPropagation();openService('evisa')">اختر الدولة ←</button></div>
-      <div class="svc" onclick="openService('car')" style="cursor:pointer"><div class="ic">🚗</div><h3>تأجير سيارة</h3><p>أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('car')">ابحث عند Klook ←</button></div>
+      <div class="svc" onclick="openService('car')" style="cursor:pointer"><div class="ic">🚗</div><h3>نقل وخدمات الوجهة</h3><p>لا شريك تأجير سيارات مقبول بعد — هذا نقل وخدمات عند Klook، ليس تأجير سيارة.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('car')">ابحث عند Klook ←</button></div>
       <div class="svc" onclick="openService('esim')" style="cursor:pointer"><div class="ic">📶</div><h3>شريحة eSIM</h3><p>إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.</p><span class="badge real">شريك حقيقي</span><button class="btn small" onclick="event.stopPropagation();openService('esim')">اشترِ eSIM ←</button></div>
     </div>
 
     <!-- currency converter -->
     <section class="card">
       <h2 style="margin-top:0">💱 محوّل العملات <span class="badge real">أسعار صرف حقيقية</span></h2>
-      <p class="sub">الأوقية MRU أولًا دائمًا. أسعار صرف حقيقية تُحدَّث يوميًا.</p>
+      <p class="sub">الدولار USD أولًا للعالم، والمعادل بالأوقية MRU ثانوي. أسعار صرف حقيقية تُحدَّث يوميًا.</p>
       <div class="grid3">
-        <label class="f">المبلغ<input type="number" id="convAmt" value="10000" min="0" oninput="convert()"></label>
+        <label class="f">المبلغ<input type="number" id="convAmt" value="100" min="0" oninput="convert()"></label>
         <label class="f">من<select id="convFrom" onchange="convert()"></select></label>
         <label class="f">إلى<select id="convTo" onchange="convert()"></select></label><button class="swap" type="button" onclick="swapConv()" title="تبديل العملتين" aria-label="تبديل العملتين">⇄</button>
       </div>
@@ -735,7 +735,7 @@ body{padding-bottom:150px}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="audit3-v45-20261230">
+<main id="page-results" class="tab-page" data-version="audit3-v46-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -752,7 +752,7 @@ body{padding-bottom:150px}
       <button class="rp-switch" id="rpAlertSwitch" onclick="rpAlert()" aria-label="تنبيهات الأسعار"></button>
     </div>
     <div id="rpCalendarWrap"></div>
-    <h2 class="rp-sec">الفنادق والسيارات عند الشركاء</h2>
+    <h2 class="rp-sec">الفنادق والنقل عند الشركاء</h2>
     <div id="rpHotels"></div>
     <div id="rpCars"></div>
     <p class="rp-note">كل الأسعار المعروضة هنا من الشريك مباشرة، والسعر النهائي وتأكيد الحجز والدفع عند موقع الحجز الذي تختاره. روابط الشركاء بعلامة «رحلتي» قد تمنحنا عمولة دون تكلفة إضافية عليك.</p>
@@ -761,7 +761,7 @@ body{padding-bottom:150px}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="audit3-v45-20261230">
+<main id="page-service" class="tab-page" data-version="audit3-v46-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -773,7 +773,7 @@ body{padding-bottom:150px}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="audit3-v45-20261230">
+<main id="page-explore" class="tab-page" data-version="audit3-v46-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -822,7 +822,7 @@ body{padding-bottom:150px}
     <div id="partnersOffers"></div>
     <div class="plus">
       <h3>⭐ رحلتي Plus <span class="badge">قريبًا</span></h3>
-      <div class="amt">≈ <span class="plusMruNum">205</span> أوقية <small style="font-size:16px">/ شهر — قريبًا ($5)</small></div>
+      <div class="amt">$5 <small style="font-size:16px">/ شهر — قريبًا (≈ <span class="plusMruNum">205</span> أوقية)</small></div>
       <ul><li>تنبيهات أسعار فورية غير محدودة</li><li>أرخص ١٤ يومًا لكل وجهاتك المفضلة</li><li>دعم عربي أولوية</li></ul>
       <button class="btn" onclick="demoMsg('اشتراك رحلتي Plus ($5)')">Plus قريبًا</button>
       <small class="note" style="color:#dbe6ff">سنعلن إطلاق Plus هنا قريبًا.</small>
@@ -848,7 +848,7 @@ body{padding-bottom:150px}
 
     <div class="plus">
       <h3>⭐ رحلتي Plus <span class="badge">قريبًا</span></h3>
-      <div class="amt">≈ <span class="plusMruNum">205</span> أوقية <small style="font-size:16px">/ شهر — قريبًا ($5)</small></div>
+      <div class="amt">$5 <small style="font-size:16px">/ شهر — قريبًا (≈ <span class="plusMruNum">205</span> أوقية)</small></div>
       <ul><li>تنبيهات أسعار فورية</li><li>مقارنات موسّعة وخطة رحلة ذكية</li><li>دعم عربي أولوية</li></ul>
       <button class="btn" onclick="demoMsg('اشتراك رحلتي Plus ($5)')">Plus قريبًا</button>
     </div>
@@ -857,7 +857,7 @@ body{padding-bottom:150px}
       <h2 style="margin-top:0">⚙️ الإعدادات</h2>
       <div class="grid2">
         <label class="f">اللغة<select id="langSel2"></select></label>
-        <label class="f">العملة — أوقية / دولار / يورو<select id="curSel2"></select></label>
+        <label class="f">العملة — دولار / يورو / أوقية<select id="curSel2"></select></label>
       </div>
       <button class="btn navy" onclick="promptInstall()">📱 تثبيت التطبيق على الهاتف</button>
       <small class="note" id="iosSteps2" hidden></small><small class="note" id="installStatus2" role="status" aria-live="polite"></small>
@@ -894,10 +894,10 @@ body{padding-bottom:150px}
 <footer>
   <div class="logo">✈ رحلتي</div>
   رحلتي — قارن واحجز · أسعار حقيقية حية عند شركائنا<br>
-  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU
+  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="audit3-v45-20261230">
+<nav class="tabs" id="tabBar" data-version="audit3-v46-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1011,9 +1011,9 @@ const CITIES=[
 ];
 /* ================= Data: 3 working languages (ar/fr/en) ================= */
 const I18N=[
-{lang:"ar",label:"العربية",dir:"rtl",hero:"قارن",gold:"الطيران",sub:"ابحث الآن: أسعار حقيقية مباشرة عند شركائنا، و99 مدينة، والأوقية MRU أولًا.",search:"ابحث وقارن",from:"من",to:"إلى",dep:"تاريخ الذهاب",ret:"تاريخ العودة",trav:"المسافرون",flights:"طيران",hotels:"فنادق",home:"الرئيسية",explore:"استكشف",trips:"رحلاتي",offers:"العروض",account:"الحساب"},
-{lang:"en",label:"English",dir:"ltr",hero:"Compare flights & hotels",gold:"worldwide",sub:"99 cities, MRU first. Live real prices and booking with our trusted partners.",search:"Search & compare",from:"From",to:"To",dep:"Departure",ret:"Return",trav:"Travellers",flights:"Flights",hotels:"Hotels",home:"Home",explore:"Explore",trips:"My Trips",offers:"Offers",account:"Account"},
-{lang:"fr",label:"Français",dir:"ltr",hero:"Comparez vols et hôtels",gold:"partout",sub:"99 villes, MRU en premier. Prix réels et réservation chez nos partenaires.",search:"Rechercher",from:"De",to:"À",dep:"Départ",ret:"Retour",trav:"Voyageurs",flights:"Vols",hotels:"Hôtels",home:"Accueil",explore:"Explorer",trips:"Mes voyages",offers:"Offres",account:"Compte"},
+{lang:"ar",label:"العربية",dir:"rtl",hero:"قارن",gold:"الطيران",sub:"ابحث الآن: أسعار حقيقية مباشرة عند شركائنا، و99 مدينة، والدولار USD أولًا للعالم.",search:"ابحث وقارن",from:"من",to:"إلى",dep:"تاريخ الذهاب",ret:"تاريخ العودة",trav:"المسافرون",flights:"طيران",hotels:"فنادق",home:"الرئيسية",explore:"استكشف",trips:"رحلاتي",offers:"العروض",account:"الحساب"},
+{lang:"en",label:"English",dir:"ltr",hero:"Compare flights & hotels",gold:"worldwide",sub:"99 cities, USD first for the world. Live real prices and booking with our trusted partners.",search:"Search & compare",from:"From",to:"To",dep:"Departure",ret:"Return",trav:"Travellers",flights:"Flights",hotels:"Hotels",home:"Home",explore:"Explore",trips:"My Trips",offers:"Offers",account:"Account"},
+{lang:"fr",label:"Français",dir:"ltr",hero:"Comparez vols et hôtels",gold:"partout",sub:"99 villes, USD en premier pour le monde. Prix réels et réservation chez nos partenaires.",search:"Rechercher",from:"De",to:"À",dep:"Départ",ret:"Retour",trav:"Voyageurs",flights:"Vols",hotels:"Hôtels",home:"Accueil",explore:"Explorer",trips:"Mes voyages",offers:"Offres",account:"Compte"},
 ];
 /* Asia photo cards (14) */
 const HERO_IMG="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=900&auto=format&fit=crop";
@@ -1042,9 +1042,9 @@ const PARTNERS=[
 ];
 /* Exchange rates: 1 unit = X MRU, refreshed live */
 const RATES={MRU:1,USD:40,EUR:43,GBP:51,SAR:10.7,AED:10.9,MAD:4,TRY:1.2,CNY:5.5,JPY:0.26};
-const CUR_ORDER=["MRU","USD","EUR","GBP","SAR","AED","MAD","TRY","CNY","JPY"];
-const MAIN_CURRENCIES=["MRU","USD","EUR"];
-const CUR_LABELS={MRU:"MRU أوقية",USD:"USD دولار $",EUR:"EUR يورو €"};
+const CUR_ORDER=["USD","EUR","MRU","GBP","SAR","AED","MAD","TRY","CNY","JPY"];
+const MAIN_CURRENCIES=["USD","EUR","MRU"];
+const CUR_LABELS={USD:"USD دولار $",EUR:"EUR يورو €",MRU:"MRU أوقية"};
 
 /* ================= State + storage ================= */
 const $=id=>document.getElementById(id);
@@ -1053,7 +1053,7 @@ const store={
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
 let curLang=store.get("rihlati_lang","ar"); if(!["ar","fr","en"].includes(curLang))curLang="ar";
-let curCur=store.get("rihlati_currency_v45","MRU"); if(!MAIN_CURRENCIES.includes(curCur))curCur="MRU";
+let curCur=store.get("rihlati_currency_v46","USD"); if(!MAIN_CURRENCIES.includes(curCur))curCur="USD";
 let mode="flight", tripType="round", results=[], compareSel=[];
 const __arr=v=>Array.isArray(v)?v:[];
 let favs=__arr(store.get("rihlati_favs",[])).filter(f=>f&&f.id&&f.title);
@@ -1094,12 +1094,12 @@ function buildLangSelectors(){
   $("curSel").onchange=e=>applyCurrency(e.target.value);
   $("curSel2").onchange=e=>applyCurrency(e.target.value);
   $("convFrom").innerHTML=curOpts; $("convTo").innerHTML=curOpts;
-  $("convFrom").value="MRU"; $("convTo").value="USD";
+  $("convFrom").value="USD"; $("convTo").value="MRU";
 }
 
-const FR_MAP={"وجهات آسيا المحبوبة":"Destinations d'Asie préférées","خدمات رحلتك":"Services de voyage","محوّل العملات":"Convertisseur","وجهات قريبة من نواكشوط":"Destinations proches de Nouakchott","احجز فعليًا عند شركائنا":"Réservez chez nos partenaires","رحلاتي":"Mes voyages","المفضلة":"Favoris","تنبيهات الأسعار":"Alertes de prix","بحثك الأخير":"Recherches récentes","خطط رحلتك يومًا بيوم":"Planifiez jour par jour","المقارنة (حتى ٣)":"Comparaison (max 3)","العروض":"Offres","حسابي":"Mon compte","الدفع عند الحجز":"Paiement à la réservation","الإعدادات":"Paramètres","اللغة":"Langue","تثبيت التطبيق على الهاتف":"Installer l'application","المساعدة والتواصل":"Aide et contact","الخصوصية":"Confidentialité","الشروط":"Conditions","ابحث وقارن":"Rechercher","طيران":"Vols","فنادق":"Hôtels","المسافرون":"Voyageurs","الغرف":"Chambres","النجوم":"Étoiles","أنشطة وجولات":"Activités et excursions","تذاكر المعالم":"Billets d'attractions","العمرة":"Omra","التأشيرة الإلكترونية eVisa":"Visa électronique eVisa","تأجير سيارة":"Location de voiture","شريحة eSIM":"Carte eSIM","احجز نشاطًا ←":"Réserver une activité ←","احجز تذكرة ←":"Réserver un billet ←","كل شركاء العمرة ←":"Tous les partenaires Omra ←","اختر الدولة ←":"Choisir le pays ←","ابحث عند Klook ←":"Chercher sur Klook ←","اشترِ eSIM ←":"Acheter une eSIM ←","شريك حقيقي":"Partenaire réel","بحث حقيقي":"Recherche réelle","بوابات رسمية":"Portails officiels","خدمات حقيقية عند شركائنا — احجز الآن.":"Services réels chez nos partenaires — réservez maintenant.","محوّل العملات":"Convertisseur de devises","أسعار صرف حقيقية":"Taux de change réels","المبلغ":"Montant","من":"De","إلى":"À","اختر يوم السفر":"Choisissez le jour de voyage","وجهات قريبة من نواكشوط":"Destinations proches de Nouakchott","احجز فعليًا عند شركائنا":"Réservez chez nos partenaires","العروض":"Offres","حسابي":"Mon compte","الإعدادات":"Paramètres","اللغة":"Langue","← رجوع":"← Retour","نتائج البحث":"Résultats de recherche","أسعار حقيقية من الشريك — أولًا":"Prix réels du partenaire — d'abord","الفنادق والسيارات عند الشركاء":"Hôtels et voitures chez les partenaires","ذهاب وعودة":"Aller-retour","ذهاب فقط":"Aller simple","رحلات متعددة المدن":"Multi-villes","الغرف":"Chambres","النجوم":"Étoiles","بحثك الأخير":"Recherches récentes","المساعدة والتواصل":"Aide et contact","الخصوصية":"Confidentialité","الشروط":"Conditions","وجهات":"Destinations","آسيا":"Asie","المحبوبة":"préférées","ابحث عن السعر الحقيقي":"Prix réel","من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا.":"De Kuala Lumpur à Tokyo — touchez une destination pour chercher.","جولات وأنشطة في آسيا والعالم عند شريكنا Klook.":"Excursions et activités en Asie et dans le monde chez Klook.","تذاكر متاحف ومعالم عند شريكنا Tiqets.":"Billets de musées et attractions chez Tiqets.","رحلات إلى جدة والمدينة المنورة للعمرة عند شركائنا.":"Vols vers Djeddah et Médine pour la Omra chez nos partenaires.","بوابات حكومية رسمية لدول آسيا وأوروبا.":"Portails officiels des pays d'Asie et d'Europe.","أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.":"Activités, transferts et services chez Klook.","إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.":"Internet dès l'arrivée sans changer de SIM.","الأوقية MRU أولًا دائمًا. أسعار صرف حقيقية تُحدَّث يوميًا.":"MRU en premier. Taux réels mis à jour chaque jour.","اضغط أي وجهة لبدء البحث الحقيقي إليها.":"Touchez une destination pour chercher le prix réel.","ابحث الآن ✈":"Chercher ✈","عروض شركائنا الحقيقية — احجز الآن.":"Offres réelles de nos partenaires — réservez.","قريبًا":"Bientôt","تنبيهات أسعار فورية غير محدودة":"Alertes de prix instantanées illimitées","دعم عربي أولوية":"Support prioritaire","الحجز والدفع الحقيقيان عند شركائنا — ببطاقتك وبأمان.":"Réservation et paiement chez nos partenaires, en sécurité.","عند الشركاء":"Chez les partenaires","تجريبي / قريبًا":"Bêta / bientôt","للمسافرين من أوروبا والخليج والعالم.":"Pour les voyageurs d'Europe, du Golfe et du monde.","حجز آمن":"Réservation sécurisée","الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.":"Paiement sur la page sécurisée du partenaire, confirmation directe.","العملة — أوقية / دولار / يورو":"Devise — MRU / USD / EUR","بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي خادم.":"Favoris, alertes et plan restent sur votre appareil uniquement.","رحلتي — قارن واحجز · أسعار حقيقية حية عند شركائنا":"Rihlati — Comparez et réservez · Prix réels chez nos partenaires","روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU":"Liens partenaires : commission possible sans coût pour vous · Devise par défaut : MRU","استكشف":"Explorer","ابحث عن مدينة":"Chercher une ville","المفضلة والتنبيهات والبحث الأخير وخطة رحلتك — محفوظة على جهازك (localStorage).":"Favoris, alertes, recherches et plan — sur votre appareil.","الوجهة":"Destination","＋ أنشئ تنبيه سعر":"＋ Créer une alerte","التنبيهات محفوظة على جهازك.":"Alertes sur votre appareil.","أضف عنصرًا لخطتك":"Ajouter au plan","اليوم":"Jour","＋ أضف إلى الخطة":"＋ Ajouter au plan","ثبّت تطبيق «رحلتي» على هاتفك بضغطة واحدة — يفتح مثل تطبيق حقيقي، بلا متجر تطبيقات.":"Installez Rihlati en un toucher, comme une vraie application.","📱 تثبيت التطبيق الآن":"📱 Installer maintenant","لم يظهر التثبيت؟":"L'installation ne s'affiche pas ?","نسخ رابط التطبيق":"Copier le lien","اختر يوم السفر":"Choisissez le jour","بحث حقيقي":"Recherche réelle","اضغط أي يوم لتثبيته، ثم ابحث لترى الأسعار هنا داخل «رحلتي» أولًا.":"Touchez un jour, puis cherchez les prix ici d'abord.","روابط حقيقية":"Liens réels","افتح عند الشريك ↗":"Ouvrir chez le partenaire ↗","شريك حقيقي":"Partenaire réel"};
+const FR_MAP={"وجهات آسيا المحبوبة":"Destinations d'Asie préférées","خدمات رحلتك":"Services de voyage","محوّل العملات":"Convertisseur","وجهات قريبة من نواكشوط":"Destinations proches de Nouakchott","احجز فعليًا عند شركائنا":"Réservez chez nos partenaires","رحلاتي":"Mes voyages","المفضلة":"Favoris","تنبيهات الأسعار":"Alertes de prix","بحثك الأخير":"Recherches récentes","خطط رحلتك يومًا بيوم":"Planifiez jour par jour","المقارنة (حتى ٣)":"Comparaison (max 3)","العروض":"Offres","حسابي":"Mon compte","الدفع عند الحجز":"Paiement à la réservation","الإعدادات":"Paramètres","اللغة":"Langue","تثبيت التطبيق على الهاتف":"Installer l'application","المساعدة والتواصل":"Aide et contact","الخصوصية":"Confidentialité","الشروط":"Conditions","ابحث وقارن":"Rechercher","طيران":"Vols","فنادق":"Hôtels","المسافرون":"Voyageurs","الغرف":"Chambres","النجوم":"Étoiles","أنشطة وجولات":"Activités et excursions","تذاكر المعالم":"Billets d'attractions","العمرة":"Omra","التأشيرة الإلكترونية eVisa":"Visa électronique eVisa","نقل وخدمات الوجهة":"Transferts et services","شريحة eSIM":"Carte eSIM","احجز نشاطًا ←":"Réserver une activité ←","احجز تذكرة ←":"Réserver un billet ←","كل شركاء العمرة ←":"Tous les partenaires Omra ←","اختر الدولة ←":"Choisir le pays ←","ابحث عند Klook ←":"Chercher sur Klook ←","اشترِ eSIM ←":"Acheter une eSIM ←","شريك حقيقي":"Partenaire réel","بحث حقيقي":"Recherche réelle","بوابات رسمية":"Portails officiels","خدمات حقيقية عند شركائنا — احجز الآن.":"Services réels chez nos partenaires — réservez maintenant.","محوّل العملات":"Convertisseur de devises","أسعار صرف حقيقية":"Taux de change réels","المبلغ":"Montant","من":"De","إلى":"À","اختر يوم السفر":"Choisissez le jour de voyage","وجهات قريبة من نواكشوط":"Destinations proches de Nouakchott","احجز فعليًا عند شركائنا":"Réservez chez nos partenaires","العروض":"Offres","حسابي":"Mon compte","الإعدادات":"Paramètres","اللغة":"Langue","← رجوع":"← Retour","نتائج البحث":"Résultats de recherche","أسعار حقيقية من الشريك — أولًا":"Prix réels du partenaire — d'abord","الفنادق والنقل عند الشركاء":"Hôtels et transferts chez les partenaires","ذهاب وعودة":"Aller-retour","ذهاب فقط":"Aller simple","رحلات متعددة المدن":"Multi-villes","الغرف":"Chambres","النجوم":"Étoiles","بحثك الأخير":"Recherches récentes","المساعدة والتواصل":"Aide et contact","الخصوصية":"Confidentialité","الشروط":"Conditions","وجهات":"Destinations","آسيا":"Asie","المحبوبة":"préférées","ابحث عن السعر الحقيقي":"Prix réel","من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا.":"De Kuala Lumpur à Tokyo — touchez une destination pour chercher.","جولات وأنشطة في آسيا والعالم عند شريكنا Klook.":"Excursions et activités en Asie et dans le monde chez Klook.","تذاكر متاحف ومعالم عند شريكنا Tiqets.":"Billets de musées et attractions chez Tiqets.","رحلات إلى جدة والمدينة المنورة للعمرة عند شركائنا.":"Vols vers Djeddah et Médine pour la Omra chez nos partenaires.","بوابات حكومية رسمية لدول آسيا وأوروبا.":"Portails officiels des pays d'Asie et d'Europe.","أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.":"Activités, transferts et services chez Klook.","إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.":"Internet dès l'arrivée sans changer de SIM.","الدولار USD أولًا للعالم، والمعادل بالأوقية MRU ثانوي. أسعار صرف حقيقية تُحدَّث يوميًا.":"USD en premier pour le monde, équivalent MRU secondaire. Taux réels quotidiens.","اضغط أي وجهة لبدء البحث الحقيقي إليها.":"Touchez une destination pour chercher le prix réel.","ابحث الآن ✈":"Chercher ✈","عروض شركائنا الحقيقية — احجز الآن.":"Offres réelles de nos partenaires — réservez.","قريبًا":"Bientôt","تنبيهات أسعار فورية غير محدودة":"Alertes de prix instantanées illimitées","دعم عربي أولوية":"Support prioritaire","الحجز والدفع الحقيقيان عند شركائنا — ببطاقتك وبأمان.":"Réservation et paiement chez nos partenaires, en sécurité.","عند الشركاء":"Chez les partenaires","تجريبي / قريبًا":"Bêta / bientôt","للمسافرين من أوروبا والخليج والعالم.":"Pour les voyageurs d'Europe, du Golfe et du monde.","حجز آمن":"Réservation sécurisée","الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.":"Paiement sur la page sécurisée du partenaire, confirmation directe.","العملة — دولار / يورو / أوقية":"Devise — USD / EUR / MRU","بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي خادم.":"Favoris, alertes et plan restent sur votre appareil uniquement.","رحلتي — قارن واحجز · أسعار حقيقية حية عند شركائنا":"Rihlati — Comparez et réservez · Prix réels chez nos partenaires","روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD":"Liens partenaires : commission possible sans coût pour vous · Devise par défaut : USD","استكشف":"Explorer","ابحث عن مدينة":"Chercher une ville","المفضلة والتنبيهات والبحث الأخير وخطة رحلتك — محفوظة على جهازك (localStorage).":"Favoris, alertes, recherches et plan — sur votre appareil.","الوجهة":"Destination","＋ أنشئ تنبيه سعر":"＋ Créer une alerte","التنبيهات محفوظة على جهازك.":"Alertes sur votre appareil.","أضف عنصرًا لخطتك":"Ajouter au plan","اليوم":"Jour","＋ أضف إلى الخطة":"＋ Ajouter au plan","ثبّت تطبيق «رحلتي» على هاتفك بضغطة واحدة — يفتح مثل تطبيق حقيقي، بلا متجر تطبيقات.":"Installez Rihlati en un toucher, comme une vraie application.","📱 تثبيت التطبيق الآن":"📱 Installer maintenant","لم يظهر التثبيت؟":"L'installation ne s'affiche pas ?","نسخ رابط التطبيق":"Copier le lien","اختر يوم السفر":"Choisissez le jour","بحث حقيقي":"Recherche réelle","اضغط أي يوم لتثبيته، ثم ابحث لترى الأسعار هنا داخل «رحلتي» أولًا.":"Touchez un jour, puis cherchez les prix ici d'abord.","روابط حقيقية":"Liens réels","افتح عند الشريك ↗":"Ouvrir chez le partenaire ↗","شريك حقيقي":"Partenaire réel"};
 
-const EN_MAP={"وجهات آسيا المحبوبة":"Favourite Asia destinations","خدمات رحلتك":"Trip services","محوّل العملات":"Currency converter","وجهات قريبة من نواكشوط":"Destinations near Nouakchott","احجز فعليًا عند شركائنا":"Book with our partners","رحلاتي":"My Trips","المفضلة":"Favourites","تنبيهات الأسعار":"Price alerts","بحثك الأخير":"Recent searches","خطط رحلتك يومًا بيوم":"Plan day by day","المقارنة (حتى ٣)":"Compare (max 3)","العروض":"Offers","حسابي":"My account","الدفع عند الحجز":"Pay when booking","الإعدادات":"Settings","اللغة":"Language","تثبيت التطبيق على الهاتف":"Install the app","المساعدة والتواصل":"Help & contact","الخصوصية":"Privacy","الشروط":"Terms","أنشطة وجولات":"Activities & tours","تذاكر المعالم":"Attraction tickets","العمرة":"Umrah","التأشيرة الإلكترونية eVisa":"eVisa","تأجير سيارة":"Car rental","شريحة eSIM":"eSIM","احجز نشاطًا ←":"Book an activity ←","احجز تذكرة ←":"Book a ticket ←","كل شركاء العمرة ←":"All Umrah partners ←","اختر الدولة ←":"Choose country ←","ابحث عند Klook ←":"Search on Klook ←","اشترِ eSIM ←":"Buy eSIM ←","شريك حقيقي":"Real partner","بحث حقيقي":"Real search","بوابات رسمية":"Official portals","خدمات حقيقية عند شركائنا — احجز الآن.":"Real services with our partners — book now.","أسعار صرف حقيقية":"Real exchange rates","المبلغ":"Amount","من":"From","إلى":"To","اختر يوم السفر":"Choose travel day","← رجوع":"← Back","نتائج البحث":"Search results","أسعار حقيقية من الشريك — أولًا":"Real partner prices — first","الفنادق والسيارات عند الشركاء":"Hotels & cars with partners","ذهاب وعودة":"Round trip","ذهاب فقط":"One way","رحلات متعددة المدن":"Multi-city","الغرف":"Rooms","النجوم":"Stars","ابحث عن السعر الحقيقي":"Real price","من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا.":"From Kuala Lumpur to Tokyo — tap a destination to search.","جولات وأنشطة في آسيا والعالم عند شريكنا Klook.":"Tours and activities in Asia and worldwide with Klook.","تذاكر متاحف ومعالم عند شريكنا Tiqets.":"Museum and attraction tickets with Tiqets.","رحلات إلى جدة والمدينة المنورة للعمرة عند شركائنا.":"Flights to Jeddah and Madinah for Umrah with our partners.","بوابات حكومية رسمية لدول آسيا وأوروبا.":"Official government portals for Asia and Europe.","أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.":"Activities, transfers and destination services with Klook.","إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.":"Instant internet on arrival without swapping your SIM.","الأوقية MRU أولًا دائمًا. أسعار صرف حقيقية تُحدَّث يوميًا.":"MRU first, always. Real rates updated daily.","اضغط أي وجهة لبدء البحث الحقيقي إليها.":"Tap a destination to start a real search.","ابحث الآن ✈":"Search ✈","عروض شركائنا الحقيقية — احجز الآن.":"Real partner offers — book now.","قريبًا":"Coming soon","تنبيهات أسعار فورية غير محدودة":"Unlimited instant price alerts","دعم عربي أولوية":"Priority Arabic support","الحجز والدفع الحقيقيان عند شركائنا — ببطاقتك وبأمان.":"Real booking and payment with our partners, securely.","عند الشركاء":"With partners","تجريبي / قريبًا":"Beta / coming soon","للمسافرين من أوروبا والخليج والعالم.":"For travellers from Europe, the Gulf and worldwide.","حجز آمن":"Secure booking","الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.":"Payment on the partner's secure page; confirmation comes from them.","العملة — أوقية / دولار / يورو":"Currency — MRU / USD / EUR","بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي خادم.":"Favourites, alerts and plan stay on your device only.","رحلتي — قارن واحجز · أسعار حقيقية حية عند شركائنا":"Rihlati — Compare and book · Live real partner prices","روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الأوقية MRU":"Partner links may earn us commission at no extra cost · Default currency: MRU","استكشف":"Explore","ابحث عن مدينة":"Search a city","المفضلة والتنبيهات والبحث الأخير وخطة رحلتك — محفوظة على جهازك (localStorage).":"Favourites, alerts, recent searches and plan — on your device.","الوجهة":"Destination","＋ أنشئ تنبيه سعر":"＋ Create price alert","التنبيهات محفوظة على جهازك.":"Alerts are saved on your device.","أضف عنصرًا لخطتك":"Add to your plan","اليوم":"Day","＋ أضف إلى الخطة":"＋ Add to plan","ثبّت تطبيق «رحلتي» على هاتفك بضغطة واحدة — يفتح مثل تطبيق حقيقي، بلا متجر تطبيقات.":"Install Rihlati in one tap, like a real app.","📱 تثبيت التطبيق الآن":"📱 Install now","لم يظهر التثبيت؟":"Install not showing?","نسخ رابط التطبيق":"Copy app link","اضغط أي يوم لتثبيته، ثم ابحث لترى الأسعار هنا داخل «رحلتي» أولًا.":"Tap a day, then search to see prices here first.","روابط حقيقية":"Real links","افتح عند الشريك ↗":"Open at partner ↗"};
+const EN_MAP={"وجهات آسيا المحبوبة":"Favourite Asia destinations","خدمات رحلتك":"Trip services","محوّل العملات":"Currency converter","وجهات قريبة من نواكشوط":"Destinations near Nouakchott","احجز فعليًا عند شركائنا":"Book with our partners","رحلاتي":"My Trips","المفضلة":"Favourites","تنبيهات الأسعار":"Price alerts","بحثك الأخير":"Recent searches","خطط رحلتك يومًا بيوم":"Plan day by day","المقارنة (حتى ٣)":"Compare (max 3)","العروض":"Offers","حسابي":"My account","الدفع عند الحجز":"Pay when booking","الإعدادات":"Settings","اللغة":"Language","تثبيت التطبيق على الهاتف":"Install the app","المساعدة والتواصل":"Help & contact","الخصوصية":"Privacy","الشروط":"Terms","أنشطة وجولات":"Activities & tours","تذاكر المعالم":"Attraction tickets","العمرة":"Umrah","التأشيرة الإلكترونية eVisa":"eVisa","نقل وخدمات الوجهة":"Transfers & destination services","شريحة eSIM":"eSIM","احجز نشاطًا ←":"Book an activity ←","احجز تذكرة ←":"Book a ticket ←","كل شركاء العمرة ←":"All Umrah partners ←","اختر الدولة ←":"Choose country ←","ابحث عند Klook ←":"Search on Klook ←","اشترِ eSIM ←":"Buy eSIM ←","شريك حقيقي":"Real partner","بحث حقيقي":"Real search","بوابات رسمية":"Official portals","خدمات حقيقية عند شركائنا — احجز الآن.":"Real services with our partners — book now.","أسعار صرف حقيقية":"Real exchange rates","المبلغ":"Amount","من":"From","إلى":"To","اختر يوم السفر":"Choose travel day","← رجوع":"← Back","نتائج البحث":"Search results","أسعار حقيقية من الشريك — أولًا":"Real partner prices — first","الفنادق والنقل عند الشركاء":"Hotels & transfers with partners","ذهاب وعودة":"Round trip","ذهاب فقط":"One way","رحلات متعددة المدن":"Multi-city","الغرف":"Rooms","النجوم":"Stars","ابحث عن السعر الحقيقي":"Real price","من كوالالمبور إلى طوكيو — اضغط أي وجهة لبدء البحث إليها فورًا.":"From Kuala Lumpur to Tokyo — tap a destination to search.","جولات وأنشطة في آسيا والعالم عند شريكنا Klook.":"Tours and activities in Asia and worldwide with Klook.","تذاكر متاحف ومعالم عند شريكنا Tiqets.":"Museum and attraction tickets with Tiqets.","رحلات إلى جدة والمدينة المنورة للعمرة عند شركائنا.":"Flights to Jeddah and Madinah for Umrah with our partners.","بوابات حكومية رسمية لدول آسيا وأوروبا.":"Official government portals for Asia and Europe.","أنشطة ونقل وخدمات وجهتك عند شريكنا Klook.":"Activities, transfers and destination services with Klook.","إنترنت فوري عند الوصول دون تبديل شريحتك — خطط بيانات لبلدان آسيا والعالم.":"Instant internet on arrival without swapping your SIM.","الدولار USD أولًا للعالم، والمعادل بالأوقية MRU ثانوي. أسعار صرف حقيقية تُحدَّث يوميًا.":"USD first for the world, MRU equivalent secondary. Real rates updated daily.","اضغط أي وجهة لبدء البحث الحقيقي إليها.":"Tap a destination to start a real search.","ابحث الآن ✈":"Search ✈","عروض شركائنا الحقيقية — احجز الآن.":"Real partner offers — book now.","قريبًا":"Coming soon","تنبيهات أسعار فورية غير محدودة":"Unlimited instant price alerts","دعم عربي أولوية":"Priority Arabic support","الحجز والدفع الحقيقيان عند شركائنا — ببطاقتك وبأمان.":"Real booking and payment with our partners, securely.","عند الشركاء":"With partners","تجريبي / قريبًا":"Beta / coming soon","للمسافرين من أوروبا والخليج والعالم.":"For travellers from Europe, the Gulf and worldwide.","حجز آمن":"Secure booking","الدفع يتم في صفحة الشريك الآمنة، وتستلم تأكيد حجزك منه مباشرة.":"Payment on the partner's secure page; confirmation comes from them.","العملة — دولار / يورو / أوقية":"Currency — USD / EUR / MRU","بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط (localStorage) ولا تُرسل لأي خادم.":"Favourites, alerts and plan stay on your device only.","رحلتي — قارن واحجز · أسعار حقيقية حية عند شركائنا":"Rihlati — Compare and book · Live real partner prices","روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD":"Partner links may earn us commission at no extra cost · Default currency: USD","استكشف":"Explore","ابحث عن مدينة":"Search a city","المفضلة والتنبيهات والبحث الأخير وخطة رحلتك — محفوظة على جهازك (localStorage).":"Favourites, alerts, recent searches and plan — on your device.","الوجهة":"Destination","＋ أنشئ تنبيه سعر":"＋ Create price alert","التنبيهات محفوظة على جهازك.":"Alerts are saved on your device.","أضف عنصرًا لخطتك":"Add to your plan","اليوم":"Day","＋ أضف إلى الخطة":"＋ Add to plan","ثبّت تطبيق «رحلتي» على هاتفك بضغطة واحدة — يفتح مثل تطبيق حقيقي، بلا متجر تطبيقات.":"Install Rihlati in one tap, like a real app.","📱 تثبيت التطبيق الآن":"📱 Install now","لم يظهر التثبيت؟":"Install not showing?","نسخ رابط التطبيق":"Copy app link","اضغط أي يوم لتثبيته، ثم ابحث لترى الأسعار هنا داخل «رحلتي» أولًا.":"Tap a day, then search to see prices here first.","روابط حقيقية":"Real links","افتح عند الشريك ↗":"Open at partner ↗"};
 function applyBodyLang(code){
   const map=code==="fr"?FR_MAP:code==="en"?EN_MAP:null;
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&!/SCRIPT|STYLE/.test(n.parentNode.tagName)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
@@ -1129,10 +1129,10 @@ function refreshPrices(){
   try{if(bkOffer)renderProviders()}catch(e){}
 }
 function applyCurrency(c){
-  curCur=MAIN_CURRENCIES.includes(c)?c:"MRU"; store.set("rihlati_currency_v45",curCur);
+  curCur=MAIN_CURRENCIES.includes(c)?c:"USD"; store.set("rihlati_currency_v46",curCur);
   $("curSel").value=curCur; $("curSel2").value=curCur;
   refreshPrices(); if(!ratesUpdated)loadRealRates();
-  toast("العملة: "+CUR_LABELS[curCur]+(curCur==="MRU"?" (الافتراضية الأولى)":" — الأسعار محوّلة الآن"));
+  toast("العملة: "+CUR_LABELS[curCur]+(curCur==="USD"?" (الافتراضية الأولى للعالم)":" — الأسعار محوّلة الآن"));
 }
 
 /* ================= Tabs ================= */
@@ -1387,8 +1387,8 @@ function hotelCardHTML(main){
 function carCardHTML(){
   if(!rpQuery)return "";
   return '<article class="rp-card"><div style="font-size:64px;text-align:center;padding:10px">🚗</div>'+
-    "<h3>سيارة "+esc(rpCarTab)+" في "+esc(rpQuery.toTxt)+"</h3><p>٤–٥ أبواب · نقل وخدمات وجهتك عند شريكنا Klook بأسعار حقيقية.</p>"+
-    '<a class="fc-book" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">عرض السيارات والأسعار ↗</a></article>';
+    "<h3>نقل في "+esc(rpQuery.toTxt)+"</h3><p>نقل وخدمات وجهة عند Klook — ليس تأجير سيارة، فلا شريك تأجير مقبول بعد.</p>"+
+    '<a class="fc-book" target="_blank" rel="noopener" href="https://klook.tpk.lu/BnBIwosk" data-href="https://klook.tpk.lu/BnBIwosk">عرض النقل والأسعار ↗</a></article>';
 }
 function renderRpHotelsCars(){const h=$("rpHotels"),c=$("rpCars");if(h)h.innerHTML=hotelCardHTML();if(c)c.innerHTML=carCardHTML();if(typeof __fixAllPartnerAnchors==="function")__fixAllPartnerAnchors()}
 function setRpHotelTab(btn,v){rpHotelTab=v;renderRpHotelsCars()}
@@ -1553,7 +1553,7 @@ function openService(key){
     evisa:["🛂 التأشيرة الإلكترونية eVisa","اختر أي دولة من آسيا أو أوروبا — بوابتها الحكومية الرسمية"],
     activities:["🎡 أنشطة وجولات","جولات وأنشطة عند شركائنا"],
     tickets:["🎟️ تذاكر المعالم","تذاكر متاحف ومعالم عند شركائنا"],
-    car:["🚗 تأجير سيارة","نقل وخدمات وجهتك عند شركائنا"],
+    car:["🚗 نقل وخدمات الوجهة","لا شريك تأجير سيارات مقبول بعد — نقل Klook فقط"],
     esim:["📶 شريحة eSIM","إنترنت فوري عند الوصول دون تبديل شريحتك"],
     help:["🆘 المساعدة والتواصل","نحن هنا لمساعدتك"],privacy:["🔒 الخصوصية","كيف نتعامل مع بياناتك"],terms:["📄 الشروط","شروط استخدام رحلتي"]};
   const t=T[key]||T.activities;
@@ -1579,7 +1579,7 @@ function openService(key){
     h+=svcRow("🎟️","Tiqets — تذاكر المعالم","تذاكر متاحف ومعالم عند شريكنا Tiqets.","https://tiqets.tpk.lu/yimiQMmU","احجز تذكرة");
     h+=svcRow("🎡","Klook — أنشطة وجولات","جولات وأنشطة وتذاكر في وجهتك.","https://klook.tpk.lu/BnBIwosk","احجز نشاطًا");
   }else if(key==="car"){
-    h+=svcRow("🚗","Klook — نقل وخدمات الوجهة","نقل وأنشطة وخدمات وجهتك عند شريكنا Klook.","https://klook.tpk.lu/BnBIwosk","ابحث");
+    h+=svcRow("🚗","Klook — نقل وخدمات الوجهة","نقل وأنشطة وخدمات عند Klook — ليس تأجير سيارة، فلا شريك تأجير مقبول بعد.","https://klook.tpk.lu/BnBIwosk","ابحث");
   }else if(key==="help"||key==="privacy"||key==="terms"){
     const txt=key==="help"?"للمساعدة في بحثك أو حجزك: الحجز والدفع وتأكيدهما عند الشريك الذي حجزت عنده، فراجعه أولًا برقم حجزك. تواصل WhatsApp قريبًا — لم ننشر رقمًا بعد حتى لا نضلّلك."
       :key==="privacy"?"بيانات المفضلة والتنبيهات والخطة محفوظة على جهازك فقط ولا تُرسل لخادم «رحلتي». عند الضغط على رابط شريك تنتقل لموقعه وتسري سياسة خصوصيته، وقد نحصل على عمولة دون تكلفة إضافية عليك."
@@ -1716,7 +1716,7 @@ function convert(){
   updateCurrencyNote();$("convRate").textContent=(ratesUpdated?"سعر صرف حقيقي":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:"");
 }
 
-/* ================= Install (PWA) — audit3-v45-20261230 =================
+/* ================= Install (PWA) — audit3-v46-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -1792,11 +1792,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit3-v45-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit3-v45-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit3-v46-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit3-v46-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=audit3-v45-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=audit3-v46-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
