@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>/* dirsearch-v49: set direction from saved language before first paint */
+try{var _l=JSON.parse(localStorage.getItem("rihlati_lang")||'"ar"');if(_l==="en"||_l==="fr"){document.documentElement.lang=_l;document.documentElement.dir="ltr"}}catch(e){}</script>
 <script>
 /* Rihlati install: capture Chrome prompt as early as possible (like Noor) */
 window.__rihlatiInstallPrompt=null;
@@ -28,8 +30,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="lang-v48-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=lang-v48-20261230">
+<meta name="rihlati-version" content="dirsearch-v49-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=dirsearch-v49-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -620,6 +622,34 @@ body[data-tab="explore"]{background:#eef1f7}
 footer .foot-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 footer .foot-links button{background:transparent;border:1px solid rgba(243,210,122,.5);color:#f3d27a;border-radius:999px;padding:9px 16px;font-weight:800;min-height:40px}
 @media(prefers-reduced-motion:reduce){.hero-bg,.gold-word,.tab-page.on{animation:none!important}html{scroll-behavior:auto}}
+
+/* dirsearch-v49: full LTR mirror for EN/FR, RTL original for AR + city autocomplete */
+html[dir="ltr"] body{direction:ltr;text-align:left}
+html[dir="rtl"] body{direction:rtl;text-align:right}
+html[dir="ltr"] header,html[dir="ltr"] nav.tabs,html[dir="ltr"] .seg,html[dir="ltr"] .chips,html[dir="ltr"] .grid2,html[dir="ltr"] .grid3,html[dir="ltr"] .hero-stats,html[dir="ltr"] .actions,html[dir="ltr"] .filters{direction:ltr}
+html[dir="rtl"] header,html[dir="rtl"] nav.tabs,html[dir="rtl"] .seg,html[dir="rtl"] .chips,html[dir="rtl"] .grid2,html[dir="rtl"] .grid3{direction:rtl}
+label.f{position:relative}
+label.f input,label.f select{text-align:start}
+html[dir="ltr"] .bali-card{left:auto;right:22px}
+html[dir="ltr"] .arc{left:20px;right:130px;transform:rotate(7deg)}
+html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
+.city-ac{position:fixed;inset:0;z-index:2147483647;background:rgba(4,18,46,.72);display:none;text-align:start}
+.city-ac.open{display:block}
+.city-ac-panel{position:absolute;top:0;inset-inline:0;margin:0 auto;max-width:760px;max-height:94dvh;display:flex;flex-direction:column;background:linear-gradient(165deg,#0d2a5c,#081c40);border:1.5px solid var(--gold);border-top:0;border-radius:0 0 26px 26px;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden}
+.city-ac-head{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.city-ac-head input{flex:1;min-width:0;background:#061a3d;color:#fff;border:2px solid var(--gold);border-radius:16px;padding:16px;font-size:19px;font-weight:800;text-align:start;outline:none}
+.city-ac-head input::placeholder{color:#8fa1c4}
+.city-ac-close{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(243,210,122,.6);background:#061a3d;color:var(--gold2);font-size:22px;font-weight:900;cursor:pointer}
+.city-ac-title{padding:0 18px 8px;color:#a9bce0;font-weight:800;font-size:14px}
+.city-ac-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 10px calc(14px + env(safe-area-inset-bottom))}
+.city-ac button{display:flex;width:100%;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:0;border-bottom:1px solid rgba(243,210,122,.16);color:#fff;padding:16px 14px;font:inherit;text-align:start;cursor:pointer;min-height:68px;border-radius:14px}
+.city-ac button.on,.city-ac button:active{background:rgba(212,175,55,.28)}
+.city-ac .ac-plane{font-size:22px;color:var(--gold2);flex:0 0 auto}
+.city-ac .ac-main{flex:1;min-width:0}
+.city-ac .ac-city{display:block;font-size:19px;font-weight:950;line-height:1.25}
+.city-ac .ac-country{display:block;color:#a9bce0;font-weight:700;font-size:14px;margin-top:2px}
+.city-ac .ac-code{color:var(--navy2);background:linear-gradient(135deg,var(--gold2),var(--gold));font-weight:950;letter-spacing:1px;border-radius:10px;padding:7px 11px;font-size:15px;flex:0 0 auto}
+.city-ac .ac-empty{padding:26px 18px;color:#dbe6ff;font-weight:800;font-size:17px;text-align:center;line-height:1.7}
 </style>
 </head>
 <body>
@@ -676,8 +706,8 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
 
       <div id="simpleSearch">
         <div class="grid2">
-          <label class="f"><span data-i18n="from" id="fromLbl">من</span><input id="fromIn" list="cityList" value="نواكشوط (NKC)"></label>
-          <label class="f"><span data-i18n="to" id="toLbl">إلى</span><input id="toIn" list="cityList" value="كوالالمبور (KUL)" placeholder="كوالالمبور، بانكوك، باريس…"></label>
+          <label class="f"><span data-i18n="from" id="fromLbl">من</span><input id="fromIn" autocomplete="off" value="نواكشوط (NKC)"></label>
+          <label class="f"><span data-i18n="to" id="toLbl">إلى</span><input id="toIn" autocomplete="off" value="كوالالمبور (KUL)" placeholder="كوالالمبور، بانكوك، باريس…"></label>
         </div>
         <div style="text-align:center"><button class="swap" onclick="swapCities()" title="تبديل">⇄</button></div>
         <div class="grid3">
@@ -760,7 +790,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="lang-v48-20261230">
+<main id="page-results" class="tab-page" data-version="dirsearch-v49-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -786,7 +816,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="lang-v48-20261230">
+<main id="page-service" class="tab-page" data-version="dirsearch-v49-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -798,7 +828,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="lang-v48-20261230">
+<main id="page-explore" class="tab-page" data-version="dirsearch-v49-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -820,7 +850,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
     <section class="card"><h2 style="margin-top:0">❤️ المفضلة</h2><div id="favList"></div></section>
     <section class="card"><h2 style="margin-top:0">🔔 تنبيهات الأسعار</h2><div id="alertList"></div>
       <div class="grid2">
-        <label class="f">الوجهة<input id="alertDest" list="cityList" placeholder="بانكوك"></label>
+        <label class="f">الوجهة<input id="alertDest" autocomplete="off" placeholder="بانكوك"></label>
         <label class="f"><span id="alertPriceLbl">نبّهني تحت (USD $)</span><input type="number" id="alertPrice" value="500" min="1" step="any"></label>
       </div>
       <button class="btn navy" onclick="addAlert()">＋ أنشئ تنبيه سعر</button>
@@ -923,7 +953,7 @@ footer .foot-links button{background:transparent;border:1px solid rgba(243,210,1
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="lang-v48-20261230">
+<nav class="tabs" id="tabBar" data-version="dirsearch-v49-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1301,7 +1331,7 @@ function applyFrenchBody(on){
 function applyLang(code){
   const L=I18N.find(l=>l.lang===code)||I18N[0];
   curLang=L.lang; store.set("rihlati_lang",curLang);
-  document.documentElement.lang=L.lang; document.documentElement.dir=L.dir;
+  document.documentElement.lang=L.lang; document.documentElement.dir=L.dir; document.body.dir=L.dir; hideCityAC();
   $("heroTitle").textContent=L.hero; $("heroGold").textContent=L.gold; $("heroSub").textContent=L.sub; var ht=$("heroTail"); if(ht) ht.textContent=(code==="ar"?"والفنادق بالعربية":"");
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(L[k])el.textContent=L[k]});
   $("langSel").value=curLang; $("langSel2").value=curLang;
@@ -1383,8 +1413,8 @@ function addLeg(from,to){
   const d=document.createElement("div");d.className="leg";d.id="leg"+legSeq;
   const L=curLang==="en"?{leg:"Leg",del:"Delete ✕",from:"From",to:"To",date:"Date",next:"Next city"}:curLang==="fr"?{leg:"Étape",del:"Supprimer ✕",from:"De",to:"À",date:"Date",next:"Ville suivante"}:{leg:"المقطع",del:"حذف ✕",from:"من",to:"إلى",date:"التاريخ",next:"المدينة التالية"};
   d.innerHTML="<h4>"+L.leg+" "+legCount+' <button class="icon-btn" style="float:inline-end" onclick="removeLeg('+legSeq+')">'+L.del+'</button></h4>'+
-    '<div class="grid3"><label class="f">'+L.from+'<input list="cityList" class="leg-from" value="'+esc(from||"")+'"></label>'+
-    '<label class="f">'+L.to+'<input list="cityList" class="leg-to" value="'+esc(to||"")+'" placeholder="'+L.next+'"></label>'+
+    '<div class="grid3"><label class="f">'+L.from+'<input autocomplete="off" class="leg-from" value="'+esc(from||"")+'"></label>'+
+    '<label class="f">'+L.to+'<input autocomplete="off" class="leg-to" value="'+esc(to||"")+'" placeholder="'+L.next+'"></label>'+
     '<label class="f">'+L.date+'<input type="date" class="leg-date"></label></div>';
   $("legs").appendChild(d);
   const dt=d.querySelector(".leg-date");const base=new Date();base.setDate(base.getDate()+14+legCount*4);
@@ -1972,7 +2002,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — lang-v48-20261230 =================
+/* ================= Install (PWA) — dirsearch-v49-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2048,11 +2078,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_lang-v48-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_lang-v48-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_dirsearch-v49-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_dirsearch-v49-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=lang-v48-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=dirsearch-v49-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -2123,6 +2153,103 @@ if("serviceWorker" in navigator){
   box.addEventListener("click",function(e){if(e.target===box)closeTransition()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("show"))closeTransition()});
 })();
+
+
+/* dirsearch-v49: LARGE city search panel (Skyscanner-style), not a small strip.
+   Tap From/To/hotel/multi-city/alert field -> full-width overlay panel with its
+   own big search box and big city+country+code rows in current language.
+   Matches city/country/code AR/EN/FR, accent-insensitive, fuzzy subsequence
+   (e.g. "Sne" -> Sénégal -> Dakar). Keyboard: arrows + Enter + Escape. */
+function acNorm(t){return normTxt(String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")).replace(/['’\-]/g," ")}
+function acSubseq(q,t){let i=0,start=-1;for(let j=0;j<t.length;j++){if(t[j]===q[i]){if(start<0)start=j;i++;if(i===q.length)return j-start+1}}return 0}
+function cityMatches(qRaw){
+  const q=acNorm(qRaw).replace(/\s+/g,"");
+  if(!q){const pop=["NKC","DKR","CMN","CDG","DXB","JED","MED","IST","KUL","BKK","DPS","LHR","MAD","CAI","RAK","BKO","ABJ","DOH","SIN","HND"];
+    return pop.map(code=>allCities().find(c=>c.city===code)).filter(Boolean)}
+  const scored=[];
+  for(const c of allCities()){
+    const fields=[cityName(c),c.en,c.ar,FR_CITY[c.city]||"",countryName(c),c.country,COUNTRY_FR[c.country]||"",COUNTRY_EN[c.country]||"",c.city];
+    let best=99;
+    for(const f of fields){const t=acNorm(f).replace(/\s+/g,"");if(!t)continue;
+      if(t===q)best=Math.min(best,0);
+      else if(t.startsWith(q))best=Math.min(best,1);
+      else if(t.includes(q))best=Math.min(best,2);
+      else if(q.length>=3){const span=acSubseq(q,t);if(span)best=Math.min(best,3+span/100);}}
+    if(best<99)scored.push({c,score:best});
+  }
+  return scored.sort((a,b)=>a.score-b.score||cityName(a.c).localeCompare(cityName(b.c))).slice(0,30).map(x=>x.c);
+}
+let acInput=null,acIndex=-1,acItems=[],acPanel=null,acSearch=null,acList=null,acOpening=false;
+function acEnsurePanel(){
+  if(acPanel)return acPanel;
+  acPanel=document.createElement("div");acPanel.className="city-ac";acPanel.id="citySearchPanel";
+  acPanel.innerHTML='<div class="city-ac-panel" role="dialog" aria-modal="true">'+
+    '<div class="city-ac-head"><input id="citySearchInput" type="text" autocomplete="off" autocapitalize="words">'+
+    '<button type="button" class="city-ac-close" aria-label="Close">✕</button></div>'+
+    '<div class="city-ac-title"></div><div class="city-ac-list" role="listbox"></div></div>';
+  document.body.appendChild(acPanel);
+  acSearch=acPanel.querySelector("#citySearchInput");
+  acList=acPanel.querySelector(".city-ac-list");
+  acPanel.querySelector(".city-ac-close").addEventListener("click",hideCityAC);
+  acPanel.addEventListener("pointerdown",e=>{if(e.target===acPanel)hideCityAC()});
+  acSearch.addEventListener("input",()=>renderCityAC(acSearch.value));
+  acSearch.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();
+      if(!acItems.length)return;
+      acIndex=(acIndex+(e.key==="ArrowDown"?1:-1)+acItems.length)%acItems.length;paintCityAC();}
+    else if(e.key==="Enter"){e.preventDefault();if(acItems[acIndex])pickCity(acInput,acItems[acIndex])}
+    else if(e.key==="Escape"){e.preventDefault();hideCityAC()}
+  });
+  return acPanel;
+}
+function paintCityAC(){
+  acList.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===acIndex);
+    if(i===acIndex)b.scrollIntoView({block:"nearest"})});
+}
+function renderCityAC(q){
+  acItems=cityMatches(q); acIndex=acItems.length?0:-1;
+  const title=acPanel.querySelector(".city-ac-title");
+  title.textContent=!q.trim()?(curLang==="fr"?"Villes populaires":curLang==="en"?"Popular cities":"مدن مشهورة")
+    :(curLang==="fr"?"Choisissez une ville":curLang==="en"?"Choose a city":"اختر مدينة");
+  if(!acItems.length){
+    acList.innerHTML='<div class="ac-empty">'+(curLang==="fr"?"Aucune ville trouvée — essayez un autre nom":curLang==="en"?"No city found — try another name":"لا توجد مدينة مطابقة — جرّب اسمًا آخر")+"</div>";
+    return;
+  }
+  acList.innerHTML=acItems.map((c,i)=>'<button type="button" role="option" data-i="'+i+'" class="'+(i===acIndex?"on":"")+'">'+
+    '<span class="ac-plane">✈</span><span class="ac-main"><span class="ac-city">'+esc(cityName(c))+'</span>'+
+    '<span class="ac-country">'+esc(countryName(c))+'</span></span><span class="ac-code">'+c.city+"</span></button>").join("");
+  acList.querySelectorAll("button").forEach(b=>{
+    b.addEventListener("click",()=>pickCity(acInput,acItems[+b.dataset.i]));
+  });
+}
+function showCityAC(input){
+  if(acOpening)return;
+  acEnsurePanel(); acInput=input;
+  const exact=findCity(input.value);
+  acSearch.placeholder=curLang==="fr"?"Rechercher une ville ou un pays…":curLang==="en"?"Search a city or country…":"ابحث عن مدينة أو دولة…";
+  acSearch.value=exact?"":input.value.trim();
+  acPanel.classList.add("open");
+  renderCityAC(acSearch.value);
+  acOpening=true;
+  setTimeout(()=>{acSearch.focus();acOpening=false},30);
+}
+function hideCityAC(){
+  if(acPanel)acPanel.classList.remove("open");
+  acInput=null;acIndex=-1;acItems=[];
+}
+function pickCity(input,c){
+  if(!input||!c)return;
+  input.value=cityLabel(c); hideCityAC();
+  input.dispatchEvent(new Event("change",{bubbles:true}));
+  try{renderCal()}catch(e){}
+}
+const AC_SEL='#fromIn,#toIn,#alertDest,.leg-from,.leg-to';
+document.addEventListener("focusin",e=>{
+  if(e.target.matches&&e.target.matches(AC_SEL)&&e.target.id!=="citySearchInput")showCityAC(e.target);
+});
+document.addEventListener("click",e=>{
+  if(e.target.matches&&e.target.matches(AC_SEL)&&e.target.id!=="citySearchInput"&&(!acPanel||!acPanel.classList.contains("open")))showCityAC(e.target);
+});
 
 /* ================= Init ================= */
 (function init(){
