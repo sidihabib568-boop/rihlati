@@ -30,8 +30,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="audit61-v61-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=audit61-v61-20261230">
+<meta name="rihlati-version" content="audit62-v62-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=audit62-v62-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -773,10 +773,10 @@ body{padding-bottom:calc(var(--tabs-h) + 44px + env(safe-area-inset-bottom))}
 .search-card,.card{scroll-margin-bottom:calc(var(--tabs-h) + 40px)}
 
 /* audit61: per-card language notes, bidi spacing, desktop width */
-.svc .partner-lang-note,.airline-row .partner-lang-note{margin:8px 0;padding:8px 10px;font-size:12.5px;text-align:start}
+.svc .partner-lang-note,.airline-row .partner-lang-note,.partner .partner-lang-note{margin:8px 0;padding:8px 10px;font-size:12.5px;text-align:start}
 .prov .partner-lang-note{margin-top:8px}
 p,h1,h2,h3,h4,span,button,a{unicode-bidi:plaintext}
-@media(min-width:900px){.wg-in{max-width:1040px;padding-inline:28px}.wg-card{padding:22px}.wg-tips{gap:14px}.rp-wrap{max-width:980px}}
+@media(min-width:900px){.wg-in{max-width:1160px;padding-inline:20px}.wg-card{padding:22px}.wg-tips{gap:14px}.rp-wrap{max-width:980px}}
 </style>
 
 </head>
@@ -918,7 +918,7 @@ p,h1,h2,h3,h4,span,button,a{unicode-bidi:plaintext}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="audit61-v61-20261230">
+<main id="page-results" class="tab-page" data-version="audit62-v62-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -944,7 +944,7 @@ p,h1,h2,h3,h4,span,button,a{unicode-bidi:plaintext}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="audit61-v61-20261230">
+<main id="page-service" class="tab-page" data-version="audit62-v62-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -956,7 +956,7 @@ p,h1,h2,h3,h4,span,button,a{unicode-bidi:plaintext}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="audit61-v61-20261230">
+<main id="page-explore" class="tab-page" data-version="audit62-v62-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -1077,11 +1077,11 @@ p,h1,h2,h3,h4,span,button,a{unicode-bidi:plaintext}
 <footer>
   <div class="logo">✈ رحلتي</div>
   رحلتي — قارن واحجز · أسعار حقيقية عند شركائنا<br>
-  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD<br><span class="version-mark" id="versionMark">Rihlati audit61-v61-20261230</span>
+  روابط الشركاء قد تمنحنا عمولة دون تكلفة إضافية عليك · العملة الافتراضية: الدولار USD<br><span class="version-mark" id="versionMark">Rihlati audit62-v62-20261230</span>
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="audit61-v61-20261230">
+<nav class="tabs" id="tabBar" data-version="audit62-v62-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -1576,7 +1576,7 @@ function realHotelURL(toTxt,dep,ret,trav){
      ss/checkin/checkout/group_adults/no_rooms; aid+label carry Travelpayouts
      attribution for marker 831124 generated by the partner redirect. */
   const lang=curLang==="fr"?"fr":curLang==="ar"?"ar":"en";
-  const q=new URLSearchParams({ss:dest,group_adults:trav||2,no_rooms:rooms,selected_currency:(curCur==="EUR"?"EUR":"USD"),currency:(curCur==="EUR"?"EUR":"USD"),aid:"2202409",label:"affnetTP_"+MARKER});
+  const q=new URLSearchParams({ss:dest,lang:lang,group_adults:trav||2,no_rooms:rooms,selected_currency:(curCur==="EUR"?"EUR":"USD"),currency:(curCur==="EUR"?"EUR":"USD"),aid:"2202409",label:"affnetTP_"+MARKER});
   if(dep)q.set("checkin",dep); if(ret)q.set("checkout",ret);
   return "https://www.booking.com/searchresults."+lang+".html?"+q.toString();
 }
@@ -1966,8 +1966,8 @@ function openService(key,keep){svcKey=key;
   if(key==="umrah"){
     h+=svcRow("✈","طيران جدة — Aviasales","أسعار طيران حقيقية إلى جدة بمدينة مغادرتك وتواريخك وعدد المسافرين.","https://aviasales.tpk.lu/edDYY5Yb","الأسعار",'data-dest="JED" data-kind="flight"');
     h+=svcRow("✈","طيران المدينة — Aviasales","أسعار طيران حقيقية إلى المدينة المنورة.","https://aviasales.tpk.lu/edDYY5Yb","الأسعار",'data-dest="MED" data-kind="flight"');
-    h+=svcRow("🏨","فنادق مكة — Booking.com","أسعار فنادق حقيقية في مكة بتواريخك وعدد الضيوف.","https://www.booking.com/searchresults.ar.html?ss=Makkah%2C+Saudi+Arabia&group_adults=2&no_rooms=1&selected_currency=USD&currency=USD&aid=2202409&label=affnetTP_831124","الأسعار",'data-dest="MAK" data-kind="hotel"');
-    h+=svcRow("🏨","فنادق المدينة — Booking.com","أسعار فنادق حقيقية في المدينة المنورة.","https://www.booking.com/searchresults.ar.html?ss=Madinah%2C+Saudi+Arabia&group_adults=2&no_rooms=1&selected_currency=USD&currency=USD&aid=2202409&label=affnetTP_831124","الأسعار",'data-dest="MED" data-kind="hotel"');
+    h+=svcRow("🏨","فنادق مكة — Booking.com","أسعار فنادق حقيقية في مكة بتواريخك وعدد الضيوف.","https://www.booking.com/searchresults.ar.html?lang=ar&ss=Makkah%2C+Saudi+Arabia&group_adults=2&no_rooms=1&selected_currency=USD&currency=USD&aid=2202409&label=affnetTP_831124","الأسعار",'data-dest="MAK" data-kind="hotel"');
+    h+=svcRow("🏨","فنادق المدينة — Booking.com","أسعار فنادق حقيقية في المدينة المنورة.","https://www.booking.com/searchresults.ar.html?lang=ar&ss=Madinah%2C+Saudi+Arabia&group_adults=2&no_rooms=1&selected_currency=USD&currency=USD&aid=2202409&label=affnetTP_831124","الأسعار",'data-dest="MED" data-kind="hotel"');
     h+=svcRow("🎡","أنشطة ونقل — Klook","يفتح صفحة Klook العامة — ابحث عن وجهتك هناك.","https://klook.tpk.lu/BnBIwosk","احجز");
     h+=svcRow("🎟️","تذاكر — Tiqets","يفتح صفحة Tiqets العامة — اختر مدينتك هناك.","https://tiqets.tpk.lu/yimiQMmU","احجز");
     h+=svcRow("📶","eSIM السعودية — Airalo","يفتح صفحة Airalo العامة — اختر السعودية هناك، وتأكد أن هاتفك يدعم eSIM.","https://airalo.tpk.lu/cme7J7KJ","اشترِ");
@@ -2091,7 +2091,7 @@ function renderExplore(){
 function renderPartners(){
   const html=PARTNERS.map(p=>
     '<div class="partner"><div class="ic">'+p.ic+'</div><div><h3>'+p.name+' <span class="badge real">شريك حقيقي</span></h3><p>'+p.desc+'</p>'+
-    '<small class="note">رابط شريك: قد نكسب عمولة دون تكلفة إضافية عليك.</small></div>'+
+    '<small class="note">رابط شريك: قد نكسب عمولة دون تكلفة إضافية عليك.</small>'+langNoteHTML()+'</div>'+
     '<a target="_blank" rel="noopener" href="'+p.url+'" data-href="'+p.url+'">افتح عند الشريك ↗</a></div>').join("");
   $("partnersHome").innerHTML=html;$("partnersOffers").innerHTML=html;if(typeof __fixAllPartnerAnchors==="function")__fixAllPartnerAnchors();
   try{applyBodyLang(curLang)}catch(e){}
@@ -2128,7 +2128,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — audit61-v61-20261230 =================
+/* ================= Install (PWA) — audit62-v62-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2204,11 +2204,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit61-v61-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit61-v61-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_audit62-v62-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_audit62-v62-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=audit61-v61-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=audit62-v62-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
