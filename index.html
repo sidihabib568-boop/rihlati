@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* dirsearch-v49: set direction from saved language before first paint */
+<script>/* wego-v50: set direction from saved language before first paint */
 try{var _l=JSON.parse(localStorage.getItem("rihlati_lang")||'"ar"');if(_l==="en"||_l==="fr"){document.documentElement.lang=_l;document.documentElement.dir="ltr"}}catch(e){}</script>
 <script>
 /* Rihlati install: capture Chrome prompt as early as possible (like Noor) */
@@ -30,8 +30,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="dirsearch-v49-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=dirsearch-v49-20261230">
+<meta name="rihlati-version" content="wego-v50-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=wego-v50-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -623,7 +623,7 @@ footer .foot-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;ma
 footer .foot-links button{background:transparent;border:1px solid rgba(243,210,122,.5);color:#f3d27a;border-radius:999px;padding:9px 16px;font-weight:800;min-height:40px}
 @media(prefers-reduced-motion:reduce){.hero-bg,.gold-word,.tab-page.on{animation:none!important}html{scroll-behavior:auto}}
 
-/* dirsearch-v49: full LTR mirror for EN/FR, RTL original for AR + city autocomplete */
+/* wego-v50: full LTR mirror for EN/FR, RTL original for AR + city autocomplete */
 html[dir="ltr"] body{direction:ltr;text-align:left}
 html[dir="rtl"] body{direction:rtl;text-align:right}
 html[dir="ltr"] header,html[dir="ltr"] nav.tabs,html[dir="ltr"] .seg,html[dir="ltr"] .chips,html[dir="ltr"] .grid2,html[dir="ltr"] .grid3,html[dir="ltr"] .hero-stats,html[dir="ltr"] .actions,html[dir="ltr"] .filters{direction:ltr}
@@ -650,6 +650,19 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 .city-ac .ac-country{display:block;color:#a9bce0;font-weight:700;font-size:14px;margin-top:2px}
 .city-ac .ac-code{color:var(--navy2);background:linear-gradient(135deg,var(--gold2),var(--gold));font-weight:950;letter-spacing:1px;border-radius:10px;padding:7px 11px;font-size:15px;flex:0 0 auto}
 .city-ac .ac-empty{padding:26px 18px;color:#dbe6ff;font-weight:800;font-size:17px;text-align:center;line-height:1.7}
+/* wego-v50 dedicated search pages */
+.wego-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.wego-card{border:1.5px solid rgba(212,175,55,.55);border-radius:22px;padding:26px 16px;background:linear-gradient(160deg,#0d2a5c,#081426);color:#fff;cursor:pointer;text-align:center;font-family:inherit}
+.wego-card .ic{font-size:44px;display:block;margin-bottom:8px}
+.wego-card h3{margin:0 0 6px;font-size:22px;color:var(--gold2,#f3d27a)}
+.wego-card p{margin:0;color:#b9c9ec;font-size:13px;line-height:1.6}
+.search-page-head{display:flex;align-items:center;gap:12px;padding:96px 0 6px}
+.search-page-head h2{margin:0;color:#fff}
+.back-btn{background:linear-gradient(145deg,#f0cd67,#c79a26);color:#10295c;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pay-card{background:#101c33;border:1px solid #1e2c4a;border-radius:16px;padding:14px;color:#fff;font-size:13px;line-height:1.6}
+body[data-tab="flights"],body[data-tab="hotels"]{background:#081426}
+#page-flights .seg,#page-hotels .seg{display:none}
 </style>
 </head>
 <body>
@@ -692,6 +705,10 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
       <small class="note" id="installStatus" role="status" aria-live="polite"></small>
     </div>
 
+    <div class="wego-grid">
+      <button type="button" class="wego-card" onclick="openSearchPage('flights')"><span class="ic">✈️</span><h3 data-wego="flightsT">بحث الطيران</h3><p data-wego="flightsP">أسعار حقيقية عند شركائنا، ذهاب وعودة أو مدن متعددة</p></button>
+      <button type="button" class="wego-card" onclick="openSearchPage('hotels')"><span class="ic">🏨</span><h3 data-wego="hotelsT">بحث الفنادق</h3><p data-wego="hotelsP">فنادق حقيقية بالمدينة والتواريخ والضيوف عند شركائنا</p></button>
+    </div>
     <!-- ===== Search ===== -->
     <section class="card search-card" id="searchCard">
       <div class="seg" role="tablist">
@@ -716,6 +733,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
           <label class="f"><span data-i18n="trav">المسافرون</span>
             <select id="travIn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
           </label>
+          <label class="f" id="classWrap"><span data-wego="classT">الدرجة</span><select id="classIn"><option value="economy">Economy</option><option value="premium">Premium</option><option value="business">Business</option><option value="first">First</option></select></label>
         </div>
         <div class="grid2" id="hotelOpts" style="display:none">
           <label class="f">الغرف<select id="roomsIn"><option>1</option><option>2</option><option>3</option></select></label>
@@ -734,7 +752,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
     </section>
 
     <!-- cheapest 14 days -->
-    <section class="card">
+    <section class="card" id="calCard">
       <h2 style="margin-top:0">📅 اختر <span class="gold">يوم السفر</span> <span class="badge real">بحث حقيقي</span></h2>
       <p class="sub">اضغط أي يوم لتثبيته، ثم ابحث لترى الأسعار الحقيقية — هذا التقويم لاختيار اليوم فقط ولا يعرض أسعارًا.</p>
       <div class="cal" id="cal14"></div>
@@ -790,7 +808,22 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 </main>
 
 <!-- ================= RESULTS (separate page, like video) ================= -->
-<main id="page-results" class="tab-page" data-version="dirsearch-v49-20261230">
+<main id="page-flights" class="tab-page"><div class="wrap">
+  <div class="search-page-head"><button class="back-btn" onclick="setTab('home')" data-wego="back">← رجوع</button><h2 data-wego="flightsT">بحث الطيران</h2></div>
+  <div id="flightsSlot"></div><div id="calSlot"></div>
+  <section class="card"><h2 style="margin-top:0" data-wego="payT">💳 الدفع عند الشريك</h2>
+  <div class="pay-grid">
+    <div class="pay-card"><b>Aviasales</b><br><span data-wego="payF">طيران بأسعار حقيقية، الدفع بالبطاقة عند الشريك، وقد نحصل على عمولة دون تكلفة إضافية.</span></div>
+    <div class="pay-card"><b>Hotellook</b><br><span data-wego="payH">فنادق بأسعار حقيقية، الدفع عند الشريك أو الفندق حسب العرض.</span></div>
+  </div><small class="note" data-wego="payNote">لا دفع داخل «رحلتي» — السعر النهائي والدفع عند الشريك دائمًا.</small></section>
+  <section class="card"><h2 style="margin-top:0" data-wego="recentT">🕘 تابع بحثك</h2><div id="recentFlights"></div></section>
+</div></main>
+<main id="page-hotels" class="tab-page"><div class="wrap">
+  <div class="search-page-head"><button class="back-btn" onclick="setTab('home')" data-wego="back">← رجوع</button><h2 data-wego="hotelsT">بحث الفنادق</h2></div>
+  <div id="hotelsSlot"></div>
+  <section class="card"><h2 style="margin-top:0" data-wego="recentT">🕘 تابع بحثك</h2><div id="recentHotels"></div></section>
+</div></main>
+<main id="page-results" class="tab-page" data-version="wego-v50-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -816,7 +849,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="dirsearch-v49-20261230">
+<main id="page-service" class="tab-page" data-version="wego-v50-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -828,7 +861,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="dirsearch-v49-20261230">
+<main id="page-explore" class="tab-page" data-version="wego-v50-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -953,7 +986,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="dirsearch-v49-20261230">
+<nav class="tabs" id="tabBar" data-version="wego-v50-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -2002,7 +2035,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — dirsearch-v49-20261230 =================
+/* ================= Install (PWA) — wego-v50-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2078,11 +2111,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_dirsearch-v49-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_dirsearch-v49-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_wego-v50-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_wego-v50-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=dirsearch-v49-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=wego-v50-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -2155,7 +2188,7 @@ if("serviceWorker" in navigator){
 })();
 
 
-/* dirsearch-v49: LARGE city search panel (Skyscanner-style), not a small strip.
+/* wego-v50: LARGE city search panel (Skyscanner-style), not a small strip.
    Tap From/To/hotel/multi-city/alert field -> full-width overlay panel with its
    own big search box and big city+country+code rows in current language.
    Matches city/country/code AR/EN/FR, accent-insensitive, fuzzy subsequence
@@ -2303,6 +2336,26 @@ document.addEventListener("click",e=>{
   window.addEventListener("urlchange",openPartnerResults);
   openPartnerResults();
 })();
+
+/* wego-v50 dedicated Flights/Hotels search pages */
+const WEGO={ar:{flightsT:"بحث الطيران",hotelsT:"بحث الفنادق",flightsP:"أسعار حقيقية عند شركائنا، ذهاب وعودة أو مدن متعددة",hotelsP:"فنادق حقيقية بالمدينة والتواريخ والضيوف عند شركائنا",back:"← رجوع",payT:"💳 الدفع عند الشريك",payF:"طيران بأسعار حقيقية، الدفع بالبطاقة عند الشريك، وقد نحصل على عمولة دون تكلفة إضافية.",payH:"فنادق بأسعار حقيقية، الدفع عند الشريك أو الفندق حسب العرض.",payNote:"لا دفع داخل «رحلتي» — السعر النهائي والدفع عند الشريك دائمًا.",recentT:"🕘 تابع بحثك",classT:"الدرجة",noRecent:"لا بحث أخير بعد — ابحث وستظهر هنا."},
+en:{flightsT:"Flights Search",hotelsT:"Hotels Search",flightsP:"Real partner prices, round trip or multi-city",hotelsP:"Real hotels by city, dates and guests with our partners",back:"← Back",payT:"💳 Payment with the partner",payF:"Real flight prices, card payment with the partner; we may earn commission at no extra cost.",payH:"Real hotel prices, payment with the partner or hotel per offer.",payNote:"No payment inside Rihlati — final price and payment are always with the partner.",recentT:"🕘 Continue your search",classT:"Class",noRecent:"No recent searches yet."},
+fr:{flightsT:"Recherche de vols",hotelsT:"Recherche d'hôtels",flightsP:"Prix réels chez nos partenaires, aller-retour ou multi-villes",hotelsP:"Hôtels réels par ville, dates et voyageurs chez nos partenaires",back:"← Retour",payT:"💳 Paiement chez le partenaire",payF:"Prix de vols réels, paiement par carte chez le partenaire ; commission possible sans surcoût.",payH:"Prix d'hôtels réels, paiement chez le partenaire ou l'hôtel selon l'offre.",payNote:"Aucun paiement dans Rihlati — prix final et paiement toujours chez le partenaire.",recentT:"🕘 Continuez votre recherche",classT:"Classe",noRecent:"Aucune recherche récente."}};
+function wegoTexts(){const L=WEGO[curLang]||WEGO.ar;document.querySelectorAll("[data-wego]").forEach(e=>{if(L[e.dataset.wego])e.textContent=L[e.dataset.wego]});
+ const sb=$("searchBtn");if(sb&&curTab==="hotels")sb.innerHTML="🔍 "+(curLang==="fr"?"Rechercher des hôtels":curLang==="en"?"Search Hotels":"ابحث عن الفنادق");
+ const r=(typeof recent!=="undefined"?recent:[]).slice(0,5);
+ const html=r.length?r.map(x=>'<div class="pay-card" style="margin:8px 0">'+esc(x)+"</div>").join(""):'<p class="sub">'+L.noRecent+"</p>";
+ ["recentFlights","recentHotels"].forEach(id=>{const e=$(id);if(e)e.innerHTML=html});}
+var openSearchPage=function(kind){
+ const card=$("searchCard"),slot=$(kind==="flights"?"flightsSlot":"hotelsSlot");
+ if(card&&slot)slot.appendChild(card);
+ if(kind==="flights"){const cal=$("calCard");if(cal)$("calSlot").appendChild(cal)}
+ setMode(kind==="flights"?"flight":"hotel");
+ const cw=$("classWrap");if(cw)cw.style.display=kind==="flights"?"block":"none";
+ setTab(kind);wegoTexts();
+};
+document.addEventListener("DOMContentLoaded",()=>{const c=$("searchCard");if(c)c.style.display="none";const cal=$("calCard");if(cal)cal.style.display="none";wegoTexts();
+ const _open=openSearchPage;openSearchPage=function(k){const c2=$("searchCard");if(c2)c2.style.display="";const cal2=$("calCard");if(cal2)cal2.style.display="";_open(k)}});
 </script>
 </body>
 </html>
