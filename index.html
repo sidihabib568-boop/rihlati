@@ -1420,7 +1420,7 @@ $('hotelForm').addEventListener('submit',function(e){
   $('toSel').value=dest;if(hin)$('dateOut').value=hin;if(hout)$('dateRet').value=hout;$('paxSel').value=guests;
   if(window.__closeSearch)window.__closeSearch();showPage('home');
   var pr=document.getElementById('partnerReal');if(pr)pr.style.display='none';
-  (window.__runSearchPlain||runSearch)(true);saveState();
+  (window.__runSearchPlain||runSearch)(true);if(window.__saveState)window.__saveState();
   window.open(bookingURL(CITY[dest].en,hin,hout,guests,rooms),'_blank','noopener');
 });
 
@@ -1801,7 +1801,7 @@ if(isStandalone())hideInstallBar();
 if('serviceWorker' in navigator&&/^https:$/.test(window.location.protocol)){
   window.addEventListener('load',function(){
     navigator.serviceWorker.register('sw.js?v=prices-complete-20261230',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});
-  var _swReloaded=false;serviceWorker.addEventListener('controllerchange',function(){if(_swReloaded)return;_swReloaded=true;try{if(sessionStorage.getItem('rihlati_sw_reloaded'))return;sessionStorage.setItem('rihlati_sw_reloaded','1');}catch(e){}location.reload();});
+  var _swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swReloaded)return;_swReloaded=true;try{if(sessionStorage.getItem('rihlati_sw_reloaded'))return;sessionStorage.setItem('rihlati_sw_reloaded','1');}catch(e){}location.reload();});
   });
 }
 
@@ -2033,7 +2033,7 @@ var tc=document.getElementById('trustCities'); if(tc)tc.textContent=new Set(CITI
 
 /* persistence (original: localStorage) */
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-function saveState(){store.set('rihlati_state_v68',{favs:state.favs,alerts:state.alerts,recent:state.recent,plan:state.plan,cmp:state.cmp});}
+window.__saveState=function(){store.set('rihlati_state_v68',{favs:state.favs,alerts:state.alerts,recent:state.recent,plan:state.plan,cmp:state.cmp});};var saveState=window.__saveState;
 var saved=store.get('rihlati_state_v68',null);
 if(saved){state.favs=saved.favs||{};state.alerts=saved.alerts||[];state.recent=saved.recent||[];state.plan=saved.plan||[];state.cmp=saved.cmp||[];}
 /* wrap renderTrips to persist */
