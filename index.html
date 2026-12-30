@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* pro-v53: set direction from saved language before first paint */
+<script>/* elegant-v54: set direction from saved language before first paint */
 try{var _l=JSON.parse(localStorage.getItem("rihlati_lang")||'"ar"');if(_l==="en"||_l==="fr"){document.documentElement.lang=_l;document.documentElement.dir="ltr"}}catch(e){}</script>
 <script>
 /* Rihlati install: capture Chrome prompt as early as possible (like Noor) */
@@ -30,8 +30,8 @@ window.TPWL_CONFIGURATION={...window.TPWL_CONFIGURATION,resultsURL:"https://sidi
 <meta property="og:url" content="https://sidihabib568-boop.github.io/rihlati/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="rihlati-version" content="pro-v53-20261230">
-<link rel="manifest" href="manifest.webmanifest?v=pro-v53-20261230">
+<meta name="rihlati-version" content="elegant-v54-20261230">
+<link rel="manifest" href="manifest.webmanifest?v=elegant-v54-20261230">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -623,7 +623,7 @@ footer .foot-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;ma
 footer .foot-links button{background:transparent;border:1px solid rgba(243,210,122,.5);color:#f3d27a;border-radius:999px;padding:9px 16px;font-weight:800;min-height:40px}
 @media(prefers-reduced-motion:reduce){.hero-bg,.gold-word,.tab-page.on{animation:none!important}html{scroll-behavior:auto}}
 
-/* pro-v53: full LTR mirror for EN/FR, RTL original for AR + city autocomplete */
+/* elegant-v54: full LTR mirror for EN/FR, RTL original for AR + city autocomplete */
 html[dir="ltr"] body{direction:ltr;text-align:left}
 html[dir="rtl"] body{direction:rtl;text-align:right}
 html[dir="ltr"] header,html[dir="ltr"] nav.tabs,html[dir="ltr"] .seg,html[dir="ltr"] .chips,html[dir="ltr"] .grid2,html[dir="ltr"] .grid3,html[dir="ltr"] .hero-stats,html[dir="ltr"] .actions,html[dir="ltr"] .filters{direction:ltr}
@@ -650,7 +650,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 .city-ac .ac-country{display:block;color:#a9bce0;font-weight:700;font-size:14px;margin-top:2px}
 .city-ac .ac-code{color:var(--navy2);background:linear-gradient(135deg,var(--gold2),var(--gold));font-weight:950;letter-spacing:1px;border-radius:10px;padding:7px 11px;font-size:15px;flex:0 0 auto}
 .city-ac .ac-empty{padding:26px 18px;color:#dbe6ff;font-weight:800;font-size:17px;text-align:center;line-height:1.7}
-/* pro-v53 dedicated search pages */
+/* elegant-v54 dedicated search pages */
 .wego-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
 .wego-card{border:1.5px solid rgba(212,175,55,.55);border-radius:22px;padding:26px 16px;background:linear-gradient(160deg,#0d2a5c,#081426);color:#fff;cursor:pointer;text-align:center;font-family:inherit}
 .wego-card .ic{font-size:44px;display:block;margin-bottom:8px}
@@ -664,7 +664,7 @@ html[dir="ltr"] .eyebrow:before{margin-inline-end:10px}
 body[data-tab="flights"],body[data-tab="hotels"]{background:#081426}
 #page-flights .seg,#page-hotels .seg{display:none}
 
-/* pro-v53: Wego-style Flights Search page in navy/gold */
+/* elegant-v54: Wego-style Flights Search page in navy/gold */
 body[data-tab="flights"] .wrap,body[data-tab="hotels"] .wrap{max-width:640px}
 .search-page-head{padding:92px 2px 10px;gap:10px}
 .search-page-head .back-btn{background:transparent;color:var(--gold2);font-size:26px;padding:6px 10px;line-height:1}
@@ -735,15 +735,15 @@ body[data-tab="flights"] #searchCard,body[data-tab="hotels"] #searchCard{backgro
 .class-pills button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0a1f44;border-color:transparent}
 .city-ac-sec{padding:12px 16px 4px;color:var(--gold2);font-weight:950;font-size:14px}
 
-/* pro-v53: Wego-style Hotels Search page */
+/* elegant-v54: Wego-style Hotels Search page */
 .hotel-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#f3d27a,#d4af37);color:#0a1f44;border-radius:18px;padding:16px 18px;margin:6px 0 14px;font-weight:950;font-size:19px;box-shadow:0 12px 28px rgba(212,175,55,.3)}
 .hotel-banner .hb-ic{font-size:30px}
 .hotel-banner small{display:block;font-size:13px;font-weight:800;opacity:.8}
-body[data-tab="hotels"] #fromLblWrap,body[data-tab="hotels"] #swapWrap,body[data-tab="hotels"] #payRow,body[data-tab="hotels"] #tripTypeChips{display:none!important}
+body[data-tab="hotels"] #fromLblWrap,body[data-tab="hotels"] #swapWrap,body[data-tab="hotels"] #tripTypeChips{display:none!important}
 body[data-tab="hotels"] #simpleSearch>.grid2:first-child label.f:first-child{border-bottom:0}
 body[data-tab="hotels"] #toIn{font-size:22px}
 
-/* pro-v53: compact professional sizing — elegant buttons, not huge */
+/* elegant-v54: compact professional sizing — elegant buttons, not huge */
 #searchBtn{padding:13px 16px;font-size:16px;border-radius:14px;letter-spacing:.2px}
 .wg-done{padding:12px;font-size:15px;border-radius:14px}
 #addLegBtn{padding:11px;font-size:14px;border-radius:14px}
@@ -767,6 +767,69 @@ body[data-tab="hotels"] #toIn{font-size:19px}
 .stepper button{width:40px;height:40px;font-size:20px}
 .search-page-head h2{font-size:21px}
 .btn{font-size:15px}
+
+/* elegant-v54: true direction by language + compact elegant medium sizing, no Payment Types */
+html[lang="en"],html[lang="fr"]{direction:ltr}
+html[lang="en"] body,html[lang="fr"] body{direction:ltr!important;text-align:left!important}
+html[lang="ar"] body{direction:rtl!important;text-align:right!important}
+html[lang="en"] header,html[lang="fr"] header,html[lang="en"] nav.tabs,html[lang="fr"] nav.tabs,
+html[lang="en"] main,html[lang="fr"] main,html[lang="en"] .search-page-head,html[lang="fr"] .search-page-head,
+html[lang="en"] #tripTypeChips,html[lang="fr"] #tripTypeChips,html[lang="en"] .date-row,html[lang="fr"] .date-row,
+html[lang="en"] .pax-row,html[lang="fr"] .pax-row,html[lang="en"] .city-ac,html[lang="fr"] .city-ac,
+html[lang="en"] .wg-panel,html[lang="fr"] .wg-panel{direction:ltr!important;text-align:left!important}
+html[lang="en"] .search-page-head,html[lang="fr"] .search-page-head{justify-content:flex-start}
+html[lang="en"] label.f,html[lang="fr"] label.f,html[lang="en"] label.f span,html[lang="fr"] label.f span,
+html[lang="en"] label.f input,html[lang="fr"] label.f input,html[lang="en"] .date-cell,html[lang="fr"] .date-cell,
+html[lang="en"] .pax-row,html[lang="fr"] .pax-row{text-align:left!important}
+html[lang="ar"] label.f,html[lang="ar"] .date-cell,html[lang="ar"] .pax-row{text-align:right!important}
+html[lang="en"] #swapWrap .swap,html[lang="fr"] #swapWrap .swap{inset-inline-end:14px}
+.pay-row,#payRow{display:none!important}
+/* compact elegant medium — beautiful, not big */
+header{padding:8px 12px;gap:8px}
+.logo{font-size:20px!important}.logo .mark{width:36px!important;height:36px!important}
+header select{font-size:12.5px!important;padding:6px 8px!important;border-radius:999px;max-width:108px!important}
+.wrap{padding:0 12px}
+.card{padding:14px;margin:12px 0;border-radius:18px;box-shadow:0 8px 24px rgba(10,31,68,.10)}
+.search-page-head{padding:74px 2px 8px;gap:8px}
+.search-page-head h2{font-size:19px;letter-spacing:.2px}
+.search-page-head .back-btn{font-size:20px;padding:4px 8px}
+body[data-tab="flights"] #searchCard,body[data-tab="hotels"] #searchCard{padding:12px;border-radius:20px;border-width:1px;box-shadow:0 16px 38px rgba(0,0,0,.32)}
+#tripTypeChips{padding:3px;margin-bottom:10px}
+#tripTypeChips .chip{padding:7px 4px;font-size:12.5px;min-height:34px}
+#simpleSearch>.grid2:first-child{border-radius:15px;border-width:1px}
+#simpleSearch>.grid2:first-child label.f{padding:8px 14px}
+#simpleSearch>.grid2:first-child label.f span{font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+#simpleSearch>.grid2:first-child input{font-size:16px;font-weight:850}
+body[data-tab="hotels"] #toIn{font-size:17px}
+#swapWrap .swap{width:40px;height:40px;top:-20px;font-size:17px;border-width:1.5px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.date-row{margin-top:10px;border-radius:15px;border-width:1px}
+.date-cell{padding:8px 14px}.date-cell small{font-size:11px;letter-spacing:.4px;text-transform:uppercase}.date-cell b{font-size:15px}
+.pax-row{padding:9px 14px;margin-top:10px;border-radius:15px;border-width:1px}
+.pax-row small{font-size:11px;letter-spacing:.4px;text-transform:uppercase}.pax-row b{font-size:14.5px}.pax-row .chev{font-size:17px}
+#searchBtn{margin-top:12px;padding:11px 16px;font-size:15px;border-radius:13px;box-shadow:0 8px 20px rgba(212,175,55,.28)}
+.wego-grid{gap:10px;margin:14px 0}
+.wego-card{padding:16px 12px;border-radius:18px;border-width:1px;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.wego-card .ic{font-size:28px;margin-bottom:4px}.wego-card h3{font-size:16.5px;margin-bottom:3px}.wego-card p{font-size:12px;line-height:1.5}
+.hotel-banner{padding:10px 14px;font-size:15px;border-radius:15px;margin:4px 0 10px}.hotel-banner .hb-ic{font-size:20px}.hotel-banner small{font-size:11.5px}
+.leg{padding:10px 14px;border-radius:15px;margin-bottom:10px}.leg input{font-size:15.5px}
+#addLegBtn{padding:10px;font-size:13.5px;border-radius:13px}
+.recent-row{padding:9px 8px;font-size:13.5px}.show-more{padding:9px;font-size:13.5px}
+.city-ac-panel{border-radius:0 0 20px 20px;border-width:1px}
+.city-ac-head{padding:12px 12px 8px}.city-ac-head input{padding:11px 13px;font-size:16px;border-radius:13px;border-width:1.5px}
+.city-ac-close{width:42px;height:42px;font-size:18px}
+.city-ac button{min-height:54px;padding:9px 12px;gap:10px;border-radius:12px}
+.city-ac .ac-city{font-size:15.5px}.city-ac .ac-country{font-size:12.5px}.city-ac .ac-plane{font-size:18px}
+.city-ac .ac-code{padding:5px 9px;font-size:13px;border-radius:8px}
+.wg-sheet{border-radius:20px 20px 0 0;padding:13px 14px calc(14px + env(safe-area-inset-bottom));border-width:1px}
+.wg-head h3{font-size:18px}.wg-close{width:38px;height:38px;font-size:17px}
+.wg-tabs button{padding:8px;font-size:13.5px}.cal-month h4{font-size:15px;margin:10px 2px 6px}
+.cal-day{font-size:13.5px;border-radius:10px}.wg-done{padding:11px;font-size:14.5px;border-radius:13px;margin-top:12px}
+.pax-line{padding:9px 2px}.pax-line b{font-size:15px}.stepper button{width:36px;height:36px;font-size:18px}.stepper span{font-size:16px}
+.class-pills button{padding:8px 14px;font-size:13px}
+nav.tabs{padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{font-size:11.5px;padding:5px 2px}
+nav.tabs button[data-tab="trips"] .ic{width:52px;height:52px;margin:-28px auto 1px;font-size:22px;border-width:4px}
+.btn{font-size:14px}
 </style>
 </head>
 <body>
@@ -915,11 +978,6 @@ body[data-tab="hotels"] #toIn{font-size:19px}
 <main id="page-flights" class="tab-page"><div class="wrap">
   <div class="search-page-head"><button class="back-btn" onclick="setTab('home')" data-wego="back">← رجوع</button><h2 data-wego="flightsT">بحث الطيران</h2></div>
   <div id="flightsSlot"></div><div id="calSlot"></div>
-  <section class="card"><h2 style="margin-top:0" data-wego="payT">💳 الدفع عند الشريك</h2>
-  <div class="pay-grid">
-    <div class="pay-card"><b>Aviasales</b><br><span data-wego="payF">طيران بأسعار حقيقية، الدفع بالبطاقة عند الشريك، وقد نحصل على عمولة دون تكلفة إضافية.</span></div>
-    <div class="pay-card"><b>Hotellook</b><br><span data-wego="payH">فنادق بأسعار حقيقية، الدفع عند الشريك أو الفندق حسب العرض.</span></div>
-  </div><small class="note" data-wego="payNote">لا دفع داخل «رحلتي» — السعر النهائي والدفع عند الشريك دائمًا.</small></section>
   <section class="card"><h2 style="margin-top:0" data-wego="recentT">🕘 تابع بحثك</h2><div id="recentFlights"></div></section>
 </div></main>
 <main id="page-hotels" class="tab-page"><div class="wrap">
@@ -928,7 +986,7 @@ body[data-tab="hotels"] #toIn{font-size:19px}
   <div id="hotelsSlot"></div>
   <section class="card"><h2 style="margin-top:0" data-wego="recentT">🕘 تابع بحثك</h2><div id="recentHotels"></div></section>
 </div></main>
-<main id="page-results" class="tab-page" data-version="pro-v53-20261230">
+<main id="page-results" class="tab-page" data-version="elegant-v54-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="backToSearch()" aria-label="رجوع إلى البحث">← رجوع</button>
@@ -954,7 +1012,7 @@ body[data-tab="hotels"] #toIn{font-size:19px}
 
 
 <!-- ================= SERVICE PANEL (internal page like price results) ================= -->
-<main id="page-service" class="tab-page" data-version="pro-v53-20261230">
+<main id="page-service" class="tab-page" data-version="elegant-v54-20261230">
   <div class="rp-wrap">
     <div class="rp-route">
       <button class="rp-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
@@ -966,7 +1024,7 @@ body[data-tab="hotels"] #toIn{font-size:19px}
 </main>
 
 <!-- ================= EXPLORE ================= -->
-<main id="page-explore" class="tab-page" data-version="pro-v53-20261230">
+<main id="page-explore" class="tab-page" data-version="elegant-v54-20261230">
   <div class="wrap page-head">
     <button class="page-back" onclick="goBackTab()" aria-label="رجوع">← رجوع</button>
     <div class="asia-head"><span class="compass">◎</span><h2>وجهات آسيا المحبوبة</h2><span class="badge real">أسعار حقيقية عند الشريك</span></div>
@@ -1091,7 +1149,7 @@ body[data-tab="hotels"] #toIn{font-size:19px}
   <div class="foot-links"><button type="button" onclick="openService('help')">🆘 المساعدة</button><button type="button" onclick="openService('privacy')">🔒 الخصوصية</button><button type="button" onclick="openService('terms')">📄 الشروط</button></div>
 </footer>
 
-<nav class="tabs" id="tabBar" data-version="pro-v53-20261230">
+<nav class="tabs" id="tabBar" data-version="elegant-v54-20261230">
   <button data-tab="home" class="on" onclick="setTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2 12 3.8l8.5 7.4"/><path d="M5.5 9.8V20.5h13V9.8"/><path d="M9.8 20.5v-6h4.4v6"/></svg></span><span data-i18n="home">الرئيسية</span></button>
   <button data-tab="explore" onclick="setTab('explore')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span data-i18n="explore">استكشف</span></button>
   <button data-tab="trips" onclick="setTab('trips')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.2 15.9 5.2 10.3a6.8 6.8 0 1 1 13.6 0c0 5.6-6.8 10.9-6.8 10.9z"/><circle cx="12" cy="10.2" r="2.7"/></svg></span><span data-i18n="trips">رحلاتي</span></button>
@@ -2140,7 +2198,7 @@ function convert(){
     :((ratesUpdated?"سعر صرف حقيقي":ratesFailed?"سعر تقريبي — تعذر جلب السعر الحقيقي الآن":"سعر تقريبي — جارٍ جلب السعر الحقيقي")+": ١ "+f+" ≈ "+(RATES[f]/RATES[t]).toFixed(4)+" "+t+(ratesUpdated?" · آخر تحديث: "+ratesUpdated:""));
 }
 
-/* ================= Install (PWA) — pro-v53-20261230 =================
+/* ================= Install (PWA) — elegant-v54-20261230 =================
    One-tap like Noor: prompt captured early in <head>, button calls prompt().
    Android webview (Muse/other apps): Chrome prompt never fires there, so the
    tap first exits to Chrome itself via intent + https fallback (?install=1),
@@ -2216,11 +2274,11 @@ window.addEventListener("appinstalled",()=>{deferredPrompt=null;window.__rihlati
 if("serviceWorker" in navigator){
   let __swReloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(__swReloaded||sessionStorage.getItem("rihlati_sw_pro-v53-20261230"))return;
-    __swReloaded=true;sessionStorage.setItem("rihlati_sw_pro-v53-20261230","1");location.reload();
+    if(__swReloaded||sessionStorage.getItem("rihlati_sw_elegant-v54-20261230"))return;
+    __swReloaded=true;sessionStorage.setItem("rihlati_sw_elegant-v54-20261230","1");location.reload();
   });
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=pro-v53-20261230",{updateViaCache:"none"})
+    navigator.serviceWorker.register("sw.js?v=elegant-v54-20261230",{updateViaCache:"none"})
       .then(r=>r.update()).catch(()=>{});
   });
 }
@@ -2293,7 +2351,7 @@ if("serviceWorker" in navigator){
 })();
 
 
-/* pro-v53: LARGE city search panel (Skyscanner-style), not a small strip.
+/* elegant-v54: LARGE city search panel (Skyscanner-style), not a small strip.
    Tap From/To/hotel/multi-city/alert field -> full-width overlay panel with its
    own big search box and big city+country+code rows in current language.
    Matches city/country/code AR/EN/FR, accent-insensitive, fuzzy subsequence
@@ -2442,7 +2500,7 @@ document.addEventListener("click",e=>{
   openPartnerResults();
 })();
 
-/* pro-v53 dedicated Flights/Hotels search pages */
+/* elegant-v54 dedicated Flights/Hotels search pages */
 const WEGO={ar:{flightsT:"بحث الطيران",hotelsT:"بحث الفنادق",flightsP:"أسعار حقيقية عند شركائنا، ذهاب وعودة أو مدن متعددة",hotelsP:"فنادق حقيقية بالمدينة والتواريخ والضيوف عند شركائنا",back:"← رجوع",payT:"💳 الدفع عند الشريك",payF:"طيران بأسعار حقيقية، الدفع بالبطاقة عند الشريك، وقد نحصل على عمولة دون تكلفة إضافية.",payH:"فنادق بأسعار حقيقية، الدفع عند الشريك أو الفندق حسب العرض.",payNote:"لا دفع داخل «رحلتي» — السعر النهائي والدفع عند الشريك دائمًا.",recentT:"🕘 تابع بحثك",classT:"الدرجة",noRecent:"لا بحث أخير بعد — ابحث وستظهر هنا."},
 en:{flightsT:"Flights Search",hotelsT:"Hotels Search",flightsP:"Real partner prices, round trip or multi-city",hotelsP:"Real hotels by city, dates and guests with our partners",back:"← Back",payT:"💳 Payment with the partner",payF:"Real flight prices, card payment with the partner; we may earn commission at no extra cost.",payH:"Real hotel prices, payment with the partner or hotel per offer.",payNote:"No payment inside Rihlati — final price and payment are always with the partner.",recentT:"🕘 Continue your search",classT:"Class",noRecent:"No recent searches yet."},
 fr:{flightsT:"Recherche de vols",hotelsT:"Recherche d'hôtels",flightsP:"Prix réels chez nos partenaires, aller-retour ou multi-villes",hotelsP:"Hôtels réels par ville, dates et voyageurs chez nos partenaires",back:"← Retour",payT:"💳 Paiement chez le partenaire",payF:"Prix de vols réels, paiement par carte chez le partenaire ; commission possible sans surcoût.",payH:"Prix d'hôtels réels, paiement chez le partenaire ou l'hôtel selon l'offre.",payNote:"Aucun paiement dans Rihlati — prix final et paiement toujours chez le partenaire.",recentT:"🕘 Continuez votre recherche",classT:"Classe",noRecent:"Aucune recherche récente."}};
@@ -2462,7 +2520,7 @@ var openSearchPage=function(kind){
 document.addEventListener("DOMContentLoaded",()=>{const c=$("searchCard");if(c)c.style.display="none";const cal=$("calCard");if(cal)cal.style.display="none";wegoTexts();
  const _open=openSearchPage;openSearchPage=function(k){const c2=$("searchCard");if(c2)c2.style.display="";const cal2=$("calCard");if(cal2)cal2.style.display="";_open(k)}});
 
-/* pro-v53: Wego-style Flights Search flow */
+/* elegant-v54: Wego-style Flights Search flow */
 (function(){
 const T={ar:{dep:"الذهاب",ret:"العودة",pax:"المسافرون والدرجة",adult:"بالغ",adults:"بالغون",pay:"أنواع الدفع",paySub:"الدفع بالبطاقة عند الشريك",searchF:"ابحث عن الطيران",searchH:"ابحث عن الفنادق",clear:"مسح الكل",more:"عرض المزيد",less:"عرض أقل",selDep:"اختر مدينة المغادرة",where:"إلى أين؟",dest:"اختر الوجهة",recent:"بحثت مؤخرًا",popular:"مدن مشهورة",selDate:"اختر التاريخ",done:"تم",addFlight:"＋ أضف رحلة أخرى",classes:{economy:"الاقتصادية",premium:"المميزة",business:"الأعمال",first:"الأولى"},checkin:"الوصول",checkout:"المغادرة",guests:"الضيوف والغرف",room:"غرفة",rooms:"غرف"},
 en:{dep:"Departure",ret:"Return",pax:"Passengers & Cabin Class",adult:"Adult",adults:"Adults",pay:"Payment Types",paySub:"Card payment with the partner",searchF:"Search Flights",searchH:"Search Hotels",clear:"Clear all",more:"Show more",less:"Show less",selDep:"Select Departure",where:"Where to?",dest:"Select Destination",recent:"Recently searched",popular:"Popular cities",selDate:"Select Date",done:"Done",addFlight:"＋ Add one more flight",classes:{economy:"Economy",premium:"Premium",business:"Business",first:"First"},checkin:"Check-in",checkout:"Check-out",guests:"Guests & Rooms",room:"Room",rooms:"Rooms"},
@@ -2481,9 +2539,6 @@ grid3.parentNode.insertBefore(dateRow,grid3);grid3.style.display="none";
 const paxRow=document.createElement("button");paxRow.type="button";paxRow.className="pax-row";paxRow.id="paxRow";
 paxRow.innerHTML='<span><small></small><b></b></span><span class="chev">›</span>';
 dateRow.after(paxRow);
-const payRow=document.createElement("div");payRow.className="pay-row";payRow.id="payRow";
-payRow.innerHTML='<span><small></small><b></b></span><span class="pay-badges"><span class="pay-badge">VISA</span><span class="pay-badge mc"><i>●</i><i>●</i></span><span class="pay-badge">AMEX</span><span class="pay-badge">💳</span></span>';
-$("searchBtn").before(payRow);
 function refreshWego2(){
  const t=L(),hotel=mode==="hotel";
  $("depCell").querySelector("small").textContent=hotel?t.checkin:t.dep;
@@ -2495,7 +2550,6 @@ function refreshWego2(){
  const n=parseInt($("travIn").value||"1",10);
  paxRow.querySelector("small").textContent=hotel?t.guests:t.pax;
  paxRow.querySelector("b").textContent=n+" "+(n===1?t.adult:t.adults)+(hotel?" · "+$("roomsIn").value+" "+($("roomsIn").value==="1"?t.room:t.rooms):" · "+t.classes[$("classIn").value]);
- payRow.querySelector("small").textContent=t.pay;payRow.querySelector("b").textContent=t.paySub;
  const sb=$("searchBtn");sb.textContent="🔍 "+(hotel?t.searchH:t.searchF);
  const add=$("addLegBtn");if(add&&legCount<5)add.textContent=t.addFlight+" ("+legCount+"/5)";
  document.querySelectorAll("#page-flights .back-btn,#page-hotels .back-btn").forEach(b=>b.textContent=curLang==="ar"?"←":"←");
@@ -2629,7 +2683,7 @@ refreshWego2();
 })();
 
 
-/* pro-v53: Hotels Search like screenshot */
+/* elegant-v54: Hotels Search like screenshot */
 (function(){
 const HT={ar:{banner:"أحتاج مكانًا الليلة!",bannerS:"فنادق حقيقية عند شركائنا، احجز الآن",dest:"الوجهة",guest:"ضيف",guests:"ضيوف",inRoom:"في",room:"غرفة",rooms:"غرف",pax:"الضيوف والغرف"},
 en:{banner:"I need a place tonight!",bannerS:"Real hotels with our partners, book now",dest:"Destination",guest:"Guest",guests:"Guests",inRoom:"in",room:"Room",rooms:"Rooms",pax:"Guests & Rooms"},
