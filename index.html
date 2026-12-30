@@ -1355,7 +1355,9 @@ function setMode(mode){
 }
 window.__setMode=setMode;
 /* opening cards + secondary services */
-function openSearch(mode){
+function openSearch(mode,fromResults){
+  if(!fromResults)searchReturnPage=currentPage||'home';
+  resultsSearchMode=mode;
   setMode(mode);
   if(mode==='hotels'){
     if($('hDest'))$('hDest').value=$('toSel').value;
@@ -1464,7 +1466,8 @@ $('hotelForm').addEventListener('submit',function(e){
 
 /* ---------- search & results ---------- */
 function goDest(code){
-  if($('fromSel').value===code)$('fromSel').value='NKC';
+  setMode('flights');
+  if($('fromSel').value===code)$('fromSel').value=(code==='NKC'?'DXB':'NKC');
   $('toSel').value=code;
   if(window.__closeSearch)window.__closeSearch();
   showPage('home');
@@ -1614,7 +1617,7 @@ function showModal(kind){
       '<button type="button" class="portal" data-umrah-flight="JED" style="width:100%;text-align:start">طيران إلى جدة — الأسعار هنا<span>ابحث ✈</span></button>'+
       '<button type="button" class="portal" data-umrah-flight="MED" style="width:100%;text-align:start">طيران إلى المدينة المنورة — الأسعار هنا<span>ابحث ✈</span></button>');
     document.querySelectorAll('[data-umrah-flight]').forEach(function(b){b.addEventListener('click',function(){
-      $('toSel').value=b.getAttribute('data-umrah-flight');closeModal();showPage('results');runSearch(true);});});
+      $('toSel').value=b.getAttribute('data-umrah-flight');setMode('flights');closeModal();showPage('results');runSearch(true);});});
   }else if(kind==='hotel'){
     var to=$('toSel').value;
     openModal('🏨 فنادق '+cityName(to),
@@ -1642,7 +1645,7 @@ $('plusBtn').addEventListener('click',function(){toast('⭐ سنعلن إطلا�
 
 /* ---------- nav & global clicks ---------- */
 var PAGE_ORDER=['home','results','explore','trips','offers','account'];
-var currentPage='home',navStack=[],pushedStates=0;
+var currentPage='home',navStack=[],pushedStates=0,resultsSearchMode='flights',searchReturnPage='home';
 function pushNavState(){try{history.pushState({rihlati:1},'');pushedStates++}catch(e){}}
 function moveIndicator(instant){
   var b=document.querySelector('nav.bottom button.on'),ind=$('navIndicator');
@@ -1681,6 +1684,7 @@ function showPage(name,opts){
     navStack.push(currentPage);
     if(navStack.length>10)navStack.shift();
   }
+  if(name==='results'&&currentPage!=='results')resultsSearchMode=state.mode||'flights';
   currentPage=name;
   syncResultsLock(name);
   var seq=++navSeq;
@@ -1701,7 +1705,15 @@ function showPage(name,opts){
 window.__showResultsPage=function(opts){showPage('results',opts)};
  function stepBack(){
   if($('modal').classList.contains('on')){closeModal();updateBackBtn();return true}
-  if($('searchScreen').classList.contains('on')){closeSearch();updateBackBtn();return true}
+  if($('searchScreen').classList.contains('on')){closeSearch();if(currentPage!==searchReturnPage)showPage(searchReturnPage,{fromBack:true});updateBackBtn();return true}
+  if(currentPage==='results'){
+    /* Habib chain everywhere: results -> search page -> home. */
+    var mode=resultsSearchMode||state.mode||'flights';
+    navStack=[];searchReturnPage='home';
+    showPage('home',{fromBack:true});
+    openSearch(mode,true);
+    return true;
+  }
   if(navStack.length){showPage(navStack.pop(),{fromBack:true});return true}
   if(currentPage!=='home'){showPage('home',{fromBack:true});return true}
   updateBackBtn();return false;
@@ -1850,7 +1862,7 @@ if(isStandalone())hideInstallBar();
    page works unchanged wherever sw.js is not served alongside it. */
 if('serviceWorker' in navigator&&/^https:$/.test(window.location.protocol)){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js?v=back-fix-20261230',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});
+    navigator.serviceWorker.register('sw.js?v=back-chain-20261230',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});
   var _swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swReloaded)return;_swReloaded=true;try{if(sessionStorage.getItem('rihlati_sw_reloaded'))return;sessionStorage.setItem('rihlati_sw_reloaded','1');}catch(e){}location.reload();});
   });
 }
@@ -2201,7 +2213,7 @@ showModal=function(k){_showModal(k);
 };
 
 /* version mark */
-var vm=document.createElement('div');vm.className='version-mark';vm.textContent='Rihlati back-fix-20261230 · '+new Set(CITIES.map(function(c){return c[1]})).size+' مدينة';document.body.appendChild(vm);
+var vm=document.createElement('div');vm.className='version-mark';vm.textContent='Rihlati back-chain-20261230 · '+new Set(CITIES.map(function(c){return c[1]})).size+' مدينة';document.body.appendChild(vm);
 
 /* init restore */
 fillCitySelects(); renderAll(); renderTrips();
